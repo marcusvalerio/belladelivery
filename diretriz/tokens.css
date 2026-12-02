@@ -1,5 +1,7 @@
-/* Bella Delivery — tokens aprovados (fase 2: tipografia e cores) */
+/* Bella Delivery — tokens da diretriz
+   Fase 2 (tipografia e cores) e Fase 3 (medidas) aprovadas */
 :root{
+  /* Cores */
   --color-bg: #FBF7F2;
   --color-surface: #FFFDF9;
   --color-ink: #2C2224;
@@ -10,11 +12,47 @@
   --color-accent: #F0E2CF;
   --color-tint1: #E6D6D2;
   --color-tint2: #DCE0CC;
+
+  /* Tipografia — escala 1,2 sobre 16px, arredondada */
   --font-title: "Hanken Grotesk", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
   --title-weight: 400;
   --title-tracking: -0.02em;
-  --type-scale: 1.2;
-  --space-unit: 7px;
-  --radius: 7px;
+  --text-caption: 13px;   /* legenda, etiqueta */
+  --text-body: 16px;      /* texto */
+  --text-h4: 19px;        /* nome de prato em card */
+  --text-h3: 23px;        /* título de painel */
+  --text-h2: 28px;        /* título de seção */
+  --text-h1: 33px;        /* título de tela */
+  --text-display: 40px;   /* destaque principal */
+  --leading-title: 1.1;
+  --leading-body: 1.5;
+
+  /* Espaço — unidade 8px */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+
+  /* Curvas — base 7px */
+  --radius-sm: 5px;     /* etiqueta, chip */
+  --radius: 7px;        /* botão, campo, card */
+  --radius-lg: 12px;    /* foto, cartão de vidro */
+  --radius-xl: 16px;    /* painel que sobe, modal */
+  --radius-full: 999px; /* avatar, contador */
+
+  /* Sombras — tom quente do texto, nunca preto puro */
+  --shadow-sm: 0 1px 2px rgba(44,34,36,.06);
+  --shadow-md: 0 6px 18px rgba(44,34,36,.08);
+  --shadow-lg: 0 18px 40px rgba(44,34,36,.12);
+
+  /* Tamanhos de toque */
+  --tap-min: 44px;
+  --control-h: 48px;   /* botão e campo */
+  --chip-h: 40px;      /* área de toque estendida a 44px */
+
+  /* Grade */
+  --content-max: 1240px;
 }
+/* Pontos de quebra: celular < 600px · tablet 600–959px · computador ≥ 960px · largo ≥ 1280px
+   Celular: 4 colunas, margem 20px, espaço entre colunas 12px
+   Tablet: 8 colunas, margem 32px, espaço 16px
+   Computador: 12 colunas, até 1240px, margem 48px, espaço 24px */
