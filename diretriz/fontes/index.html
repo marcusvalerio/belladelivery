@@ -15,7 +15,7 @@
    LAYOUT: fontes em grade no topo, prova grande embaixo, favoritos para comparar */
 :root{color-scheme:light;--bg:#FBF7F2;--surface:#FFFDF9;--ink:#2C2224;--mute:#635559;--line:#958589;--wine:#6E2430;--cream:#F0E2CF;--f:'Hanken Grotesk';--w:600;--t:-0.02em}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Inter',system-ui,sans-serif;overflow-x:clip}
+body{font-synthesis:none;margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Inter',system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:1240px;margin:0 auto;padding:32px max(4vw,16px) 80px}
 h1{font:400 28px/1.1 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 4px}
 .sub{color:var(--mute);margin:0 0 24px}
@@ -76,6 +76,8 @@ h2{font:500 13px/1 'Inter',system-ui;color:var(--mute);margin:24px 0 10px}
   <div class="fonts" id="sans"></div>
   <h2>Serifadas</h2>
   <div class="fonts" id="serif"></div>
+  <h2>Cursivas · a maioria tem um peso só (o controle de peso não muda nelas)</h2>
+  <div class="fonts" id="script"></div>
   <h2>Testar qualquer fonte do Google Fonts</h2>
   <form class="custom" id="cf"><input id="cfi" placeholder="Nome exato, ex.: Geist ou a fonte do EvoFit" aria-label="Nome da fonte"><button class="btn" type="submit">Testar</button></form>
 
@@ -108,18 +110,20 @@ h2{font:500 13px/1 'Inter',system-ui;color:var(--mute);margin:24px 0 10px}
 {
 const SANS=['Hanken Grotesk','Inter Tight','Manrope','DM Sans','Outfit','Sora','Urbanist','Plus Jakarta Sans','Figtree','Space Grotesk','Syne','Unbounded','Archivo','Familjen Grotesk','Schibsted Grotesk','Onest','Geist','Lexend','Red Hat Display','Epilogue'];
 const SERIF=['Fraunces','Newsreader','Gelasio'];
+const SCRIPT=['Great Vibes','Pinyon Script','Alex Brush','Allura','Parisienne','Italianno','Petit Formal Script','Dancing Script','Yellowtail','Corinthia','Imperial Script','Rouge Script'];
 const $=s=>document.querySelector(s),R=document.documentElement;
 // pesos reais disponíveis por família
-const WR={'Hanken Grotesk':[100,900],'Inter Tight':[100,900],'Manrope':[200,800],'DM Sans':[100,1000],'Outfit':[100,900],'Sora':[100,800],'Urbanist':[100,900],'Plus Jakarta Sans':[200,800],'Figtree':[300,900],'Space Grotesk':[300,700],'Syne':[400,800],'Unbounded':[200,900],'Archivo':[100,900],'Familjen Grotesk':[400,700],'Schibsted Grotesk':[400,900],'Onest':[100,900],'Geist':[100,900],'Lexend':[100,900],'Red Hat Display':[300,900],'Epilogue':[100,900],'Fraunces':[100,900],'Newsreader':[200,800],'Gelasio':[400,700]};
-$('#gf').href='https://fonts.googleapis.com/css2?'+[...SANS,...SERIF].map(f=>'family='+f.replace(/ /g,'+')+':wght@'+WR[f][0]+'..'+WR[f][1]).join('&')+'&display=swap';
-let S={f:'Hanken Grotesk',w:600,t:-2,c:'Bella',dot:false},favs=[],custom=[];
+const WR={'Hanken Grotesk':[100,900],'Inter Tight':[100,900],'Manrope':[200,800],'DM Sans':[100,1000],'Outfit':[100,900],'Sora':[100,800],'Urbanist':[100,900],'Plus Jakarta Sans':[200,800],'Figtree':[300,900],'Space Grotesk':[300,700],'Syne':[400,800],'Unbounded':[200,900],'Archivo':[100,900],'Familjen Grotesk':[400,700],'Schibsted Grotesk':[400,900],'Onest':[100,900],'Geist':[100,900],'Lexend':[100,900],'Red Hat Display':[300,900],'Epilogue':[100,900],'Fraunces':[100,900],'Newsreader':[200,800],'Gelasio':[400,700],'Dancing Script':[400,700]};
+for(const f of SCRIPT)if(!WR[f])WR[f]=[400,400];
+$('#gf').href='https://fonts.googleapis.com/css2?'+[...SANS,...SERIF,...SCRIPT].map(f=>'family='+f.replace(/ /g,'+')+(WR[f][0]===WR[f][1]?'':':wght@'+WR[f][0]+'..'+WR[f][1])).join('&')+'&display=swap';
+let S={f:'Familjen Grotesk',w:600,t:-2,c:'Bella',dot:false},favs=[{f:'Familjen Grotesk',w:600,t:-2,c:'Bella',dot:false}],custom=[];
 try{Object.assign(S,JSON.parse(localStorage.getItem('bella-fontes'))||{});favs=JSON.parse(localStorage.getItem('bella-fontes-fav'))||[];custom=JSON.parse(localStorage.getItem('bella-fontes-custom'))||[]}catch(e){}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function loadCustom(){if(custom.length)$('#gx').href='https://fonts.googleapis.com/css2?'+custom.map(f=>'family='+encodeURIComponent(f).replace(/%20/g,'+')+':wght@400;600;700').join('&')+'&display=swap'}
 function btns(list,el){el.innerHTML=list.map(f=>`<button type="button" data-f="${esc(f)}" style="font-family:'${esc(f)}',system-ui;font-weight:600"><span class="s">Bella</span><small>${esc(f)}</small>${favs.some(x=>x.f===f)?'<span class="fav">★</span>':''}</button>`).join('')}
 function word(c){return c+(S.dot?'<span style="color:#6E2430">.</span>':'')}
 function render(){
-  btns(SANS,$('#sans'));btns([...SERIF,...custom],$('#serif'));
+  btns(SANS,$('#sans'));btns([...SERIF,...custom],$('#serif'));btns(SCRIPT,$('#script'));
   document.querySelectorAll('.fonts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===S.f));
   R.style.setProperty('--f',`'${S.f}'`);R.style.setProperty('--w',S.w);R.style.setProperty('--t',(S.t/100)+'em');
   document.querySelectorAll('[data-n]').forEach(e=>e.innerHTML=word(S.c));
