@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bella · Diretriz de marca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: sóbrio, preciso, quente — manual de marca
+   IDEA: caderno de especificação de uma casa de comida bem feita
+   PICTURE: cada token desenhado em tamanho real, ao lado do uso no app
+   COLOUR and TYPE: a própria marca — creme, vinho, Hanken Grotesk + Inter
+   LAYOUT: índice fixo à esquerda no computador; coluna única no celular */
+:root{color-scheme:light;
+  --bg:#FBF7F2;--surface:#FFFDF9;--ink:#2C2224;--mute:#635559;--line:#958589;--action:#6E2430;--on:#FFFFFF;--accent:#F0E2CF;--t1:#E6D6D2;--t2:#DCE0CC;
+  --ft:"Hanken Grotesk",system-ui,sans-serif;--fb:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--ft);font-weight:400;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1240px;margin:0 auto;padding:0 48px;gap:48px}
+nav{position:sticky;top:0;height:100vh;padding:48px 0;font-size:14px}
+nav b{display:block;font-family:var(--ft);font-weight:500;font-size:22px;margin-bottom:24px}
+nav a{display:flex;align-items:center;min-height:36px;color:var(--mute);text-decoration:none}
+nav a:hover{color:var(--action)}
+nav .soon{opacity:.55}
+main{padding:48px 0 96px}
+header{padding-bottom:48px;border-bottom:1px solid color-mix(in srgb,var(--line) 40%,transparent)}
+header h1{font-size:40px;max-width:16ch}
+header p{color:var(--mute);max-width:60ch;margin:16px 0 0}
+section{padding:48px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 40%,transparent)}
+section h2{font-size:28px;margin-bottom:8px}
+.lead{color:var(--mute);margin:0 0 32px;max-width:62ch}
+h3{font-size:19px;margin:32px 0 12px}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.sw{background:var(--surface);border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(44,34,36,.06)}
+.sw div{height:96px}
+.sw p{margin:0;padding:12px;font-size:13px;color:var(--mute)}.sw p b{display:block;color:var(--ink);font-weight:500;font-size:14px}
+.ty{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 25%,transparent)}
+.ty span{font-size:13px;color:var(--mute)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--surface);border-radius:12px;padding:24px;box-shadow:0 1px 2px rgba(44,34,36,.06)}
+.big{font-size:64px;line-height:1;margin:8px 0 12px}
+.sp{display:flex;align-items:center;gap:16px;padding:6px 0}
+.sp i{display:block;height:16px;background:var(--action);border-radius:2px}
+.sp code,.mono{font:13px ui-monospace,Menlo,monospace;color:var(--mute);width:120px;flex:none}
+.rad{display:flex;flex-wrap:wrap;gap:24px}
+.rad figure{margin:0;font-size:13px;color:var(--mute);text-align:center}
+.rad div{width:96px;height:96px;background:var(--t2);border:1px solid color-mix(in srgb,var(--line) 50%,transparent);margin-bottom:8px}
+.sh{display:flex;flex-wrap:wrap;gap:32px}
+.sh figure{margin:0;font-size:13px;color:var(--mute);text-align:center}
+.sh div{width:150px;height:96px;background:var(--surface);border-radius:12px;margin-bottom:12px}
+.grid-demo{display:grid;gap:12px;margin:12px 0 4px}
+.grid-demo i{height:56px;background:color-mix(in srgb,var(--action) 14%,transparent);border-radius:3px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid color-mix(in srgb,var(--line) 30%,transparent)}
+th{font-weight:500;color:var(--mute);font-size:13px}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn{font:15px var(--fb);height:48px;padding:0 24px;border-radius:7px;border:0;background:var(--action);color:var(--on)}
+.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.chip{font:14px var(--fb);height:40px;padding:0 14px;border-radius:5px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.demo{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.ok{color:#2F6B3F;font-size:13px}
+.note{font-size:13px;color:var(--mute);margin-top:16px}
+@media(max-width:860px){.wrap{grid-template-columns:1fr;padding:0 20px;gap:0}nav{position:static;height:auto;padding:24px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px}nav b{width:100%;margin:0}.pair{grid-template-columns:1fr}.ty{grid-template-columns:1fr;gap:2px}header h1{font-size:33px}.big{font-size:48px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Seções">
+  <b>Bella</b>
+  <a class="soon" href="#fases">1 · Fundamentos</a>
+  <a href="#cores">2 · Cores</a>
+  <a href="#tipo">2 · Tipografia</a>
+  <a href="#espaco">3 · Espaço</a>
+  <a href="#curvas">3 · Curvas e sombras</a>
+  <a href="#grade">3 · Grade e toque</a>
+  <a class="soon" href="#fases">4 · Logo</a>
+  <a class="soon" href="#fases">5 · Foto e ícones</a>
+  <a class="soon" href="#fases">6 · Componentes</a>
+  <a class="soon" href="#fases">7 · Movimento</a>
+  <a class="soon" href="#fases">8 · Aplicações</a>
+</nav>
+<main>
+<header>
+  <h1>Diretriz de marca Bella Delivery</h1>
+  <p>Versão em construção. Fases 2 e 3 aprovadas: cores, tipografia e medidas. As seções esmaecidas no índice entram nas próximas fases.</p>
+</header>
+
+<section id="cores">
+  <h2>Cores</h2>
+  <p class="lead">Creme como chão, vinho só para ação. O vinho nunca vira fundo de seção nem decoração: se ele aparece, é porque dá para tocar.</p>
+  <div class="cols">
+    <div class="sw"><div style="background:#FBF7F2;border-bottom:1px solid #eee"></div><p><b>Fundo</b>#FBF7F2 · tela inteira</p></div>
+    <div class="sw"><div style="background:#FFFDF9;border-bottom:1px solid #eee"></div><p><b>Superfície</b>#FFFDF9 · cards, painéis</p></div>
+    <div class="sw"><div style="background:#2C2224"></div><p><b>Texto</b>#2C2224 · 14,5:1 no fundo</p></div>
+    <div class="sw"><div style="background:#635559"></div><p><b>Texto secundário</b>#635559 · 6,6:1</p></div>
+    <div class="sw"><div style="background:#958589"></div><p><b>Bordas</b>#958589 · 3,3:1 (mín. 3:1)</p></div>
+    <div class="sw"><div style="background:#6E2430"></div><p><b>Ação</b>#6E2430 · texto branco 10,7:1</p></div>
+    <div class="sw"><div style="background:#F0E2CF"></div><p><b>Acento</b>#F0E2CF · Monte seu prato</p></div>
+    <div class="sw"><div style="background:#E6D6D2"></div><p><b>Fundo de foto 1</b>#E6D6D2 · rosado</p></div>
+    <div class="sw"><div style="background:#DCE0CC"></div><p><b>Fundo de foto 2</b>#DCE0CC · sálvia</p></div>
+  </div>
+  <p class="note">Contrastes medidos pela fórmula WCAG. Todos passam AA para o uso indicado.</p>
+</section>
+
+<section id="tipo">
+  <h2>Tipografia</h2>
+  <p class="lead">Hanken Grotesk nos títulos, sempre em peso regular e levemente apertada. Inter em todo o resto. Nunca negrito em título: hierarquia vem de tamanho e cor.</p>
+  <div class="pair">
+    <div class="card"><span class="mono">Títulos</span><div class="big" style="font-family:var(--ft);letter-spacing:-.02em">Aa</div><b style="font-weight:500">Hanken Grotesk</b><div style="color:var(--mute);font-size:14px">Regular 400 · aperto −0,02em · entrelinha 1,1</div></div>
+    <div class="card"><span class="mono">Texto</span><div class="big">Aa</div><b style="font-weight:500">Inter</b><div style="color:var(--mute);font-size:14px">Regular 400 e médio 500 · entrelinha 1,5</div></div>
+  </div>
+  <h3>Escala (1,2 sobre 16px)</h3>
+  <div class="ty"><span>Destaque · 40px</span><h1 style="font-size:40px">Bowl de salmão miso</h1></div>
+  <div class="ty"><span>Título de tela · 33px</span><h1 style="font-size:33px">Seu pedido está a caminho</h1></div>
+  <div class="ty"><span>Título de seção · 28px</span><h2 style="font-size:28px">Novidades</h2></div>
+  <div class="ty"><span>Título de painel · 23px</span><h3 style="font-size:23px;margin:0">Quer uma bebida para acompanhar?</h3></div>
+  <div class="ty"><span>Nome no card · 19px</span><h3 style="font-size:19px;margin:0">Frango e freekeh</h3></div>
+  <div class="ty"><span>Texto · 16px</span><div>Arroz integral, salmão grelhado no missô, pepino, edamame e gergelim.</div></div>
+  <div class="ty"><span>Legenda · 13px</span><div style="font-size:13px;color:var(--mute)">612 kcal · 42 g proteína · R$ 46,90</div></div>
+  <p class="note">Preços e horários sempre com números tabulares, para alinhar em listas. Nada abaixo de 13px.</p>
+</section>
+
+<section id="espaco">
+  <h2>Espaço</h2>
+  <p class="lead">Unidade de 8px. Use só estes valores; se nenhum serve, o problema é o layout, não a régua.</p>
+  <div class="sp"><code>space-1 · 4</code><i style="width:4px"></i><span style="font-size:13px;color:var(--mute)">ícone e texto</span></div>
+  <div class="sp"><code>space-2 · 8</code><i style="width:8px"></i><span style="font-size:13px;color:var(--mute)">entre chips</span></div>
+  <div class="sp"><code>space-3 · 12</code><i style="width:12px"></i><span style="font-size:13px;color:var(--mute)">entre cards no celular</span></div>
+  <div class="sp"><code>space-4 · 16</code><i style="width:16px"></i><span style="font-size:13px;color:var(--mute)">dentro de cards</span></div>
+  <div class="sp"><code>space-5 · 24</code><i style="width:24px"></i><span style="font-size:13px;color:var(--mute)">dentro de painéis</span></div>
+  <div class="sp"><code>space-6 · 32</code><i style="width:32px"></i><span style="font-size:13px;color:var(--mute)">entre blocos</span></div>
+  <div class="sp"><code>space-7 · 48</code><i style="width:48px"></i><span style="font-size:13px;color:var(--mute)">entre seções no celular</span></div>
+  <div class="sp"><code>space-8 · 64</code><i style="width:64px"></i><span style="font-size:13px;color:var(--mute)">entre seções no computador</span></div>
+</section>
+
+<section id="curvas">
+  <h2>Curvas e sombras</h2>
+  <p class="lead">Raio base de 7px: firme, sem parecer brinquedo. Quanto maior o objeto, um pouco maior a curva.</p>
+  <div class="rad">
+    <figure><div style="border-radius:5px"></div>5px · etiqueta, chip</figure>
+    <figure><div style="border-radius:7px"></div>7px · botão, campo, card</figure>
+    <figure><div style="border-radius:12px"></div>12px · foto, vidro</figure>
+    <figure><div style="border-radius:16px"></div>16px · painel, modal</figure>
+    <figure><div style="border-radius:999px;width:56px;height:56px;margin:20px auto 28px"></div>redondo · contador</figure>
+  </div>
+  <h3>Sombras</h3>
+  <p class="lead" style="margin-bottom:20px">Sempre no tom quente do texto, nunca preto. Três níveis apenas.</p>
+  <div class="sh">
+    <figure><div style="box-shadow:0 1px 2px rgba(44,34,36,.06)"></div>Baixa · cards</figure>
+    <figure><div style="box-shadow:0 6px 18px rgba(44,34,36,.08)"></div>Média · vidro sobre foto</figure>
+    <figure><div style="box-shadow:0 18px 40px rgba(44,34,36,.12)"></div>Alta · painel, modal</figure>
+  </div>
+</section>
+
+<section id="grade">
+  <h2>Grade e toque</h2>
+  <p class="lead">Celular nunca é computador encolhido, e computador nunca é celular esticado.</p>
+  <table>
+    <thead><tr><th>Tela</th><th>Largura</th><th>Colunas</th><th>Margem</th><th>Entre colunas</th></tr></thead>
+    <tbody>
+      <tr><td>Celular</td><td class="n">até 599px</td><td class="n">4</td><td class="n">20px</td><td class="n">12px</td></tr>
+      <tr><td>Tablet</td><td class="n">600–959px</td><td class="n">8</td><td class="n">32px</td><td class="n">16px</td></tr>
+      <tr><td>Computador</td><td class="n">960px ou mais</td><td class="n">12</td><td class="n">48px</td><td class="n">24px</td></tr>
+    </tbody>
+  </table>
+  <div class="grid-demo" style="grid-template-columns:repeat(12,1fr)">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+  <p class="note" style="margin-top:4px">Conteúdo até 1240px de largura no computador.</p>
+  <h3>Toque</h3>
+  <div class="demo"><button class="btn">Adicionar · 48px</button><button class="btn g">Agora não · 48px</button><button class="chip">Proteico · 40px</button></div>
+  <p class="note">Nenhuma área tocável abaixo de 44px. Chips têm 40px visíveis e área de toque estendida a 44px.</p>
+</section>
+
+<section id="fases">
+  <h2>Próximas fases</h2>
+  <table>
+    <tbody>
+      <tr><td>1 · Fundamentos</td><td>essência, tom de voz, o que a marca nunca é</td></tr>
+      <tr><td>4 · Logo</td><td>símbolo, versões, área de proteção, usos proibidos</td></tr>
+      <tr><td>5 · Foto e ícones</td><td>regras de foto a partir das referências; família de ícones própria</td></tr>
+      <tr><td>6 · Componentes</td><td>botões, cards, chips, painéis, oferta de bebida, estados</td></tr>
+      <tr><td>7 · Movimento e acessibilidade</td><td>curvas, tempos, contraste, reduzir movimento</td></tr>
+      <tr><td>8 · Aplicações</td><td>app, redes, embalagem, adesivo, cardápio impresso</td></tr>
+    </tbody>
+  </table>
+</section>
+</main>
+</div>
+</body>
+</html>
