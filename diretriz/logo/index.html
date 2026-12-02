@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bella Delivery — Fundamentos e exploração de logo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF7F2;--sf:#FFFDF9;--ink:#2C2224;--mute:#635559;--line:#958589;--act:#6E2430;--acc:#F0E2CF;--t1:#E6D6D2;--t2:#DCE0CC;--r:7px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Hanken Grotesk",sans-serif;font-weight:400;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:40px}h2{font-size:33px;margin-bottom:24px}h3{font-size:23px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+header.top{padding:64px 0 48px}.eyebrow{font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.12em;margin-bottom:12px}
+.lead{color:var(--mute);max-width:640px;margin-top:16px}
+section{padding:48px 0;border-top:1px solid #e9dfd6}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:var(--sf);border-radius:var(--r);padding:24px;box-shadow:0 1px 2px rgba(44,34,36,.06)}
+.essence{font-family:"Hanken Grotesk";font-size:28px;line-height:1.2;max-width:820px}
+.attrs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px}.attrs b{display:block;font-family:"Hanken Grotesk";font-weight:500;font-size:19px;margin-bottom:4px}.attrs p{margin:0;color:var(--mute);font-size:14px}
+.voice ul{margin:8px 0 0;padding-left:18px}.voice li{margin:6px 0}.do h3{color:#3d5a2e}.dont h3{color:var(--act)}
+.never{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.never span{background:var(--acc);border-radius:5px;padding:6px 12px;font-size:14px}
+.path{padding:48px 0;border-top:1px solid #e9dfd6}
+.phead{display:flex;gap:16px;align-items:baseline;margin-bottom:8px}.num{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.concept{color:var(--mute);max-width:680px;margin:0 0 24px}
+.flag{display:inline-block;font-size:12px;background:var(--t2);border-radius:5px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+.main{background:var(--sf);border-radius:12px;display:flex;align-items:center;justify-content:center;padding:56px 24px;min-height:300px}
+.main svg{width:min(460px,100%);height:auto;max-height:200px}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:16px}
+.tile{border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;min-height:200px;position:relative}
+.tile .lbl{position:absolute;left:12px;top:10px;font-size:12px;color:var(--mute)}.neg .lbl{color:#e8c9cd}
+.neg{background:var(--act)}.neg svg{width:min(300px,90%);height:auto;max-height:110px}
+.ico{width:112px;height:112px}
+.mini{background:var(--sf)}.mini .pair{display:flex;align-items:center;gap:16px}
+.apps{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:16px;margin-top:16px}
+.app{border-radius:12px;padding:24px;display:flex;align-items:center;justify-content:center;min-height:260px;position:relative}
+.app .lbl{position:absolute;left:12px;top:10px;font-size:12px;color:var(--mute)}
+.phone{width:150px;height:216px;border-radius:24px;background:linear-gradient(160deg,#cdbfb9,#e2d4c4);padding:22px 14px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px;align-content:start;border:5px solid #2c2224}
+.phone .ap{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:8px;color:#fff}.phone .ap i{width:26px;height:26px;border-radius:7px;background:rgba(255,255,255,.45);display:block}.phone .ap svg{width:26px;height:26px}
+.bar{width:100%;max-width:340px;background:var(--sf);border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(44,34,36,.1)}
+.bar .h{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #eee3d9}.bar .h svg.l{height:30px;width:auto}
+.bar .b{padding:14px 16px}.bar .b .t{font-family:"Hanken Grotesk";font-size:19px}.bar .b .s{font-size:12px;color:var(--mute)}
+.bar .ph{height:64px;border-radius:7px;background:var(--t1);margin-top:10px;display:flex;align-items:center;justify-content:center}
+.lid{width:170px;height:170px;border-radius:50%;background:#d9c4a7;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 8px #ceb795,0 6px 14px rgba(44,34,36,.15)}
+.lid .st{width:124px;height:124px;border-radius:50%;background:var(--sf);display:flex;align-items:center;justify-content:center}.lid svg{width:96px;height:auto;max-height:80px}
+table{width:100%;min-width:560px;border-collapse:collapse;background:var(--sf);border-radius:12px;overflow:hidden;font-size:14px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #eee3d9}th{font-weight:500;color:var(--mute);font-size:13px}
+td.c{text-align:center;font-variant-numeric:tabular-nums}tr.win{background:#f6ebe0}
+.tscroll{overflow-x:auto;border-radius:12px}
+.rec{background:var(--act);color:#fff;border-radius:12px;padding:32px;margin-top:24px}.rec h3{font-size:28px;margin-bottom:12px}.rec p{color:#f3dfe1;max-width:760px}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.op{background:var(--sf);border-radius:var(--r);padding:20px}.op b{display:block;font-weight:500;margin-bottom:4px}.op p{margin:0;color:var(--mute);font-size:14px}
+footer{padding:48px 0;color:var(--mute);font-size:13px}
+@media(max-width:900px){.attrs{grid-template-columns:1fr 1fr}.apps{grid-template-columns:1fr 1fr}.apps .app:nth-child(2){grid-column:1/-1;order:3}}
+@media(max-width:640px){h1{font-size:33px}h2{font-size:28px}.essence{font-size:23px}.grid2,.ops{grid-template-columns:1fr}.row{grid-template-columns:1fr 1fr}.row .neg{grid-column:1/-1}.apps{grid-template-columns:1fr}.apps .app:nth-child(2){grid-column:auto;order:0}.main{min-height:220px;padding:40px 16px}.wrap{padding:0 16px}}
+</style></head><body>
+<div class="wrap">
+<header class="top"><div class="eyebrow">Banca A · Fases 1 e 4</div><h1>Bella Delivery<br>fundamentos e seis caminhos de logo</h1>
+<p class="lead">Delivery de massas de restaurante próprio: massa fresca, molhos, pratos e o Monte seu Prato. Tudo aqui segue a diretriz aprovada (cores, Hanken Grotesk e Inter, raio 7px). Os logos são desenhados em SVG, sem mascote, sem bandeira, sem chef.</p></header>
+
+<section><div class="eyebrow">Fase 1</div><h2>Fundamentos</h2>
+<p class="essence">Massa feita de verdade, montada do seu jeito e entregue quente, com o cuidado de uma cozinha que você conhece.</p>
+<div class="attrs">
+<div><b>Calorosa</b><p>Acolhe sem exagero. Fala como quem cozinha para você.</p></div>
+<div><b>Feita à mão</b><p>Massa fresca, molho do dia. O detalhe aparece no desenho, não no adjetivo.</p></div>
+<div><b>Descomplicada</b><p>Montar um prato é tão fácil quanto escolher. Nada de cardápio confuso.</p></div>
+<div><b>Segura de si</b><p>Não precisa de clichê italiano para provar que sabe fazer massa.</p></div>
+</div>
+<div class="grid2 voice" style="margin-top:32px">
+<div class="card do"><h3>Faça</h3><ul>
+<li>"Seu tagliatelle saiu da cozinha. Chega em uns 25 minutos."</li>
+<li>"Escolha a massa. Depois a gente vê o molho."</li>
+<li>"Hoje tem pesto de manjericão fresco."</li>
+<li>"Pedido entregue. Bom apetite."</li></ul></div>
+<div class="card dont"><h3>Não faça</h3><ul>
+<li>"Mamma mia! Que delícia, hein?!" 🍝</li>
+<li>"Ei, paisano, bora de massinha?"</li>
+<li>"O MELHOR molho do UNIVERSO!!!"</li>
+<li>"Ops! Algo deu errado :( tente de novo"</li></ul></div>
+</div>
+<div style="margin-top:32px"><h3>O que a Bella nunca é</h3><div class="never">
+<span>caricata</span><span>cantina de novela</span><span>mascote ou chef de bigode</span><span>bandeira da Itália</span><span>garfo enrolando espaguete</span><span>emoji no lugar de palavra</span><span>gritando promoção</span><span>fast-food genérico</span></div></div>
+</section>
+
+<section style="padding-bottom:0"><div class="eyebrow">Fase 4</div><h2>Seis caminhos de logo</h2>
+<p class="lead" style="margin-top:0">Cada caminho mostra o logo principal, o ícone de app, a versão negativa no vinho, o tamanho mínimo em 24px e três aplicações rápidas.</p></section>
+<div id="paths"></div>
+
+<section><h2>Comparativo</h2><div class="tscroll"><table id="cmp"></table></div>
+<p style="font-size:13px;color:var(--mute)">Notas de 1 a 5, dadas em conjunto pela banca.</p>
+<div class="rec"><div class="eyebrow" style="color:#e8c9cd">Recomendação da banca</div><h3>Seguir o caminho 1, Rigatoni, com a ligadura do caminho 2 no nome</h3>
+<p>É o único caminho em que a massa é a própria letra: o B feito de dois tubos com estrias se lê como B primeiro e como massa logo depois, sem ilustração nem clichê. Funciona sozinho no ícone, aguenta 24px, carimba bem na tampa e cria um padrão de estrias para a embalagem e o app. Na próxima fase, o nome deve ganhar o “ll” ligado do caminho 2, desenhado no mesmo peso do símbolo.</p></div>
+<div class="ops">
+<div class="op"><b>Diretor de arte</b><p>O Rigatoni tem ideia própria e dono; os outros são bons, mas poderiam ser de qualquer restaurante.</p></div>
+<div class="op"><b>Designer de produto UI</b><p>O B de estrias vira ícone, favicon e marcador de carregamento sem precisar redesenhar nada.</p></div>
+<div class="op"><b>Designer de UX</b><p>Reconhecível em 24px na tela inicial e no topo do app, que é onde o cliente vê a marca todo dia.</p></div>
+<div class="op"><b>Motion designer</b><p>As estrias podem se preencher uma a uma como carregamento e o Ninho fica como animação secundária.</p></div>
+</div></section>
+<footer>Bella Delivery · exploração de logo · Banca A · documento interno para decisão</footer>
+</div>
+<script>
+const C={ink:'#2C2224',act:'#6E2430',acc:'#F0E2CF',sf:'#FFFDF9',bg:'#FBF7F2',neg:'#FBF7F2',t1:'#E6D6D2',t2:'#DCE0CC'};
+let uid=0;
+// Letras monolineares desenhadas: base y=70, altura-x y=30, ascendente y=0
+function mono(word,{gap=12,lig=false}={}){let x=0,d='',pos=[];const W={b:40,e:40,l:0,a:40};
+ for(const ch of word){pos.push([ch,x]);x+=W[ch]+gap}
+ for(let i=0;i<pos.length;i++){const [ch,p]=pos[i];
+  if(ch==='b')d+=`M${p} 0V70M${p} 50a20 20 0 1 0 40 0a20 20 0 1 0-40 0`;
+  if(ch==='e')d+=`M${p} 50H${p+40}A20 20 0 1 0 ${p+34.14} 64.14`;
+  if(ch==='a')d+=`M${p+40} 50a20 20 0 1 0-40 0a20 20 0 1 0 40 0M${p+40} 30V70`;
+  if(ch==='l'){if(lig&&pos[i+1]&&pos[i+1][0]==='l'){const q=pos[i+1][1],r=(q-p)/2;d+=`M${p} 0V${70-r}A${r} ${r} 0 0 0 ${q} ${70-r}V0`;i++}else d+=`M${p} 0V70`}}
+ return {d,w:x-gap}}
+const B=()=>mono('bella',{gap:12});
+// ---------- 1 Rigatoni
+function rigSym(f,bg){let s=`<rect x="0" y="0" width="14" height="80" rx="3" fill="${f}"/><rect x="18" y="0" width="40" height="37" rx="18.5" fill="${f}"/><rect x="18" y="41" width="46" height="39" rx="19.5" fill="${f}"/>`;
+ for(const x of [29,37,45])s+=`<line x1="${x}" y1="7" x2="${x}" y2="30" stroke="${bg}" stroke-width="2.6" stroke-linecap="round"/>`;
+ for(const x of [30,38,46,54])s+=`<line x1="${x}" y1="48" x2="${x}" y2="73" stroke="${bg}" stroke-width="2.6" stroke-linecap="round"/>`;return s}
+const L1={name:'Rigatoni',concept:'O B é feito de três peças de massa: uma haste e dois tubos de rigatoni com estrias, vistos de lado. A letra vem primeiro, a massa aparece no segundo olhar.',
+ full:(f,a,bg)=>`<svg viewBox="0 0 268 80"><g>${rigSym(f,bg)}</g><text x="84" y="50" font-family="Hanken Grotesk" font-weight="500" font-size="54" letter-spacing="-2" fill="${f}">bella</text><text x="86" y="76" font-family="Inter" font-weight="500" font-size="12.5" letter-spacing="4.2" fill="${a}">DELIVERY</text></svg>`,
+ sym:(f,a,bg)=>`<g transform="translate(18 10)">${rigSym(f,bg)}</g>`,symVB:'0 0 100 100',icoBg:C.act,icoF:C.acc};
+// ---------- 2 Ligadura
+const L2={name:'Ligadura',concept:'Grotesca geométrica desenhada letra a letra, em traço grosso e reto. Os dois “l” viram uma só peça em U, como uma fita de tagliatelle dobrada.',
+ full:(f,a)=>{const m=mono('bella',{gap:20,lig:true});return `<svg viewBox="-8 -8 ${m.w+16} 106"><path d="${m.d}" fill="none" stroke="${f}" stroke-width="13"/><text x="${m.w}" y="96" text-anchor="end" font-family="Inter" font-weight="500" font-size="13" letter-spacing="4" fill="${a}">DELIVERY</text></svg>`},
+ sym:(f)=>`<path d="M32 16V82M32 61a19 19 0 1 0 38 0a19 19 0 1 0-38 0" fill="none" stroke="${f}" stroke-width="12"/>`,symVB:'0 0 100 100',icoBg:C.ink,icoF:C.acc};
+// ---------- 3 Ninho
+function spiral(R){let d='',turns=3.6,n=220;for(let i=0;i<=n;i++){const t=i/n,ang=t*turns*2*Math.PI,r=3+t*(R-3);d+=(i?'L':'M')+(r*Math.cos(ang)).toFixed(2)+' '+(r*Math.sin(ang)).toFixed(2)}return d}
+const SP=spiral(25);
+const nest=(f,a,sw=3.4)=>`<circle r="34" fill="none" stroke="${a}" stroke-width="3"/><path d="${SP}" fill="none" stroke="${f}" stroke-width="${sw}" stroke-linecap="round"/>`;
+const L3={name:'Ninho',concept:'Um ninho de tagliatelle visto de cima, dentro da borda do prato: um símbolo geométrico, quase um selo de qualidade. O nome fica em grotesca leve, bem aberta.',
+ full:(f,a)=>`<svg viewBox="0 0 290 80"><g transform="translate(38 40)">${nest(f,a)}</g><text x="92" y="44" font-family="Hanken Grotesk" font-weight="400" font-size="44" letter-spacing="-1.2" fill="${f}">bella</text><text x="94" y="68" font-family="Inter" font-weight="400" font-size="13" letter-spacing="5.6" fill="${f}" opacity=".75">DELIVERY</text></svg>`,
+ sym:(f,a)=>`<g transform="translate(50 50) scale(1.05)">${nest(f,a,4)}</g>`,symVB:'0 0 100 100',icoBg:C.acc,icoF:C.act,icoA:C.act};
+// ---------- 4 Fio
+const L4={name:'Fio',concept:'Lettering monolinear fino em que o “a” não termina: o traço continua para fora do nome como um fio de massa fresca solto do garfo, e termina numa volta.',
+ full:(f,a)=>{const m=mono('bella',{gap:10});const ax=m.w;return `<svg viewBox="-6 -6 ${m.w+64} 122"><path d="${m.d}M${ax} 70C${ax} 80 ${ax+10} 82 ${ax+20} 76C${ax+32} 68 ${ax+46} 70 ${ax+50} 82C${ax+54} 94 ${ax+40} 100 ${ax+34} 92" fill="none" stroke="${f}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="0" y="106" font-family="Inter" font-weight="500" font-size="12" letter-spacing="4.6" fill="${a}">DELIVERY</text></svg>`},
+ sym:(f)=>`<path d="M58 50a17 17 0 1 0 0 1M58 32V60C58 68 63 70 68 67C74 63 80 64 82 71C84 78 77 82 73 77" fill="none" stroke="${f}" stroke-width="6" stroke-linecap="round"/>`,symVB:'0 0 100 100',icoBg:C.t2,icoF:C.ink};
+// ---------- 5 Selo
+const L5={name:'Selo',concept:'Um carimbo redondo pensado primeiro para a tampa da embalagem: texto corrido na borda e o “b” monolinear no centro. Feito para ser fechado, lacrado e reconhecido.',
+ full:(f,a,bg,small)=>{const id='sp'+(uid++);return `<svg viewBox="-62 -62 124 124"><defs><path id="${id}" d="M-47 0A47 47 0 1 1 47 0A47 47 0 1 1-47 0"/></defs><circle r="59" fill="none" stroke="${f}" stroke-width="2.4"/><circle r="36" fill="none" stroke="${f}" stroke-width="1.2"/><text font-family="Inter" font-weight="600" font-size="10.4" letter-spacing="2.6" fill="${f}"><textPath href="#${id}" textLength="290" lengthAdjust="spacing">BELLA DELIVERY · MASSA FRESCA · </textPath></text><path transform="translate(-13 -24) scale(.62)" d="M0 0V70M0 50a20 20 0 1 0 40 0a20 20 0 1 0-40 0" fill="none" stroke="${a}" stroke-width="7" stroke-linecap="round"/></svg>`},
+ sym:(f,a)=>`<circle cx="50" cy="50" r="33" fill="none" stroke="${f}" stroke-width="2.4"/><path transform="translate(37 23) scale(.75)" d="M0 0V70M0 50a20 20 0 1 0 40 0a20 20 0 1 0-40 0" fill="none" stroke="${f}" stroke-width="7" stroke-linecap="round"/>`,symVB:'0 0 100 100',icoBg:C.act,icoF:C.acc,
+ negFull:true};
+// ---------- 6 Puro
+const L6={name:'Puro',concept:'Só o nome, em grotesca de corpo regular com espaçamento ajustado à mão, e um ponto vinho no fim: o “ponto do molho”. É o mais silencioso e o mais fácil de usar.',
+ full:(f,a)=>`<svg viewBox="0 0 250 96"><text y="64" font-family="Hanken Grotesk" font-weight="400" font-size="74" fill="${f}"><tspan x="0">b</tspan><tspan dx="-1">e</tspan><tspan dx="-1.5">l</tspan><tspan dx="-1">l</tspan><tspan dx="-0.5">a</tspan></text><circle cx="166" cy="58" r="6.5" fill="${a}"/><text x="2" y="90" font-family="Inter" font-weight="400" font-size="12.5" letter-spacing="5" fill="${f}" opacity=".7">DELIVERY</text></svg>`,
+ sym:(f,a)=>`<text x="22" y="74" font-family="Hanken Grotesk" font-weight="400" font-size="78" fill="${f}">b</text><circle cx="74" cy="68" r="6.5" fill="${a}"/>`,symVB:'0 0 100 100',icoBg:C.sf,icoF:C.ink,icoA:C.act,icoBorder:true};
+const LS=[L1,L2,L3,L4,L5,L6];
+// ícone: quadrado com raio
+function icon(L,size){const a=L.icoA||L.icoF;return `<svg class="ico" viewBox="0 0 100 100" ${size?`style="width:${size}px;height:${size}px"`:''}><rect width="100" height="100" rx="22" fill="${L.icoBg}" ${L.icoBorder?'stroke="#e3d6cb" stroke-width="2"':''}/>${L.sym(L.icoF,a,L.icoBg)}</svg>`}
+function sized(svg,h){return svg.replace('<svg ',`<svg style="height:${h}px;width:auto" `)}
+let out='';
+LS.forEach((L,i)=>{const n=i+1;
+ const main=L.full(C.ink,L===L3?C.act:C.act,C.sf);
+ const neg=L.full(C.neg,C.acc,C.act);
+ const small=L.full(C.ink,C.act,C.sf);
+ const phone=`<div class="phone">${'<span class="ap"><i></i>&nbsp;</span>'.repeat(5)}<span class="ap">${icon(L,26)}Bella</span>${'<span class="ap"><i></i>&nbsp;</span>'.repeat(6)}</div>`;
+ const header=`<div class="bar"><div class="h">${sized(L.full(C.ink,C.act,C.sf),L===L5?44:30).replace('<svg ','<svg class="l" ')}<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${C.ink}" stroke-width="1.6"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></div><div class="b"><div class="t">Monte seu Prato</div><div class="s">Massa, molho, proteína e acompanhamentos</div><div class="ph">${sized(L.full('#b9a6a0','#b9a6a0',C.t1),L===L5?44:22)}</div></div></div>`;
+ const lid=`<div class="lid"><div class="st">${L===L5?L.full(C.act,C.act,C.sf):L.full(C.ink,C.act,C.sf)}</div></div>`;
+ out+=`<section class="path" id="c${n}"><div class="phead"><span class="num">0${n}</span><h2 style="margin:0">${L.name}</h2></div><p class="concept">${L.concept}</p>
+ <div class="main">${main}</div>
+ <div class="row"><div class="tile mini"><span class="lbl">Ícone de app</span>${icon(L)}</div>
+ <div class="tile neg"><span class="lbl">Negativo sobre vinho</span>${neg}</div>
+ <div class="tile mini"><span class="lbl">Mínimo · 24px</span><div class="pair">${icon(L,24)}${sized(small,24)}</div></div></div>
+ <div class="apps"><div class="app" style="background:${C.t1}"><span class="lbl">Tela do celular</span>${phone}</div>
+ <div class="app" style="background:${C.t2}"><span class="lbl">Topo do app</span>${header}</div>
+ <div class="app" style="background:${C.acc}"><span class="lbl">Tampa da embalagem</span>${lid}</div></div></section>`});
+document.getElementById('paths').innerHTML=out;
+const rows=[['Rigatoni',5,5,4,5,5],['Ligadura',4,4,5,4,3],['Ninho',4,4,4,5,4],['Fio',2,4,3,3,4],['Selo',2,3,5,3,3],['Puro',5,2,5,3,2]];
+const hd=['Caminho','Leitura em 24px','Distinção','Ícone de app','Embalagem','Fala de massa','Total'];
+document.getElementById('cmp').innerHTML='<tr>'+hd.map(h=>`<th>${h}</th>`).join('')+'</tr>'+rows.map((r,i)=>`<tr class="${i==0?'win':''}"><td>0${i+1} ${r[0]}</td>${r.slice(1).map(v=>`<td class="c">${v}</td>`).join('')}<td class="c"><b>${r.slice(1).reduce((a,b)=>a+b)}</b></td></tr>`).join('');
+</script></body></html>
