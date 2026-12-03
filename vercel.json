@@ -1,8 +1,37 @@
 {
   "cleanUrls": true,
-  "redirects": [{ "source": "/painel", "destination": "/admin", "permanent": false }],
+  "redirects": [
+    {
+      "source": "/painel",
+      "destination": "/admin",
+      "permanent": false
+    },
+    {
+      "source": "/central",
+      "destination": "/admin/central",
+      "permanent": false
+    }
+  ],
   "rewrites": [
-    { "source": "/:loja([a-z0-9-]{2,40})/painel", "destination": "/admin" },
-    { "source": "/:loja([a-z0-9-]{2,40})", "destination": "/" }
+    {
+      "source": "/admin/central",
+      "destination": "/central-app"
+    },
+    {
+      "source": "/motoboy",
+      "destination": "/admin"
+    },
+    {
+      "source": "/:loja([a-z0-9-]{2,40})/motoboy",
+      "destination": "/admin"
+    },
+    {
+      "source": "/:loja([a-z0-9-]{2,40})/painel",
+      "destination": "/admin"
+    },
+    {
+      "source": "/:loja([a-z0-9-]{2,40})",
+      "destination": "/"
+    }
   ]
 }

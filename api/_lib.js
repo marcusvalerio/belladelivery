@@ -37,6 +37,7 @@ export async function ctx(req, res, needAuth) {
   if (needAuth === true) {
     a = auth(req);
     if (!a || (a.t || "bella") !== T.slug) { send(res, 401, { error: "auth" }); return null; }
+    if (a.temp) { send(res, 403, { error: "Crie sua senha nova para continuar" }); return null; }
   }
   return { t: T.slug, T, a };
 }
@@ -54,6 +55,11 @@ export function auth(req) {
   if (e.length !== s.length || !crypto.timingSafeEqual(Buffer.from(e), Buffer.from(s))) return null;
   try { const p = JSON.parse(Buffer.from(b, "base64url").toString()); return p.exp > Date.now() ? p : null; } catch { return null; }
 }
+
+/* ---------- senha (scrypt) ---------- */
+export const hashPass = (s, salt = crypto.randomBytes(16).toString("hex")) => salt + ":" + crypto.scryptSync(String(s), salt, 32).toString("hex");
+export const checkPass = (s, h) => { const [salt, v] = String(h || "").split(":"); if (!salt || !v) return false; const a = Buffer.from(hashPass(s, salt).split(":")[1], "hex"), b = Buffer.from(v, "hex"); return a.length === b.length && crypto.timingSafeEqual(a, b); };
+export const isEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(e || "").trim());
 
 /* ---------- chave/valor ---------- */
 export async function ensureSeed(t) {

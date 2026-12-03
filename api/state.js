@@ -7,8 +7,8 @@ export default async function handler(req, res) {
     const now = (await sql`select now() as n`)[0].n;
     const since = q(req, "since");
     const kvRows = since
-      ? await sql`select key,value from kv where tenant=${t} and key not like 'img:%' and updated_at > ${since}`
-      : await sql`select key,value from kv where tenant=${t} and key not like 'img:%'`;
+      ? await sql`select key,value from kv where tenant=${t} and key not like 'img:%' and key <> 'owner' and updated_at > ${since}`
+      : await sql`select key,value from kv where tenant=${t} and key not like 'img:%' and key <> 'owner'`;
     const ord = since
       ? await sql`select num,status,data from orders where tenant=${t} and updated_at > ${since}`
       : await sql`select num,status,data from orders where tenant=${t} and (status not in ('entregue','cancelado') or created_at > now() - interval '35 days') order by created_at`;
