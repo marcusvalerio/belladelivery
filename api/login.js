@@ -1,5 +1,4 @@
-import crypto from "node:crypto";
-import { send, readBody, sign, auth, ensureSeed, kvGet, kvSet, q, ctx } from "./_lib.js";
+import { send, readBody, sign, auth, ensureSeed, kvGet, kvSet, q, ctx, hashPass, checkPass } from "./_lib.js";
 // Dono entra com e-mail e senha (chave "owner", nunca enviada ao navegador).
 // Equipe (atendente, cozinha, entregador) entra com PIN.
 // GET  /api/login            -> equipe (sem o dono) + se a conta do dono já existe
@@ -8,8 +7,7 @@ import { send, readBody, sign, auth, ensureSeed, kvGet, kvSet, q, ctx } from "./
 // POST {email,senha}         -> login do dono
 // POST {setup:1,pin,email,senha}            -> cria a conta do dono (primeira vez, prova com o PIN antigo)
 // POST {troca:1,atual,email,senha} + token  -> dono troca e-mail/senha
-const hash = (s, salt = crypto.randomBytes(16).toString("hex")) => salt + ":" + crypto.scryptSync(String(s), salt, 32).toString("hex");
-const check = (s, h) => { const [salt, v] = String(h || "").split(":"); if (!salt || !v) return false; const a = Buffer.from(hash(s, salt).split(":")[1], "hex"), b = Buffer.from(v, "hex"); return a.length === b.length && crypto.timingSafeEqual(a, b); };
+const hash = hashPass, check = checkPass;
 const mail = e => String(e || "").trim().toLowerCase();
 const okPass = s => typeof s === "string" && s.length >= 8;
 const slow = () => new Promise(r => setTimeout(r, 300));

@@ -55,6 +55,11 @@ export function auth(req) {
   try { const p = JSON.parse(Buffer.from(b, "base64url").toString()); return p.exp > Date.now() ? p : null; } catch { return null; }
 }
 
+/* ---------- senha (scrypt) ---------- */
+export const hashPass = (s, salt = crypto.randomBytes(16).toString("hex")) => salt + ":" + crypto.scryptSync(String(s), salt, 32).toString("hex");
+export const checkPass = (s, h) => { const [salt, v] = String(h || "").split(":"); if (!salt || !v) return false; const a = Buffer.from(hashPass(s, salt).split(":")[1], "hex"), b = Buffer.from(v, "hex"); return a.length === b.length && crypto.timingSafeEqual(a, b); };
+export const isEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(e || "").trim());
+
 /* ---------- chave/valor ---------- */
 export async function ensureSeed(t) {
   const r = await sql`select count(*)::int as n from kv where tenant=${t} and key not like 'img:%'`;

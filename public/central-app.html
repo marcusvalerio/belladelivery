@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<title>Central</title>
+<style>
+:root{--bg:#F7F1E1;--card:#FFFBF0;--ink:#3F121D;--mut:#6B4A50;--line:#E2D7C3;--line2:#D2C4AC;--act:#B8301B;--dot:#F03C22;--ice:#BEE3EA;--ok:#2F6B3F;--r:10px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px 64px}
+header{display:flex;align-items:center;gap:16px;height:64px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.logo{width:84px;color:var(--ink);display:block}.logo svg{display:block;width:100%;height:auto}
+header .ctx{color:var(--mut);font-size:13px;border-left:1px solid var(--line2);padding-left:14px}
+header .sp{flex:1}
+nav.tabs{display:flex;gap:4px}
+nav.tabs button{background:none;border:0;padding:8px 12px;border-radius:8px;color:var(--mut);font:500 14px Inter;cursor:pointer;min-height:40px}
+nav.tabs button.on{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+h1{font:600 28px/1.15 "Hanken Grotesk",sans-serif;letter-spacing:-.02em;margin:0}
+h1 i{font-style:normal;color:var(--dot)}
+h2{font:600 18px/1.3 "Hanken Grotesk",sans-serif;margin:0 0 4px}
+.sub{color:var(--mut);margin:6px 0 0;font-size:14px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:28px}
+.kpi{background:var(--card);padding:16px 20px}.kpi span{display:block;color:var(--mut);font-size:13px}.kpi b{display:block;font:600 28px/1.2 "Hanken Grotesk",sans-serif;font-variant-numeric:tabular-nums;margin-top:4px}
+.list{display:grid;gap:12px}
+.r{display:grid;grid-template-columns:minmax(220px,1.4fr) 2fr auto;gap:20px;align-items:center}
+.r h3{font:600 17px "Hanken Grotesk",sans-serif;margin:0}
+.meta{color:var(--mut);font-size:13px;margin-top:2px}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.st span{display:block;color:var(--mut);font-size:12px}.st b{font-weight:600;font-variant-numeric:tabular-nums}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--mut);margin-left:8px;vertical-align:2px}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.tag.on{color:var(--ok)}.tag.off{color:var(--act)}.tag.pause{color:#8A6A1E}
+.links{display:flex;gap:14px;margin-top:8px;font-size:13px}.links a{color:var(--ink);text-underline-offset:3px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+button,.btn{font:500 14px Inter,sans-serif;border:1px solid var(--line2);background:var(--card);border-radius:8px;padding:0 14px;min-height:40px;cursor:pointer;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button:hover{background:#fff}
+button.pri{background:var(--act);border-color:var(--act);color:#FFFBF0}button.pri:hover{background:#9E2816}
+button.dang{color:var(--act)}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.menu{position:relative}
+input,select{font:inherit;padding:0 12px;min-height:44px;border:1px solid var(--line2);border-radius:8px;width:100%;background:#fff;color:var(--ink)}
+label{display:grid;gap:6px;font-size:13px;color:var(--mut);font-weight:500}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.err{color:var(--act);font-size:14px;min-height:20px;margin:10px 0 0}
+.hint{color:var(--mut);font-size:13px}
+.login{max-width:380px;margin:14vh auto}.login .logo{width:120px;margin-bottom:28px}
+dialog{border:1px solid var(--line);border-radius:12px;padding:24px;max-width:460px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(63,18,29,.35)}
+dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font-weight:500;color:var(--mut);font-size:12px;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.chk{display:grid;grid-template-columns:20px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.chk:last-child{border-bottom:0}
+.ic{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#FFFBF0;font-size:12px;font-weight:600}
+.ic.ok{background:var(--ok)}.ic.no{background:var(--act)}
+.chk small{color:var(--mut);font-size:13px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.empty{color:var(--mut);font-size:14px;padding:8px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#FFFBF0;padding:12px 18px;border-radius:10px;font-size:14px;z-index:9;animation:tin .18s ease-out}
+@keyframes tin{from{opacity:0;transform:translate(-50%,8px)}}
+@media (max-width:900px){.kpis{grid-template-columns:1fr 1fr}.r{grid-template-columns:1fr}.acts{justify-content:flex-start}.g2{grid-template-columns:1fr}header .ctx{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="wrap" id="app"></div>
+<div id="live" role="status" aria-live="polite" style="position:absolute;left:-9999px"></div>
+<script>
+const MLOGO="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-10 -740 2754 770\" role=\"img\" aria-label=\"Bella\"><g transform=\"scale(1,-1)\" fill=\"currentColor\"><path transform=\"translate(0.0,0)\" d=\"M38 654V700H389Q525 700 592.0 654.0Q659 608 659 523Q659 411 524 372Q609 358 655.5 315.0Q702 272 702 200Q702 109 623.0 54.5Q544 0 393 0H38V46H91Q125 46 125 88V612Q125 654 91 654ZM355 654H260V391H364Q526 391 526 517Q526 587 485.5 620.5Q445 654 355 654ZM559 195Q559 271 517.0 308.5Q475 346 377 346H260V85Q260 46 297 46H398Q559 46 559 195Z\"/><path transform=\"translate(722.0,0)\" d=\"M539 167Q522 82 464.0 36.0Q406 -10 311 -10Q197 -10 122.5 60.5Q48 131 48 252Q48 374 121.0 444.5Q194 515 306 515Q411 515 478.5 447.0Q546 379 546 256H184Q184 235 185 226Q193 40 334 40Q341 40 355 42Q461 49 487 167ZM307 471Q195 471 185 300H425Q421 471 307 471Z\"/><path transform=\"translate(1280.0,0)\" d=\"M230 720V76Q230 44 257 44H308V0H22V44H72Q99 44 99 76V644Q99 676 72 676H22V720Z\"/><path transform=\"translate(1546.0,0)\" d=\"M230 720V76Q230 44 257 44H308V0H22V44H72Q99 44 99 76V644Q99 676 72 676H22V720Z\"/><path transform=\"translate(1846.0,0)\" d=\"M602 98Q602 7 525 -6Q497 -10 467 -3Q395 7 377 70H372Q317 2 223 -7Q202 -10 172 -8Q112 -4 77.0 29.0Q42 62 42 112Q42 159 66.0 190.0Q90 221 147 241Q169 249 180 252Q270 281 306.5 296.5Q343 312 354.5 324.0Q366 336 366 358V367Q364 411 333.5 439.0Q303 467 242 467Q235 467 231 466Q174 462 139 429Q150 429 158 424Q189 414 189 379Q189 351 170.5 336.0Q152 321 125 321Q110 321 98 327Q81 332 70.0 347.5Q59 363 59 385Q59 389 60 391Q63 440 122.0 477.5Q181 515 280 515Q386 515 439.5 473.0Q493 431 496 339Q497 332 497 319V92Q497 45 528 45Q533 45 535 46Q558 51 561 86Q561 89 561.5 95.0Q562 101 562 105V133H602ZM254 53Q293 53 322.5 74.0Q352 95 361 130Q366 150 366 167V276Q343 264 310.5 251.5Q278 239 256.5 230.5Q235 222 214.0 209.5Q193 197 182.5 178.5Q172 160 172 135Q172 95 194.5 74.0Q217 53 254 53Z\"/><path fill=\"currentColor\" transform=\"translate(2441.0,0)\" d=\"M146 -10Q111 -10 89.5 10.0Q68 30 68.0 64.0Q68 98 89.5 118.0Q111 138 146 138Q182 138 203.5 118.0Q225 98 225.0 64.0Q225 30 203.5 10.0Q182 -10 146 -10Z\"/></g></svg>";
+const $=s=>document.querySelector(s),app=$("#app");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl=c=>(Number(c||0)/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const ago=s=>{if(!s)return"nenhum ainda";const m=Math.round((Date.now()-new Date(s))/60000);return m<1?"agora":m<60?`há ${m} min`:m<1440?`há ${Math.round(m/60)} h`:`há ${Math.round(m/1440)} dias`};
+let TOKEN=null;try{TOKEN=localStorage.getItem("central-token")}catch(e){}
+let LIST=[],HEALTH=null,TAB="lojas";
+function toast(m){document.querySelectorAll(".toast").forEach(x=>x.remove());const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);$("#live").textContent=m;setTimeout(()=>d.remove(),2600)}
+async function api(body,qs=""){const r=await fetch("/api/central"+qs,{method:body?"POST":"GET",headers:{"content-type":"application/json",...(TOKEN?{authorization:"Bearer "+TOKEN}:{})},body:body?JSON.stringify(body):undefined});
+  const j=await r.json().catch(()=>({}));if(r.status===401&&!(body&&body.action==="login")){logout();throw new Error("Sessão expirada")}if(!r.ok)throw new Error(j.error||"Erro "+r.status);return j}
+function logout(){TOKEN=null;try{localStorage.removeItem("central-token")}catch(e){}loginView()}
+function loginView(){app.innerHTML=`<div class="login"><span class="logo">${MLOGO}</span><h1>Central<i>.</i></h1><p class="sub">Administração do sistema</p>
+  <form id="lf" style="margin-top:24px;display:grid;gap:14px"><label>Senha da central<input type="password" id="pw" autocomplete="current-password" required autofocus></label><p class="err" id="le" role="alert"></p><button class="pri" style="justify-content:center">Entrar</button></form></div>`;
+  $("#lf").onsubmit=async e=>{e.preventDefault();$("#le").textContent="";const b=e.submitter;b.disabled=true;try{const j=await api({action:"login",senha:$("#pw").value});TOKEN=j.token;try{localStorage.setItem("central-token",TOKEN)}catch(e){}load()}catch(err){$("#le").textContent=err.message;b.disabled=false}}}
+async function load(){try{[LIST,HEALTH]=await Promise.all([api(),api(null,"?health=1")]);view()}catch(e){if(TOKEN)app.innerHTML=`<p class="err">${esc(e.message)}</p>`}}
+function shell(body){const bad=HEALTH?HEALTH.checks.filter(c=>!c.ok).length+(HEALTH.stuck.length?1:0):0;
+  return`<header><span class="logo">${MLOGO}</span><span class="ctx">Central</span><span class="sp"></span>
+   <nav class="tabs"><button data-tab="lojas" class="${TAB==="lojas"?"on":""}">Restaurantes</button><button data-tab="saude" class="${TAB==="saude"?"on":""}">Saúde${bad?` (${bad})`:""}</button><button data-tab="nova" class="${TAB==="nova"?"on":""}">Cadastrar</button></nav>
+   <button onclick="load()">Atualizar</button><button onclick="logout()">Sair</button></header>${body}`}
+function view(){app.innerHTML=shell(TAB==="saude"?vSaude():TAB==="nova"?vNova():vLojas());if(TAB==="nova")bindNova()}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-tab]");if(t){TAB=t.dataset.tab;view()}});
+function vLojas(){const H=location.origin,act=LIST.filter(r=>r.active);
+  return`<div class="top"><div><h1>Restaurantes<i>.</i></h1><p class="sub">${LIST.length} cadastrado${LIST.length===1?"":"s"}, ${act.length} ativo${act.length===1?"":"s"}</p></div></div>
+  <div class="kpis"><div class="kpi"><span>Restaurantes ativos</span><b>${act.length}</b></div><div class="kpi"><span>Pedidos em 24h</span><b>${LIST.reduce((s,r)=>s+r.hoje,0)}</b></div>
+   <div class="kpi"><span>Pedidos em 30 dias</span><b>${LIST.reduce((s,r)=>s+r.mes,0)}</b></div><div class="kpi"><span>Vendido em 30 dias</span><b>${brl(LIST.reduce((s,r)=>s+Number(r.fat_mes),0))}</b></div></div>
+  <div class="list">${LIST.map(r=>{const site=r.slug==="bella"?H+"/":H+"/"+r.slug,pn=r.slug==="bella"?H+"/admin":H+"/"+r.slug+"/painel",noOwn=HEALTH&&HEALTH.noOwner.some(x=>x.slug===r.slug);
+   return`<div class="card r"><div><h3>${esc(r.name)}<span class="tag ${r.active?"on":"off"}">${r.active?"Ativo":"Desativado"}</span></h3>
+     <div class="meta">${esc(r.owner||"Dono não informado")}${r.phone?" · "+esc(r.phone):""}${noOwn?` · <b style="color:var(--act);font-weight:500">sem login do dono</b>`:""}</div>
+     <div class="links"><a href="${site}" target="_blank" rel="noopener">Abrir site</a><a href="${pn}" target="_blank" rel="noopener">Abrir painel</a></div></div>
+    <div class="st"><div><span>Pedidos 24h</span><b>${r.hoje}</b></div><div><span>Vendas 30 dias</span><b>${brl(r.fat_mes)}</b></div><div><span>Último pedido</span><b>${ago(r.ultimo)}</b></div></div>
+    <div class="acts"><button onclick="ownerDlg('${r.slug}')">Login do dono</button><button onclick="teamDlg('${r.slug}')">Equipe e loja</button>
+     <button onclick="toggle('${r.slug}',${!r.active})">${r.active?"Desativar":"Reativar"}</button>${r.slug==="bella"?"":`<button class="dang" onclick="del('${r.slug}')">Excluir</button>`}</div></div>`}).join("")||`<p class="empty">Nenhum restaurante ainda.</p>`}</div>`}
+function vSaude(){if(!HEALTH)return"";const h=HEALTH,c=h.counts||{};
+  return`<div class="top"><div><h1>Saúde do sistema<i>.</i></h1><p class="sub">Verificado ${new Date(h.at).toLocaleTimeString("pt-BR")} · região ${esc(h.region)}</p></div></div>
+  <div class="kpis"><div class="kpi"><span>Restaurantes</span><b>${c.lojas??"–"}</b></div><div class="kpi"><span>Pedidos na última hora</span><b>${c.hora??"–"}</b></div><div class="kpi"><span>Pedidos no total</span><b>${c.pedidos??"–"}</b></div><div class="kpi"><span>Tamanho do banco</span><b>${esc(c.tamanho??"–")}</b></div></div>
+  <div class="card"><h2>Verificações</h2>${h.checks.map(k=>`<div class="chk"><span class="ic ${k.ok?"ok":"no"}" aria-hidden="true">${k.ok?"✓":"!"}</span><div><b style="font-weight:500">${esc(k.k)}</b><br><small>${esc(k.info)}</small></div><small>${k.ok?"OK":"Atenção"}</small></div>`).join("")}</div>
+  <div class="g2"><div class="card"><h2>Pedidos parados</h2><p class="hint" style="margin:0 0 8px">Em aberto há mais de 45 minutos sem mudar de status.</p>
+   ${h.stuck.length?`<table><thead><tr><th>Loja</th><th>Pedido</th><th>Status</th><th class="n">Parado</th></tr></thead><tbody>${h.stuck.map(s=>`<tr><td>${esc(s.tenant)}</td><td>#${s.num}</td><td>${esc(s.status)}</td><td class="n">${Math.round(s.idle/60)} min</td></tr>`).join("")}</tbody></table>`:`<p class="empty">Nenhum pedido parado.</p>`}</div>
+   <div class="card"><h2>Lojas sem login do dono</h2><p class="hint" style="margin:0 0 8px">O dono só entra no painel depois que o e-mail e a senha forem criados.</p>
+   ${h.noOwner.length?h.noOwner.map(n=>`<div class="chk" style="grid-template-columns:1fr auto"><span>${esc(n.name)}</span><button onclick="ownerDlg('${n.slug}')">Criar login</button></div>`).join(""):`<p class="empty">Todas as lojas ativas têm login do dono.</p>`}</div></div>`}
+function vNova(){return`<div class="top"><div><h1>Cadastrar restaurante<i>.</i></h1><p class="sub">A loja começa pausada e vazia. O dono entra com o e-mail e a senha abaixo e segue o checklist do painel.</p></div></div>
+  <form id="nf" class="card"><div class="form">
+   <label>Nome do restaurante<input id="n_name" placeholder="Cantina do Zé" required></label>
+   <label>Endereço no site<input id="n_slug" placeholder="cantina-do-ze" pattern="[a-z0-9-]{2,40}" required></label>
+   <label>Nome do dono<input id="n_owner" placeholder="José" required></label>
+   <label>WhatsApp do dono<input id="n_phone" placeholder="(11) 99999-0000" inputmode="tel"></label>
+   <label>E-mail do dono (login)<input id="n_email" type="email" required autocomplete="off"></label>
+   <label>Senha inicial (8+ caracteres)<input id="n_senha" type="text" minlength="8" required autocomplete="off"></label></div>
+   <p class="hint">Site em <b>${esc(location.host)}/<span id="n_prev">endereco</span></b> · painel em <b>/<span id="n_prev2">endereco</span>/painel</b></p>
+   <p class="err" id="ne" role="alert"></p><button class="pri">Cadastrar restaurante</button></form>`}
+function bindNova(){const sl=t=>t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);
+  let touched=false;const ns=$("#n_slug"),prev=()=>{$("#n_prev").textContent=$("#n_prev2").textContent=ns.value||"endereco"};
+  $("#n_name").oninput=e=>{if(!touched){ns.value=sl(e.target.value);prev()}};ns.oninput=()=>{touched=true;ns.value=sl(ns.value);prev()};
+  $("#nf").onsubmit=async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;$("#ne").textContent="";
+   try{await api({action:"create",name:$("#n_name").value,slug:ns.value,owner:$("#n_owner").value,phone:$("#n_phone").value,email:$("#n_email").value,senha:$("#n_senha").value});TAB="lojas";await load();toast("Restaurante cadastrado")}catch(err){$("#ne").textContent=err.message;b.disabled=false}}}
+function dlg(html,onsubmit){const d=document.createElement("dialog");d.innerHTML=html;document.body.appendChild(d);d.addEventListener("close",()=>d.remove());d.showModal();
+  const f=d.querySelector("form");if(f)f.onsubmit=async e=>{e.preventDefault();if(e.submitter&&e.submitter.value==="x")return d.close();const er=d.querySelector(".err");er.textContent="";try{await onsubmit(Object.fromEntries(new FormData(f)),d)}catch(x){er.textContent=x.message}};return d}
+async function ownerDlg(slug){const r=LIST.find(x=>x.slug===slug),info=await api(null,"?loja="+encodeURIComponent(slug));
+  dlg(`<form><h2>Login do dono</h2><p class="hint" style="margin:0 0 16px">${esc(r.name)} · ${info.owner?`atual: <b>${esc(info.owner.email)}</b>. Salvar troca o e-mail e a senha.`:"ainda não existe. Crie aqui e mande para o dono."}</p>
+   <div style="display:grid;gap:12px"><label>E-mail<input name="email" type="email" value="${esc(info.owner?info.owner.email:"")}" required></label><label>Nova senha (8+ caracteres)<input name="senha" type="text" minlength="8" required autocomplete="off"></label></div>
+   <p class="err" role="alert"></p><div class="row"><button value="x" formnovalidate>Cancelar</button><button class="pri">Salvar login</button></div></form>`,
+   async(v,d)=>{await api({action:"owner",slug,email:v.email,senha:v.senha,name:r.owner});d.close();toast("Login do dono salvo");load()})}
+async function teamDlg(slug){const r=LIST.find(x=>x.slug===slug),info=await api(null,"?loja="+encodeURIComponent(slug));
+  const d=dlg(`<form><h2>Equipe e loja</h2><p class="hint" style="margin:0 0 12px">${esc(r.name)}</p>
+   <div class="chk" style="grid-template-columns:1fr auto;padding-top:0"><div><b style="font-weight:500">Loja ${info.paused?"pausada":"recebendo pedidos"}</b><br><small>Pausar fecha o site para novos pedidos.</small></div><button type="button" id="pz">${info.paused?"Reabrir":"Pausar"}</button></div>
+   <table><thead><tr><th>Pessoa</th><th>Função</th><th></th></tr></thead><tbody>${info.team.map(u=>`<tr><td>${esc(u.name)}</td><td>${({dono:"Dono (e-mail)",atendente:"Atendente",cozinha:"Cozinha",entregador:"Entregador"})[u.role]||esc(u.role)}</td><td class="n">${u.role==="dono"?"":`<button type="button" data-np="${esc(u.id)}">Novo PIN</button>`}</td></tr>`).join("")||`<tr><td colspan="3" class="empty">Sem equipe</td></tr>`}</tbody></table>
+   <p class="err" role="alert"></p><div class="row"><button value="x" formnovalidate>Fechar</button></div></form>`,async()=>{});
+  d.querySelector("#pz").onclick=async()=>{await api({action:"pause",slug,paused:!info.paused});d.close();toast(info.paused?"Loja reaberta":"Loja pausada")};
+  d.querySelectorAll("[data-np]").forEach(b=>b.onclick=async()=>{const pin=String(Math.floor(1000+Math.random()*9000));try{await api({action:"teamPin",slug,id:b.dataset.np,pin});b.outerHTML=`<b>PIN ${pin}</b>`}catch(x){d.querySelector(".err").textContent=x.message}})}
+async function toggle(slug,active){if(!active&&!confirm("Desativar? O site e o painel dessa loja param de funcionar até reativar."))return;await api({action:"toggle",slug,active});toast(active?"Reativado":"Desativado");load()}
+async function del(slug){const c=prompt(`Excluir de vez "${slug}", com pedidos, cardápio e equipe? Não tem volta.\nDigite ${slug} para confirmar:`);if(c==null)return;try{await api({action:"delete",slug,confirm:c.trim()});toast("Excluído");load()}catch(e){toast(e.message)}}
+TOKEN?load():loginView();
+</script></body></html>

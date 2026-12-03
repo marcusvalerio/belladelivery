@@ -5,9 +5,18 @@
       "source": "/painel",
       "destination": "/admin",
       "permanent": false
+    },
+    {
+      "source": "/central",
+      "destination": "/admin/central",
+      "permanent": false
     }
   ],
   "rewrites": [
+    {
+      "source": "/admin/central",
+      "destination": "/central-app"
+    },
     {
       "source": "/motoboy",
       "destination": "/admin"

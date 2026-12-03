@@ -12,7 +12,8 @@ Primeiro acesso ao painel: Bella, PIN 1234. Troque os PINs em Configurações �
 
 ## Vários restaurantes
 
-- `/central`: admin central (senha na variável `CENTRAL_PASSWORD`). Cadastra restaurantes, vê pedidos e vendas, troca o PIN do dono, desativa.
+- `/admin/central`: admin central (senha na variável `CENTRAL_PASSWORD`). Cadastra restaurantes, cria e redefine o login do dono (e-mail e senha), gera PIN novo para a equipe, pausa ou desativa a loja e mostra a saúde do sistema (banco, variáveis, pedidos parados, lojas sem login do dono).
+- Login: o dono entra com e-mail e senha (guardada com scrypt na chave `owner`); a equipe entra com PIN.
 - `/<loja>`: site do restaurante · `/<loja>/painel`: painel. Sem loja na URL (`/`, `/admin`) = loja `bella`.
 - No banco, `kv` e `orders` têm a coluna `tenant`; a tabela `tenants` lista os restaurantes.
 - Loja nova começa **pausada**, com cardápio de exemplo e só o usuário dono.
