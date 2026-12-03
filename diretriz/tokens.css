@@ -1,18 +1,18 @@
 /* Bella Delivery — tokens da diretriz
    Fase 2 (tipografia e cores) e Fase 3 (medidas) aprovadas */
 :root{
-  /* Cores */
-  --color-bg: #FBF7F2;
-  --color-surface: #FFFDF9;
-  --color-ink: #2C2224;
-  --color-mute: #635559;
-  --color-line: #958589;
-  --color-action: #6E2430;
-  --color-on-action: #FFFFFF;
-  --color-accent: #F0E2CF;
-  --color-tint1: #E6D6D2;
-  --color-tint2: #DCE0CC;
-
+  /* Cores — paleta 2 (vinho noite, tomate, gelo, off-white)
+     Proporção: 70% base (off-white + creme) · 15% vinho noite · 10% tomate · 5% gelo */
+  --color-bg: #F7F1E1;          /* base: fundo do app (70%, com surface) */
+  --color-surface: #FFFBF0;     /* base: cartões */
+  --color-ink: #3F121D;         /* vinho noite: texto, cabeçalho (15%) */
+  --color-mute: #6B4A50;        /* texto secundário */
+  --color-line: #D9CDB8;        /* divisórias (decorativo) */
+  --color-action: #F03C22;      /* tomate: botão, destaque (10%) */
+  --color-on-action: #3F121D;   /* texto no botão tomate: vinho, nunca branco */
+  --color-action-text: #B8301B; /* tomate para preço e link no claro (5,4:1) */
+  --color-ice: #BEE3EA;         /* gelo: só em pontos (5%) — recado sobre vinho; no tomate só grande */
+  --color-on-dark: #F7F1E1;     /* texto no vinho noite */
   /* Tipografia — escala 1,2 sobre 16px, arredondada */
   --font-title: "Hanken Grotesk", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
