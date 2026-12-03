@@ -6,14 +6,18 @@ R=lambda x,y,w,h,rx,t="ink":{"tone":t,"type":"rect","x":x,"y":y,"width":w,"heigh
 I=[]
 def add(n,l,g,s,tags=[]): I.append({"name":n,"label":l,"group":g,"tags":tags,"shapes":s})
 # prato de espaguete (frontal, monte com voltas recortadas + garfo enrolado)
+K=lambda d,w=3.2:{"tone":"ink","type":"path","d":d,"bar":w}
 add("espaguete","Espaguete","massas",[
- F("M12 36c0-12 9-20 20-20s20 8 20 20z"),
- F("M3 35h58c-1 9-12 15-29 15S4 44 3 35z"),
- R(21,49,22,5,2.5),
- B("M8 39c8 4 40 4 48 0"),
- B("M17 32c0-7 7-12 15-12s15 5 15 12"),
- B("M23 32c0-4 4-7 9-7s9 3 9 7"),
- B("M29 32c0-1.5 1.5-2.5 3-2.5s3 1 3 2.5"),
+ K("M9 37a23 20 0 0 1 46 0",3),
+ K("M15 37a17 14 0 0 1 34 0",3),
+ K("M19 37a9 9 0 0 1 18 0",3),
+ K("M23 37a5 5 0 0 1 10 0",3),
+ B("M27 37a9 9 0 0 1 18 0",7),B("M31 37a5 5 0 0 1 10 0",7),
+ K("M27 37a9 9 0 0 1 18 0",3),
+ K("M31 37a5 5 0 0 1 10 0",3),
+ K("M4 41c0-2 12-3 28-3s28 1 28 3c0 6-12 9-28 9S4 47 4 41z",3),
+ K("M14 45c5 2 11 3 18 3s13-1 18-3",2.6),
+ K("M24 53h16",3.4),
 ])
 add("penne","Penne","massas",[
  F("M8 48 36 12c2-2 5-2 7 0l12 9c2 2 2 5 0 7L28 58c-2 2-5 2-7 0L8 52z"),
