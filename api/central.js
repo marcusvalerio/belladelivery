@@ -1,20 +1,31 @@
 import crypto from "node:crypto";
-import { sql, send, readBody, sign, auth, kvSet, kvGet, hashPass, isEmail, q } from "./_lib.js";
+import { sql, send, readBody, sign, auth, kvSet, kvGet, hashPass, checkPass, isEmail, q } from "./_lib.js";
 import { DEFAULTS } from "./_defaults.js";
 // Admin central: cria e gerencia restaurantes.
 // POST {action:"login", senha} | GET (lista) | GET ?health=1 | GET ?loja=slug (detalhe)
 // POST {action:"create"|"toggle"|"owner"|"ownerReset"|"teamPin"|"pause"|"delete", ...}
-const SENHA = process.env.CENTRAL_PASSWORD || "";
+const SENHA = process.env.CENTRAL_PASSWORD || "12345678910"; // provisória: troca obrigatória no primeiro acesso
+const TEMP = "12345678910";
 function ok(a, b) { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); }
 export default async function handler(req, res) {
   try {
     const b = req.method === "POST" ? await readBody(req) : {};
     if (b.action === "login") {
       await new Promise(r => setTimeout(r, 400));
-      if (!SENHA || !ok(b.senha || "", SENHA)) return send(res, 401, { error: "Senha incorreta" });
-      return send(res, 200, { token: sign({ central: true }) });
+      const st = await kvGet("_sys", "central");
+      if (st) { if (!checkPass(b.senha || "", st.hash)) return send(res, 401, { error: "Senha incorreta" }); return send(res, 200, { token: sign({ central: true }) }); }
+      if (!ok(b.senha || "", SENHA)) return send(res, 401, { error: "Senha incorreta" });
+      return send(res, 200, { token: sign({ central: true, temp: true }), mustChange: true });
     }
     const a = auth(req); if (!a || !a.central) return send(res, 401, { error: "auth" });
+    if (b.action === "setpass") {
+      const n = String(b.senha || "");
+      if (n.length < 10) return send(res, 400, { error: "A senha nova precisa ter pelo menos 10 caracteres." });
+      if (n === TEMP || n === SENHA) return send(res, 400, { error: "Escolha uma senha diferente da provisória." });
+      await kvSet("_sys", "central", { hash: hashPass(n), at: new Date().toISOString() });
+      return send(res, 200, { ok: true, token: sign({ central: true }) });
+    }
+    if (a.temp) return send(res, 403, { error: "troca", mustChange: true });
 
     if (req.method === "GET" && q(req, "health")) {
       const t0 = Date.now(); let db = true, dbErr = "";
@@ -23,7 +34,7 @@ export default async function handler(req, res) {
       const checks = [
         { k: "Banco de dados", ok: db, info: db ? `respondeu em ${ms} ms` : dbErr },
         { k: "Segredo dos tokens (APP_SECRET)", ok: !!process.env.APP_SECRET && process.env.APP_SECRET !== "dev-secret-troque", info: process.env.APP_SECRET ? "configurado" : "usando o valor padrão: configure na Vercel" },
-        { k: "Senha da central (CENTRAL_PASSWORD)", ok: SENHA.length >= 10, info: SENHA.length >= 10 ? "configurada" : "curta demais: use 10+ caracteres" },
+        { k: "Senha da central", ok: !!(await kvGet("_sys", "central").catch(() => null)), info: (await kvGet("_sys", "central").catch(() => null)) ? "senha própria definida" : "ainda é a provisória: troque já" },
       ];
       let stuck = [], noOwner = [], counts = {};
       if (db) {
@@ -74,7 +85,7 @@ export default async function handler(req, res) {
         cats: [], products: [], stock: [], zones: [], holidays: [],
         hours: [0,1,2,3,4,5,6].map(() => ({ on: false, a: "11:00", b: "23:00" })) };
       for (const [k, v] of Object.entries(seed)) await kvSet(slug, k, v);
-      await kvSet(slug, "owner", { id: "u1", email, hash: hashPass(senha) });
+      await kvSet(slug, "owner", { id: "u1", email, hash: hashPass(senha), mustChange: true });
       return send(res, 200, { ok: true });
     }
     const T = (await sql`select slug from tenants where slug=${slug}`)[0];
@@ -93,7 +104,7 @@ export default async function handler(req, res) {
       const users = (await kvGet(slug, "users")) || [];
       let u = users.find(x => x.role === "dono");
       if (!u) { u = { id: "u" + Date.now().toString(36), name: String(b.name || "Dono").slice(0, 40), role: "dono", pin: String(Math.floor(1000 + Math.random() * 9000)) }; users.push(u); await kvSet(slug, "users", users); }
-      await kvSet(slug, "owner", { id: u.id, email, hash: hashPass(senha) });
+      await kvSet(slug, "owner", { id: u.id, email, hash: hashPass(senha), mustChange: true });
       return send(res, 200, { ok: true });
     }
     if (b.action === "teamPin") {

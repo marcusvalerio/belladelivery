@@ -37,6 +37,7 @@ export async function ctx(req, res, needAuth) {
   if (needAuth === true) {
     a = auth(req);
     if (!a || (a.t || "bella") !== T.slug) { send(res, 401, { error: "auth" }); return null; }
+    if (a.temp) { send(res, 403, { error: "Crie sua senha nova para continuar" }); return null; }
   }
   return { t: T.slug, T, a };
 }

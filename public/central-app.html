@@ -74,12 +74,15 @@ let TOKEN=null;try{TOKEN=localStorage.getItem("central-token")}catch(e){}
 let LIST=[],HEALTH=null,TAB="lojas";
 function toast(m){document.querySelectorAll(".toast").forEach(x=>x.remove());const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);$("#live").textContent=m;setTimeout(()=>d.remove(),2600)}
 async function api(body,qs=""){const r=await fetch("/api/central"+qs,{method:body?"POST":"GET",headers:{"content-type":"application/json",...(TOKEN?{authorization:"Bearer "+TOKEN}:{})},body:body?JSON.stringify(body):undefined});
-  const j=await r.json().catch(()=>({}));if(r.status===401&&!(body&&body.action==="login")){logout();throw new Error("Sessão expirada")}if(!r.ok)throw new Error(j.error||"Erro "+r.status);return j}
+  const j=await r.json().catch(()=>({}));if(r.status===401&&!(body&&body.action==="login")){logout();throw new Error("Sessão expirada")}if(r.status===403&&j.mustChange){changeView();throw new Error("troca")}if(!r.ok)throw new Error(j.error||"Erro "+r.status);return j}
 function logout(){TOKEN=null;try{localStorage.removeItem("central-token")}catch(e){}loginView()}
 function loginView(){app.innerHTML=`<div class="login"><span class="logo">${MLOGO}</span><h1>Central<i>.</i></h1><p class="sub">Administração do sistema</p>
   <form id="lf" style="margin-top:24px;display:grid;gap:14px"><label>Senha da central<input type="password" id="pw" autocomplete="current-password" required autofocus></label><p class="err" id="le" role="alert"></p><button class="pri" style="justify-content:center">Entrar</button></form></div>`;
-  $("#lf").onsubmit=async e=>{e.preventDefault();$("#le").textContent="";const b=e.submitter;b.disabled=true;try{const j=await api({action:"login",senha:$("#pw").value});TOKEN=j.token;try{localStorage.setItem("central-token",TOKEN)}catch(e){}load()}catch(err){$("#le").textContent=err.message;b.disabled=false}}}
-async function load(){try{[LIST,HEALTH]=await Promise.all([api(),api(null,"?health=1")]);view()}catch(e){if(TOKEN)app.innerHTML=`<p class="err">${esc(e.message)}</p>`}}
+  $("#lf").onsubmit=async e=>{e.preventDefault();$("#le").textContent="";const b=e.submitter;b.disabled=true;try{const j=await api({action:"login",senha:$("#pw").value});TOKEN=j.token;try{localStorage.setItem("central-token",TOKEN)}catch(e){}j.mustChange?changeView():load()}catch(err){$("#le").textContent=err.message;b.disabled=false}}}
+function changeView(){app.innerHTML=`<div class="login"><span class="logo">${MLOGO}</span><h1>Crie sua senha<i>.</i></h1><p class="sub">Você entrou com a senha provisória. Escolha uma senha própria (10+ caracteres) para continuar.</p>
+  <form id="cf" style="margin-top:24px;display:grid;gap:14px"><label>Nova senha<input type="password" id="np1" autocomplete="new-password" minlength="10" required autofocus></label><label>Repita a nova senha<input type="password" id="np2" autocomplete="new-password" required></label><p class="err" id="ce" role="alert"></p><button class="pri" style="justify-content:center">Salvar e entrar</button></form></div>`;
+  $("#cf").onsubmit=async e=>{e.preventDefault();$("#ce").textContent="";if($("#np1").value!==$("#np2").value){$("#ce").textContent="As senhas não conferem";return}const b=e.submitter;b.disabled=true;try{const r=await api({action:"setpass",senha:$("#np1").value});TOKEN=r.token;try{localStorage.setItem("central-token",TOKEN)}catch(e){}toast("Senha da central criada");load()}catch(err){$("#ce").textContent=err.message;b.disabled=false}}}
+async function load(){try{[LIST,HEALTH]=await Promise.all([api(),api(null,"?health=1")]);view()}catch(e){if(TOKEN&&e.message!=="troca")app.innerHTML=`<p class="err">${esc(e.message)}</p>`}}
 function shell(body){const bad=HEALTH?HEALTH.checks.filter(c=>!c.ok).length+(HEALTH.stuck.length?1:0):0;
   return`<header><span class="logo">${MLOGO}</span><span class="ctx">Central</span><span class="sp"></span>
    <nav class="tabs"><button data-tab="lojas" class="${TAB==="lojas"?"on":""}">Restaurantes</button><button data-tab="saude" class="${TAB==="saude"?"on":""}">Saúde${bad?` (${bad})`:""}</button><button data-tab="nova" class="${TAB==="nova"?"on":""}">Cadastrar</button></nav>
@@ -105,14 +108,14 @@ function vSaude(){if(!HEALTH)return"";const h=HEALTH,c=h.counts||{};
    ${h.stuck.length?`<table><thead><tr><th>Loja</th><th>Pedido</th><th>Status</th><th class="n">Parado</th></tr></thead><tbody>${h.stuck.map(s=>`<tr><td>${esc(s.tenant)}</td><td>#${s.num}</td><td>${esc(s.status)}</td><td class="n">${Math.round(s.idle/60)} min</td></tr>`).join("")}</tbody></table>`:`<p class="empty">Nenhum pedido parado.</p>`}</div>
    <div class="card"><h2>Lojas sem login do dono</h2><p class="hint" style="margin:0 0 8px">O dono só entra no painel depois que o e-mail e a senha forem criados.</p>
    ${h.noOwner.length?h.noOwner.map(n=>`<div class="chk" style="grid-template-columns:1fr auto"><span>${esc(n.name)}</span><button onclick="ownerDlg('${n.slug}')">Criar login</button></div>`).join(""):`<p class="empty">Todas as lojas ativas têm login do dono.</p>`}</div></div>`}
-function vNova(){return`<div class="top"><div><h1>Cadastrar restaurante<i>.</i></h1><p class="sub">A loja começa pausada e vazia. O dono entra com o e-mail e a senha abaixo e segue o checklist do painel.</p></div></div>
+function vNova(){return`<div class="top"><div><h1>Cadastrar restaurante<i>.</i></h1><p class="sub">A loja começa pausada e vazia. O dono entra com o e-mail e a senha provisória, cria a senha dele e segue o checklist do painel.</p></div></div>
   <form id="nf" class="card"><div class="form">
    <label>Nome do restaurante<input id="n_name" placeholder="Cantina do Zé" required></label>
    <label>Endereço no site<input id="n_slug" placeholder="cantina-do-ze" pattern="[a-z0-9-]{2,40}" required></label>
    <label>Nome do dono<input id="n_owner" placeholder="José" required></label>
    <label>WhatsApp do dono<input id="n_phone" placeholder="(11) 99999-0000" inputmode="tel"></label>
    <label>E-mail do dono (login)<input id="n_email" type="email" required autocomplete="off"></label>
-   <label>Senha inicial (8+ caracteres)<input id="n_senha" type="text" minlength="8" required autocomplete="off"></label></div>
+   <label>Senha provisória<input id="n_senha" type="text" minlength="8" value="12345678910" required autocomplete="off"></label></div>
    <p class="hint">Site em <b>${esc(location.host)}/<span id="n_prev">endereco</span></b> · painel em <b>/<span id="n_prev2">endereco</span>/painel</b></p>
    <p class="err" id="ne" role="alert"></p><button class="pri">Cadastrar restaurante</button></form>`}
 function bindNova(){const sl=t=>t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);
@@ -124,7 +127,7 @@ function dlg(html,onsubmit){const d=document.createElement("dialog");d.innerHTML
   const f=d.querySelector("form");if(f)f.onsubmit=async e=>{e.preventDefault();if(e.submitter&&e.submitter.value==="x")return d.close();const er=d.querySelector(".err");er.textContent="";try{await onsubmit(Object.fromEntries(new FormData(f)),d)}catch(x){er.textContent=x.message}};return d}
 async function ownerDlg(slug){const r=LIST.find(x=>x.slug===slug),info=await api(null,"?loja="+encodeURIComponent(slug));
   dlg(`<form><h2>Login do dono</h2><p class="hint" style="margin:0 0 16px">${esc(r.name)} · ${info.owner?`atual: <b>${esc(info.owner.email)}</b>. Salvar troca o e-mail e a senha.`:"ainda não existe. Crie aqui e mande para o dono."}</p>
-   <div style="display:grid;gap:12px"><label>E-mail<input name="email" type="email" value="${esc(info.owner?info.owner.email:"")}" required></label><label>Nova senha (8+ caracteres)<input name="senha" type="text" minlength="8" required autocomplete="off"></label></div>
+   <div style="display:grid;gap:12px"><label>E-mail<input name="email" type="email" value="${esc(info.owner?info.owner.email:"")}" required></label><label>Senha provisória<input name="senha" type="text" minlength="8" value="12345678910" required autocomplete="off"></label><p class="hint" style="margin:0">No primeiro acesso o dono é obrigado a criar uma senha própria.</p></div>
    <p class="err" role="alert"></p><div class="row"><button value="x" formnovalidate>Cancelar</button><button class="pri">Salvar login</button></div></form>`,
    async(v,d)=>{await api({action:"owner",slug,email:v.email,senha:v.senha,name:r.owner});d.close();toast("Login do dono salvo");load()})}
 async function teamDlg(slug){const r=LIST.find(x=>x.slug===slug),info=await api(null,"?loja="+encodeURIComponent(slug));

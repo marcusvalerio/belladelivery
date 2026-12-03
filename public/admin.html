@@ -469,7 +469,7 @@ h1.t{font-size:28px!important;line-height:1.15;letter-spacing:-.02em}
 @keyframes tin{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
 /* motoboy e cozinha: ação principal no tomate escuro */
 .m-go{background:var(--act)!important;color:var(--on-act)!important;border-color:var(--act)!important}
-@media (max-width:860px){.top{padding:0 14px!important}.hctx{display:none}.me>span:last-child{display:none}nav{top:60px!important;padding:8px 12px!important;gap:4px}nav button{min-height:40px!important;height:40px;white-space:nowrap;flex:none}}
+@media (max-width:860px){.top{padding:0 14px!important}.hctx{display:none}.me>span:last-child{display:none}nav{top:60px!important;padding:8px 12px!important;gap:4px}nav button{min-height:40px!important;height:40px;white-space:nowrap;flex:none}.wrap{align-content:start;grid-template-rows:auto 1fr}nav{align-self:start;height:auto}}
 @media (prefers-reduced-motion:reduce){.enter,.oc.new.enter,.toast{animation:none!important}}
 
 /* login-2026 */
@@ -646,6 +646,11 @@ const NAV=[["pedidos","","Pedidos",["dono","atendente"]],["cozinha","","Cozinha"
 const cur=()=>S.users.find(u=>u.id===S.user);
 function render(){
   const u=cur();if(!u){app.innerHTML=vLogin();return}
+  if(S.mustChange){app.innerHTML=`<div class="login"><span class="llogo">${MLOGO}</span><h2 class="lh" style="margin-top:28px">Crie sua senha</h2><p class="sub">Você entrou com uma senha provisória. Escolha uma senha só sua para continuar.</p>
+   <form class="lform" data-form="troca"><label class="lbl">Senha provisória<input class="in" name="atual" type="password" autocomplete="current-password" required></label>
+   <label class="lbl">Nova senha (8+ caracteres)<input class="in" name="senha" type="password" autocomplete="new-password" minlength="8" required></label>
+   <label class="lbl">Repita a nova senha<input class="in" name="senha2" type="password" autocomplete="new-password" required></label>
+   ${S.loginErr?`<p class="lerr" role="alert">${esc(S.loginErr)}</p>`:""}<button class="btn red" type="submit">Salvar e entrar</button></form><button class="lnk" data-act="logout">Sair</button></div>`;return}
   if(window.MOTO){document.body.classList.add("moto");
     if(u.role!=="entregador"){app.innerHTML=`<div class="login"><span class="logo" style="font-size:40px">${esc(window.LOJA_NOME||"Bella")}<span class="dot">.</span></span><p class="sub" style="margin:12px auto 20px">Esta página é só para entregadores.</p><a class="btn" href="${PAINEL}">Ir para o painel</a> <button class="btn ghost" data-act="logout">Sair</button></div>`;return}
     S.courier=u.rider;app.innerHTML=vMoto();return}
@@ -1192,17 +1197,17 @@ addEventListener("pointermove",e=>{if(!drag)return;const p=svgPt(e),z=S.zones.fi
   redraw()});
 addEventListener("pointerup",()=>{if(drag){drag=null;save()}});
 async function afterLogin(j){TOKEN=j.token;try{localStorage.setItem("bella-token",TOKEN)}catch(e){}
-  S.user=j.user.id;S.loginSel=null;S.loginErr="";await pull(true);const u=cur();if(!u)return;S.view=(NAV.find(n=>n[3].includes(u.role))||["pedidos"])[0];S.cTab="rota";render()}
+  S.user=j.user.id;S.mustChange=!!j.mustChange;S.loginSel=null;S.loginErr="";if(S.mustChange){S.users=[{id:j.user.id,name:j.user.name,role:j.user.role}];return render()}await pull(true);const u=cur();if(!u)return;S.view=(NAV.find(n=>n[3].includes(u.role))||["pedidos"])[0];S.cTab="rota";render()}
 document.addEventListener("submit",async e=>{const f=e.target.closest("form[data-form]");if(!f)return;e.preventDefault();const v=Object.fromEntries(new FormData(f)),k=f.dataset.form;
   const btn=f.querySelector("button[type=submit]");
   try{
     if(k==="setup"){if(v.senha!==v.senha2)throw new Error("As senhas não conferem");btn.disabled=true;await afterLogin(await api("/api/login",{method:"POST",body:JSON.stringify({setup:1,pin:v.pin,email:v.email,senha:v.senha})}));S.ownerReady=true;return}
     if(k==="dono"){btn.disabled=true;return await afterLogin(await api("/api/login",{method:"POST",body:JSON.stringify({email:v.email,senha:v.senha})}))}
-    if(k==="troca"){if(v.senha&&v.senha!==v.senha2)throw new Error("As senhas novas não conferem");btn.disabled=true;const r=await api("/api/login",{method:"POST",body:JSON.stringify({troca:1,atual:v.atual,email:v.email,senha:v.senha})});f.reset();toast("Acesso atualizado: "+r.email);btn.disabled=false;return}
-  }catch(x){btn.disabled=false;const m=x.message==="auth"?"Sessão expirada":x.message;if(k==="troca"){toast(m);return}S.loginErr=m;render()}
+    if(k==="troca"){if(v.senha&&v.senha!==v.senha2)throw new Error("As senhas novas não conferem");btn.disabled=true;const r=await api("/api/login",{method:"POST",body:JSON.stringify({troca:1,atual:v.atual,email:v.email,senha:v.senha})});if(r.token){TOKEN=r.token;try{localStorage.setItem("bella-token",TOKEN)}catch(e){}}f.reset();btn.disabled=false;if(S.mustChange){S.mustChange=false;S.loginErr="";await pull(true);render();toast("Senha criada");return}toast("Acesso atualizado: "+r.email);return}
+  }catch(x){btn.disabled=false;const m=x.message==="auth"?"Sessão expirada":x.message;if(k==="troca"&&!S.mustChange){toast(m);return}S.loginErr=m;render()}
 });
 async function boot(){fresh();try{Object.assign(S,JSON.parse(localStorage.getItem("bella-ui")||"{}"))}catch(e){}
-  if(TOKEN){try{const me=await api("/api/login?me=1");S.user=me.id;await pull(true)}catch(e){S.user=null}}
+  if(TOKEN){try{const me=await api("/api/login?me=1");S.user=me.id;S.mustChange=!!me.mustChange;if(S.mustChange){S.users=[{id:me.id,name:"",role:me.role}];return render()}await pull(true)}catch(e){S.user=null}}
   if(!S.user){try{setTeam(await(await fetch("/api/login")).json())}catch(e){S.loginUsers=[]}}
   if(!S.courier&&S.riders[0])S.courier=S.riders[0].id;render()}
 boot();

@@ -21,7 +21,7 @@ export default async function handler(req, res) {
     const dono = users.find(u => u.role === "dono");
     const out = u => ({ token: sign({ t, id: u.id, role: u.role }), user: { id: u.id, name: u.name, role: u.role }, loja: T.name });
     if (req.method === "GET") {
-      if (q(req, "me")) { const a = auth(req); const u = a && (a.t || "bella") === t && users.find(x => x.id === a.id); return u ? send(res, 200, { id: u.id, role: u.role }) : send(res, 401, { error: "auth" }); }
+      if (q(req, "me")) { const a = auth(req); const u = a && (a.t || "bella") === t && users.find(x => x.id === a.id); return u ? send(res, 200, { id: u.id, role: u.role, mustChange: u.role === "dono" && !!(owner && owner.mustChange) }) : send(res, 401, { error: "auth" }); }
       return send(res, 200, { team: users.filter(u => u.role !== "dono").map(u => ({ id: u.id, name: u.name, role: u.role })), owner: !!owner });
     }
     if (req.method !== "POST") return send(res, 405, { error: "método" });
@@ -41,15 +41,16 @@ export default async function handler(req, res) {
       if (!check(b.atual, owner.hash)) return send(res, 401, { error: "Senha atual incorreta" });
       const n = { ...owner };
       if (b.email) { if (!/^\S+@\S+\.\S+$/.test(mail(b.email))) return send(res, 400, { error: "E-mail inválido" }); n.email = mail(b.email); }
-      if (b.senha) { if (!okPass(b.senha)) return send(res, 400, { error: "A senha precisa ter pelo menos 8 caracteres" }); n.hash = hash(b.senha); }
+      if (b.senha) { if (!okPass(b.senha)) return send(res, 400, { error: "A senha precisa ter pelo menos 8 caracteres" }); if (check(b.senha, owner.hash)) return send(res, 400, { error: "Escolha uma senha diferente da atual" }); n.hash = hash(b.senha); delete n.mustChange; }
+      else if (owner.mustChange) return send(res, 400, { error: "Crie uma senha nova para continuar" });
       await kvSet(t, "owner", n);
-      return send(res, 200, { ok: true, email: n.email });
+      return send(res, 200, { ok: true, email: n.email, token: sign({ t, id: a.id, role: a.role }) });
     }
     if (b.email !== undefined) {
       await slow();
       const u = owner && users.find(x => x.id === owner.id);
       if (!u || mail(b.email) !== owner.email || !check(b.senha, owner.hash)) return send(res, 401, { error: "E-mail ou senha incorretos" });
-      return send(res, 200, out(u));
+      return send(res, 200, { ...out(u), ...(owner.mustChange ? { token: sign({ t, id: u.id, role: u.role, temp: true }), mustChange: true } : {}) });
     }
     const u = users.find(x => x.id === b.id);
     await slow();
