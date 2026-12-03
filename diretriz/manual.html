@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bella · Diretriz de marca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: sóbrio, preciso, quente — manual de marca
+   IDEA: caderno de especificação de uma casa de comida bem feita
+   PICTURE: cada token desenhado em tamanho real, ao lado do uso no app
+   COLOUR and TYPE: a própria marca — creme, vinho, Hanken Grotesk + Inter
+   LAYOUT: índice fixo à esquerda no computador; coluna única no celular */
+:root{color-scheme:light;
+  --bg:#F7F1E1;--surface:#FFFBF0;--ink:#3F121D;--mute:#6B4A50;--line:#B9A894;--action:#F03C22;--on:#3F121D;--atext:#B8301B;--ice:#BEE3EA;--t2:#FFFBF0;
+  --ft:"Hanken Grotesk",system-ui,sans-serif;--fb:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--ft);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1240px;margin:0 auto;padding:0 48px;gap:48px}
+nav{position:sticky;top:0;height:100vh;padding:48px 0;font-size:14px}
+nav b{display:block;font-family:var(--ft);font-weight:500;font-size:22px;margin-bottom:24px}
+nav a{display:flex;align-items:center;min-height:36px;color:var(--mute);text-decoration:none}
+nav a:hover{color:var(--atext)}
+nav .soon{opacity:.55}
+main{padding:48px 0 96px}
+header{padding-bottom:48px;border-bottom:1px solid color-mix(in srgb,var(--line) 40%,transparent)}
+header h1{font-size:40px;max-width:16ch}
+header p{color:var(--mute);max-width:60ch;margin:16px 0 0}
+section{padding:48px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 40%,transparent)}
+section h2{font-size:28px;margin-bottom:8px}
+.lead{color:var(--mute);margin:0 0 32px;max-width:62ch}
+h3{font-size:19px;margin:32px 0 12px}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.sw{background:var(--surface);border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(63,18,29,.06)}
+.sw div{height:96px}
+.sw p{margin:0;padding:12px;font-size:13px;color:var(--mute)}.sw p b{display:block;color:var(--ink);font-weight:500;font-size:14px}
+.ty{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 25%,transparent)}
+.ty span{font-size:13px;color:var(--mute)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--surface);border-radius:12px;padding:24px;box-shadow:0 1px 2px rgba(63,18,29,.06)}
+.big{font-size:64px;line-height:1;margin:8px 0 12px}
+.sp{display:flex;align-items:center;gap:16px;padding:6px 0}
+.sp i{display:block;height:16px;background:var(--action);border-radius:2px}
+.sp code,.mono{font:13px ui-monospace,Menlo,monospace;color:var(--mute);width:120px;flex:none}
+.rad{display:flex;flex-wrap:wrap;gap:24px}
+.rad figure{margin:0;font-size:13px;color:var(--mute);text-align:center}
+.rad div{width:96px;height:96px;background:var(--t2);border:1px solid color-mix(in srgb,var(--line) 50%,transparent);margin-bottom:8px}
+.sh{display:flex;flex-wrap:wrap;gap:32px}
+.sh figure{margin:0;font-size:13px;color:var(--mute);text-align:center}
+.sh div{width:150px;height:96px;background:var(--surface);border-radius:12px;margin-bottom:12px}
+.grid-demo{display:grid;gap:12px;margin:12px 0 4px}
+.grid-demo i{height:56px;background:color-mix(in srgb,var(--action) 14%,transparent);border-radius:3px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid color-mix(in srgb,var(--line) 30%,transparent)}
+th{font-weight:500;color:var(--mute);font-size:13px}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn{font:15px var(--fb);height:48px;padding:0 24px;border-radius:7px;border:0;background:var(--action);color:var(--on)}
+.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.chip{font:14px var(--fb);height:40px;padding:0 14px;border-radius:5px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.demo{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.ok{color:#2F6B3F;font-size:13px}
+.note{font-size:13px;color:var(--mute);margin-top:16px}
+@media(max-width:860px){.wrap{grid-template-columns:1fr;padding:0 20px;gap:0}nav{position:static;height:auto;padding:24px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px}nav b{width:100%;margin:0}.pair{grid-template-columns:1fr}.ty{grid-template-columns:1fr;gap:2px}header h1{font-size:33px}.big{font-size:48px}}
+.dot{color:var(--action)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}.tiles>div{height:150px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.icg{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:12px}.icg figure{margin:0;background:var(--surface);border-radius:12px;padding:12px 4px 8px;text-align:center;font-size:12px;color:var(--mute)}
+.bar{display:flex;height:64px;border-radius:12px;overflow:hidden;font-size:13px;font-weight:600}.bar div{display:flex;align-items:flex-end;padding:8px}
+.glass{position:relative;height:220px;border-radius:12px;overflow:hidden;background:#8a5a3c center/cover}.glass p{position:absolute;left:12px;bottom:12px;margin:0;padding:12px 16px;border-radius:12px;font-size:14px;backdrop-filter:blur(18px)}
+.fly{width:56px;height:56px;border-radius:12px;background:var(--action);animation:fly 2.4s infinite cubic-bezier(.5,0,.6,1)}
+.bag{padding:10px 16px;border-radius:7px;background:var(--ink);color:var(--bg);font-weight:600;animation:puff 2.4s infinite}
+@keyframes fly{0%,20%{transform:none;opacity:1}55%{transform:translate(180px,-30px) scale(.2);opacity:.3}56%,100%{opacity:0}}
+@keyframes puff{0%,55%{transform:none}62%{transform:scale(1.15,1.22)}70%{transform:scale(.95)}78%,100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.fly,.bag{animation:none}}
+ul.r{margin:0;padding-left:18px}ul.r li{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Seções">
+  <b>Bella<span class="dot">.</span></b>
+  <a href="#essencia">1 · Essência e voz</a>
+  <a href="#logo">2 · Logo e ponto</a>
+  <a href="#cores">3 · Cores</a>
+  <a href="#tipo">4 · Tipografia</a>
+  <a href="#espaco">5 · Espaço</a>
+  <a href="#curvas">5 · Curvas e sombras</a>
+  <a href="#grade">5 · Grade e toque</a>
+  <a href="#icones">6 · Ícones</a>
+  <a href="#vidro">7 · Vidro</a>
+  <a href="#movimento">8 · Movimento</a>
+  <a href="#padroes">9 · Padrões de tela</a>
+  <a href="#fotos">10 · Fotos</a>
+</nav>
+<main>
+<header>
+  <h1>Diretriz de marca Bella<span class="dot">.</span></h1>
+  <p>Versão de dezembro de 2026. Atualizada com a nova paleta, títulos em 600, ícones, vidro, movimento e os padrões do app.</p>
+</header>
+<section id="essencia">
+<h2>Essência<span class="dot">.</span></h2>
+<p class="lead">Massa fresca, feita hoje. Uma cozinha de massas que entrega em casa o que serve no balcão.</p>
+<table><tbody>
+<tr><td><b>Somos</b></td><td>quentes, diretos, italianos na medida</td></tr>
+<tr><td><b>Nunca somos</b></td><td>caricatura de cantina, exagero, urgência falsa</td></tr>
+<tr><td><b>O app promete</b></td><td>pedir fácil de achar e rápido de fazer</td></tr></tbody></table>
+<h3>Voz</h3><table><thead><tr><th>Momento</th><th>Escrevemos</th><th>Evitamos</th></tr></thead><tbody>
+<tr><td>Oferta</td><td>Quer uma bebida para acompanhar?</td><td>Não esqueça sua bebida!</td></tr>
+<tr><td>Recusa</td><td>Agora não</td><td>Não, obrigado</td></tr>
+<tr><td>Confirmação</td><td>Grazie! Pedido confirmado.</td><td>Mamma mia, deu certo!</td></tr>
+<tr><td>Esgotado</td><td>Acabou hoje · Me avise quando voltar</td><td>Indisponível</td></tr></tbody></table>
+</section>
+
+<section id="logo">
+<h2>Logo<span class="dot">.</span></h2>
+<p class="lead">Bella. em Zodiak 700, vetorizada. Os dois “l” fundidos na base e o ponto fechando o nome.</p>
+<div class="card" style="display:flex;justify-content:center;padding:48px"><svg aria-label="Bella" width="420" height="110" viewBox="0 0 420 110"><g transform="scale(0.14339) translate(10,740)"><g transform="scale(1,-1)" fill="#3F121D"><path transform="translate(0.0,0)" d="M38 654V700H389Q525 700 592.0 654.0Q659 608 659 523Q659 411 524 372Q609 358 655.5 315.0Q702 272 702 200Q702 109 623.0 54.5Q544 0 393 0H38V46H91Q125 46 125 88V612Q125 654 91 654ZM355 654H260V391H364Q526 391 526 517Q526 587 485.5 620.5Q445 654 355 654ZM559 195Q559 271 517.0 308.5Q475 346 377 346H260V85Q260 46 297 46H398Q559 46 559 195Z"/><path transform="translate(722.0,0)" d="M539 167Q522 82 464.0 36.0Q406 -10 311 -10Q197 -10 122.5 60.5Q48 131 48 252Q48 374 121.0 444.5Q194 515 306 515Q411 515 478.5 447.0Q546 379 546 256H184Q184 235 185 226Q193 40 334 40Q341 40 355 42Q461 49 487 167ZM307 471Q195 471 185 300H425Q421 471 307 471Z"/><path transform="translate(1280.0,0)" d="M230 720V76Q230 44 257 44H308V0H22V44H72Q99 44 99 76V644Q99 676 72 676H22V720Z"/><path transform="translate(1546.0,0)" d="M230 720V76Q230 44 257 44H308V0H22V44H72Q99 44 99 76V644Q99 676 72 676H22V720Z"/><path transform="translate(1846.0,0)" d="M602 98Q602 7 525 -6Q497 -10 467 -3Q395 7 377 70H372Q317 2 223 -7Q202 -10 172 -8Q112 -4 77.0 29.0Q42 62 42 112Q42 159 66.0 190.0Q90 221 147 241Q169 249 180 252Q270 281 306.5 296.5Q343 312 354.5 324.0Q366 336 366 358V367Q364 411 333.5 439.0Q303 467 242 467Q235 467 231 466Q174 462 139 429Q150 429 158 424Q189 414 189 379Q189 351 170.5 336.0Q152 321 125 321Q110 321 98 327Q81 332 70.0 347.5Q59 363 59 385Q59 389 60 391Q63 440 122.0 477.5Q181 515 280 515Q386 515 439.5 473.0Q493 431 496 339Q497 332 497 319V92Q497 45 528 45Q533 45 535 46Q558 51 561 86Q561 89 561.5 95.0Q562 101 562 105V133H602ZM254 53Q293 53 322.5 74.0Q352 95 361 130Q366 150 366 167V276Q343 264 310.5 251.5Q278 239 256.5 230.5Q235 222 214.0 209.5Q193 197 182.5 178.5Q172 160 172 135Q172 95 194.5 74.0Q217 53 254 53Z"/><path fill="#F03C22" transform="translate(2441.0,0)" d="M146 -10Q111 -10 89.5 10.0Q68 30 68.0 64.0Q68 98 89.5 118.0Q111 138 146 138Q182 138 203.5 118.0Q225 98 225.0 64.0Q225 30 203.5 10.0Q182 -10 146 -10Z"/></g></g></svg></div>
+<h3>Pares de cor aprovados</h3><div class="tiles">
+<div style="background:#3F121D"><svg aria-label="Bella" width="150" height="39" viewBox="0 0 150 39"><g transform="scale(0.05121) translate(10,740)"><g transform="scale(1,-1)" fill="#F03C22"><path transform="translate(0.0,0)" d="M38 654V700H389Q525 700 592.0 654.0Q659 608 659 523Q659 411 524 372Q609 358 655.5 315.0Q702 272 702 200Q702 109 623.0 54.5Q544 0 393 0H38V46H91Q125 46 125 88V612Q125 654 91 654ZM355 654H260V391H364Q526 391 526 517Q526 587 485.5 620.5Q445 654 355 654ZM559 195Q559 271 517.0 308.5Q475 346 377 346H260V85Q260 46 297 46H398Q559 46 559 195Z"/><path transform="translate(722.0,0)" d="M539 167Q522 82 464.0 36.0Q406 -10 311 -10Q197 -10 122.5 60.5Q48 131 48 252Q48 374 121.0 444.5Q194 515 306 515Q411 515 478.5 447.0Q546 379 546 256H184Q184 235 185 226Q193 40 334 40Q341 40 355 42Q461 49 487 167ZM307 471Q195 471 185 300H425Q421 471 307 471Z"/><path transform="translate(1280.0,0)" d="M230 720V76Q230 44 257 44H308V0H22V44H72Q99 44 99 76V644Q99 676 72 676H22V720Z"/><path transform="translate(1546.0,0)" d="M230 720V76Q230 44 257 44H308V0H22V44H72Q99 44 99 76V644Q99 676 72 676H22V720Z"/><path transform="translate(1846.0,0)" d="M602 98Q602 7 525 -6Q497 -10 467 -3Q395 7 377 70H372Q317 2 223 -7Q202 -10 172 -8Q112 -4 77.0 29.0Q42 62 42 112Q42 159 66.0 190.0Q90 221 147 241Q169 249 180 252Q270 281 306.5 296.5Q343 312 354.5 324.0Q366 336 366 358V367Q364 411 333.5 439.0Q303 467 242 467Q235 467 231 466Q174 462 139 429Q150 429 158 424Q189 414 189 379Q189 351 170.5 336.0Q152 321 125 321Q110 321 98 327Q81 332 70.0 347.5Q59 363 59 385Q59 389 60 391Q63 440 122.0 477.5Q181 515 280 515Q386 515 439.5 473.0Q493 431 496 339Q497 332 497 319V92Q497 45 528 45Q533 45 535 46Q558 51 561 86Q561 89 561.5 95.0Q562 101 562 105V133H602ZM254 53Q293 53 322.5 74.0Q352 95 361 130Q366 150 366 167V276Q343 264 310.5 251.5Q278 239 256.5 230.5Q235 222 214.0 209.5Q193 197 182.5 178.5Q172 160 172 135Q172 95 194.5 74.0Q217 53 254 53Z"/><path fill="#F7F1E1" transform="translate(2441.0,0)" d="M146 -10Q111 -10 89.5 10.0Q68 30 68.0 64.0Q68 98 89.5 118.0Q111 138 146 138Q182 138 203.5 118.0Q225 98 225.0 64.0Q225 30 203.5 10.0Q182 -10 146 -10Z"/></g></g></svg></div><div style="background:#F03C22"><svg aria-label="Bella" width="150" height="39" viewBox="0 0 150 39"><g transform="scale(0.05121) translate(10,740)"><g transform="scale(1,-1)" fill="#3F121D"><path transform="translate(0.0,0)" d="M38 654V700H389Q525 700 592.0 654.0Q659 608 659 523Q659 411 524 372Q609 358 655.5 315.0Q702 272 702 200Q702 109 623.0 54.5Q544 0 393 0H38V46H91Q125 46 125 88V612Q125 654 91 654ZM355 654H260V391H364Q526 391 526 517Q526 587 485.5 620.5Q445 654 355 654ZM559 195Q559 271 517.0 308.5Q475 346 377 346H260V85Q260 46 297 46H398Q559 46 559 195Z"/><path transform="translate(722.0,0)" d="M539 167Q522 82 464.0 36.0Q406 -10 311 -10Q197 -10 122.5 60.5Q48 131 48 252Q48 374 121.0 444.5Q194 515 306 515Q411 515 478.5 447.0Q546 379 546 256H184Q184 235 185 226Q193 40 334 40Q341 40 355 42Q461 49 487 167ZM307 471Q195 471 185 300H425Q421 471 307 471Z"/><path transform="translate(1280.0,0)" d="M230 720V76Q230 44 257 44H308V0H22V44H72Q99 44 99 76V644Q99 676 72 676H22V720Z"/><path transform="translate(1546.0,0)" d="M230 720V76Q230 44 257 44H308V0H22V44H72Q99 44 99 76V644Q99 676 72 676H22V720Z"/><path transform="translate(1846.0,0)" d="M602 98Q602 7 525 -6Q497 -10 467 -3Q395 7 377 70H372Q317 2 223 -7Q202 -10 172 -8Q112 -4 77.0 29.0Q42 62 42 112Q42 159 66.0 190.0Q90 221 147 241Q169 249 180 252Q270 281 306.5 296.5Q343 312 354.5 324.0Q366 336 366 358V367Q364 411 333.5 439.0Q303 467 242 467Q235 467 231 466Q174 462 139 429Q150 429 158 424Q189 414 189 379Q189 351 170.5 336.0Q152 321 125 321Q110 321 98 327Q81 332 70.0 347.5Q59 363 59 385Q59 389 60 391Q63 440 122.0 477.5Q181 515 280 515Q386 515 439.5 473.0Q493 431 496 339Q497 332 497 319V92Q497 45 528 45Q533 45 535 46Q558 51 561 86Q561 89 561.5 95.0Q562 101 562 105V133H602ZM254 53Q293 53 322.5 74.0Q352 95 361 130Q366 150 366 167V276Q343 264 310.5 251.5Q278 239 256.5 230.5Q235 222 214.0 209.5Q193 197 182.5 178.5Q172 160 172 135Q172 95 194.5 74.0Q217 53 254 53Z"/><path fill="#F7F1E1" transform="translate(2441.0,0)" d="M146 -10Q111 -10 89.5 10.0Q68 30 68.0 64.0Q68 98 89.5 118.0Q111 138 146 138Q182 138 203.5 118.0Q225 98 225.0 64.0Q225 30 203.5 10.0Q182 -10 146 -10Z"/></g></g></svg></div><div style="background:#FFFBF0;box-shadow:0 1px 2px rgba(63,18,29,.06)"><svg aria-label="Bella" width="150" height="39" viewBox="0 0 150 39"><g transform="scale(0.05121) translate(10,740)"><g transform="scale(1,-1)" fill="#3F121D"><path transform="translate(0.0,0)" d="M38 654V700H389Q525 700 592.0 654.0Q659 608 659 523Q659 411 524 372Q609 358 655.5 315.0Q702 272 702 200Q702 109 623.0 54.5Q544 0 393 0H38V46H91Q125 46 125 88V612Q125 654 91 654ZM355 654H260V391H364Q526 391 526 517Q526 587 485.5 620.5Q445 654 355 654ZM559 195Q559 271 517.0 308.5Q475 346 377 346H260V85Q260 46 297 46H398Q559 46 559 195Z"/><path transform="translate(722.0,0)" d="M539 167Q522 82 464.0 36.0Q406 -10 311 -10Q197 -10 122.5 60.5Q48 131 48 252Q48 374 121.0 444.5Q194 515 306 515Q411 515 478.5 447.0Q546 379 546 256H184Q184 235 185 226Q193 40 334 40Q341 40 355 42Q461 49 487 167ZM307 471Q195 471 185 300H425Q421 471 307 471Z"/><path transform="translate(1280.0,0)" d="M230 720V76Q230 44 257 44H308V0H22V44H72Q99 44 99 76V644Q99 676 72 676H22V720Z"/><path transform="translate(1546.0,0)" d="M230 720V76Q230 44 257 44H308V0H22V44H72Q99 44 99 76V644Q99 676 72 676H22V720Z"/><path transform="translate(1846.0,0)" d="M602 98Q602 7 525 -6Q497 -10 467 -3Q395 7 377 70H372Q317 2 223 -7Q202 -10 172 -8Q112 -4 77.0 29.0Q42 62 42 112Q42 159 66.0 190.0Q90 221 147 241Q169 249 180 252Q270 281 306.5 296.5Q343 312 354.5 324.0Q366 336 366 358V367Q364 411 333.5 439.0Q303 467 242 467Q235 467 231 466Q174 462 139 429Q150 429 158 424Q189 414 189 379Q189 351 170.5 336.0Q152 321 125 321Q110 321 98 327Q81 332 70.0 347.5Q59 363 59 385Q59 389 60 391Q63 440 122.0 477.5Q181 515 280 515Q386 515 439.5 473.0Q493 431 496 339Q497 332 497 319V92Q497 45 528 45Q533 45 535 46Q558 51 561 86Q561 89 561.5 95.0Q562 101 562 105V133H602ZM254 53Q293 53 322.5 74.0Q352 95 361 130Q366 150 366 167V276Q343 264 310.5 251.5Q278 239 256.5 230.5Q235 222 214.0 209.5Q193 197 182.5 178.5Q172 160 172 135Q172 95 194.5 74.0Q217 53 254 53Z"/><path fill="#F03C22" transform="translate(2441.0,0)" d="M146 -10Q111 -10 89.5 10.0Q68 30 68.0 64.0Q68 98 89.5 118.0Q111 138 146 138Q182 138 203.5 118.0Q225 98 225.0 64.0Q225 30 203.5 10.0Q182 -10 146 -10Z"/></g></g></svg></div><div style="background:#BEE3EA"><svg aria-label="Bella" width="150" height="39" viewBox="0 0 150 39"><g transform="scale(0.05121) translate(10,740)"><g transform="scale(1,-1)" fill="#3F121D"><path transform="translate(0.0,0)" d="M38 654V700H389Q525 700 592.0 654.0Q659 608 659 523Q659 411 524 372Q609 358 655.5 315.0Q702 272 702 200Q702 109 623.0 54.5Q544 0 393 0H38V46H91Q125 46 125 88V612Q125 654 91 654ZM355 654H260V391H364Q526 391 526 517Q526 587 485.5 620.5Q445 654 355 654ZM559 195Q559 271 517.0 308.5Q475 346 377 346H260V85Q260 46 297 46H398Q559 46 559 195Z"/><path transform="translate(722.0,0)" d="M539 167Q522 82 464.0 36.0Q406 -10 311 -10Q197 -10 122.5 60.5Q48 131 48 252Q48 374 121.0 444.5Q194 515 306 515Q411 515 478.5 447.0Q546 379 546 256H184Q184 235 185 226Q193 40 334 40Q341 40 355 42Q461 49 487 167ZM307 471Q195 471 185 300H425Q421 471 307 471Z"/><path transform="translate(1280.0,0)" d="M230 720V76Q230 44 257 44H308V0H22V44H72Q99 44 99 76V644Q99 676 72 676H22V720Z"/><path transform="translate(1546.0,0)" d="M230 720V76Q230 44 257 44H308V0H22V44H72Q99 44 99 76V644Q99 676 72 676H22V720Z"/><path transform="translate(1846.0,0)" d="M602 98Q602 7 525 -6Q497 -10 467 -3Q395 7 377 70H372Q317 2 223 -7Q202 -10 172 -8Q112 -4 77.0 29.0Q42 62 42 112Q42 159 66.0 190.0Q90 221 147 241Q169 249 180 252Q270 281 306.5 296.5Q343 312 354.5 324.0Q366 336 366 358V367Q364 411 333.5 439.0Q303 467 242 467Q235 467 231 466Q174 462 139 429Q150 429 158 424Q189 414 189 379Q189 351 170.5 336.0Q152 321 125 321Q110 321 98 327Q81 332 70.0 347.5Q59 363 59 385Q59 389 60 391Q63 440 122.0 477.5Q181 515 280 515Q386 515 439.5 473.0Q493 431 496 339Q497 332 497 319V92Q497 45 528 45Q533 45 535 46Q558 51 561 86Q561 89 561.5 95.0Q562 101 562 105V133H602ZM254 53Q293 53 322.5 74.0Q352 95 361 130Q366 150 366 167V276Q343 264 310.5 251.5Q278 239 256.5 230.5Q235 222 214.0 209.5Q193 197 182.5 178.5Q172 160 172 135Q172 95 194.5 74.0Q217 53 254 53Z"/><path fill="#F03C22" transform="translate(2441.0,0)" d="M146 -10Q111 -10 89.5 10.0Q68 30 68.0 64.0Q68 98 89.5 118.0Q111 138 146 138Q182 138 203.5 118.0Q225 98 225.0 64.0Q225 30 203.5 10.0Q182 -10 146 -10Z"/></g></g></svg></div></div>
+<ul class="r note"><li>Área livre igual à altura do “a”.</li><li>Mínimo 80px na tela, 20mm impresso.</li><li>Nunca esticar, girar, contornar ou usar fora destes pares.</li><li>Arquivos em <code>diretriz/logo-final/</code>.</li></ul>
+<h3>Ícone e aplicações</h3><p>O ícone do app é o próprio nome, Bella. com o ponto, em vinho com tomate (ou claro). A cursiva não é usada. Para embalagem: adesivo redondo “B.” com “Massa fresca · feita hoje” em volta, adesivo “Grazie!” no gelo, lacre de sacola com picote e número do pedido, e estampa para papel e fita. Arquivos em <code>diretriz/aplicacoes/</code>.</p>
+<h3>O ponto como assinatura</h3><p>Todo título de tela e de seção termina com o ponto tomate: <b style="font-family:var(--ft);font-size:22px">Sacola<span class="dot">.</span></b> · <b style="font-family:var(--ft);font-size:22px">Novidades<span class="dot">.</span></b> Liga cada página à logo sem precisar mostrá-la.</p>
+</section>
+
+<section id="cores">
+<h2>Cores<span class="dot">.</span></h2>
+<p class="lead">Seis cores, cada uma com um trabalho. A proporção é o que faz parecer Bella.</p>
+<div class="cols"><div class="sw"><div style="background:#3F121D"></div><p><b>Vinho noite</b>#3F121D · Texto, cabeçalho, telas de status · 15%</p></div><div class="sw"><div style="background:#F03C22"></div><p><b>Tomate</b>#F03C22 · Só ação: pedir, adicionar · 10%. Texto do botão em vinho, 3,9:1</p></div><div class="sw"><div style="background:#B8301B"></div><p><b>Tomate texto</b>#B8301B · Preço e link sobre claro · 5,4:1</p></div><div class="sw"><div style="background:#BEE3EA"></div><p><b>Gelo</b>#BEE3EA · Só recado, em pontos · 5%</p></div><div class="sw"><div style="background:#F7F1E1"></div><p><b>Off-white</b>#F7F1E1 · Fundo do app · 55%</p></div><div class="sw"><div style="background:#FFFBF0"></div><p><b>Creme</b>#FFFBF0 · Cartões e superfícies · 15%</p></div></div>
+<h3>Proporção</h3><div class="bar"><div style="flex:55;background:#F7F1E1">55</div><div style="flex:15;background:#FFFBF0">15</div><div style="flex:15;background:#3F121D;color:#F7F1E1">15</div><div style="flex:10;background:#F03C22">10</div><div style="flex:5;background:#BEE3EA">5</div></div>
+<h3>Regras</h3><ul class="r"><li><b>Tomate só em ação.</b> Se é tomate, dá para tocar. Voltar, fechar e navegação ficam neutros (creme com borda e seta vinho).</li>
+<li><b>Gelo é a cor do recado.</b> Sobre vinho, em qualquer tamanho (11,7:1). Sobre tomate, só palavra grande, 28px ou mais, como “Grazie!”. Nunca preço, botão ou texto corrido.</li>
+<li><b>Tomate em tela cheia</b> só como momento: confirmação do pedido, splash, story.</li></ul>
+</section>
+
+<section id="tipo">
+<h2>Tipografia<span class="dot">.</span></h2>
+<p class="lead">Hanken Grotesk 600 nos títulos (−0,02em). Inter 400/500/600 no texto. Escala 1,2 sobre 16px. Hierarquia por peso e cor antes de tamanho.</p>
+<div class="ty"><span>Destaque · 40px · 600</span><h1 style="font-size:40px">Massa <span style="color:var(--atext)">fresca</span>, feita hoje.</h1></div>
+<div class="ty"><span>Página · 33px · 600</span><h2 style="font-size:33px">Sacola<span class="dot">.</span></h2></div>
+<div class="ty"><span>Seção · 28px · 600</span><h2 style="font-size:28px">Novidades<span class="dot">.</span></h2></div>
+<div class="ty"><span>Prato · 19px · 600</span><h3 style="margin:0">Espaguete ao sugo</h3></div>
+<div class="ty"><span>Texto · 16px · Inter</span><div>Molho de tomate cozido por 4 horas, manjericão e parmesão ralado na hora.</div></div>
+<div class="ty"><span>Preço · 16px · 600</span><div style="font-weight:600;color:var(--atext)">R$ 42,00</div></div>
+<div class="ty"><span>Apoio · 13px</span><div style="font-size:13px;color:var(--mute)">Aberto agora · entrega em 35–45 min</div></div>
+</section>
+
+<section id="espaco">
+  <h2>Espaço<span class="dot">.</span></h2>
+  <p class="lead">Unidade de 8px. Use só estes valores; se nenhum serve, o problema é o layout, não a régua.</p>
+  <div class="sp"><code>space-1 · 4</code><i style="width:4px"></i><span style="font-size:13px;color:var(--mute)">ícone e texto</span></div>
+  <div class="sp"><code>space-2 · 8</code><i style="width:8px"></i><span style="font-size:13px;color:var(--mute)">entre chips</span></div>
+  <div class="sp"><code>space-3 · 12</code><i style="width:12px"></i><span style="font-size:13px;color:var(--mute)">entre cards no celular</span></div>
+  <div class="sp"><code>space-4 · 16</code><i style="width:16px"></i><span style="font-size:13px;color:var(--mute)">dentro de cards</span></div>
+  <div class="sp"><code>space-5 · 24</code><i style="width:24px"></i><span style="font-size:13px;color:var(--mute)">dentro de painéis</span></div>
+  <div class="sp"><code>space-6 · 32</code><i style="width:32px"></i><span style="font-size:13px;color:var(--mute)">entre blocos</span></div>
+  <div class="sp"><code>space-7 · 48</code><i style="width:48px"></i><span style="font-size:13px;color:var(--mute)">entre seções no celular</span></div>
+  <div class="sp"><code>space-8 · 64</code><i style="width:64px"></i><span style="font-size:13px;color:var(--mute)">entre seções no computador</span></div>
+</section>
+<section id="curvas">
+  <h2>Curvas e sombras<span class="dot">.</span></h2>
+  <p class="lead">Raio base de 7px: firme, sem parecer brinquedo. Quanto maior o objeto, um pouco maior a curva.</p>
+  <div class="rad">
+    <figure><div style="border-radius:999px"></div>pílula · chip, contador</figure>
+    <figure><div style="border-radius:7px"></div>7px · botão, campo, card</figure>
+    <figure><div style="border-radius:12px"></div>12px · foto, vidro</figure>
+    <figure><div style="border-radius:16px"></div>16px · painel, modal</figure>
+    <figure><div style="border-radius:999px;width:56px;height:56px;margin:20px auto 28px"></div>redondo · contador</figure>
+  </div>
+  <h3>Sombras</h3>
+  <p class="lead" style="margin-bottom:20px">Sempre no tom do vinho noite, nunca preto. Três níveis apenas.</p>
+  <div class="sh">
+    <figure><div style="box-shadow:0 1px 2px rgba(63,18,29,.06)"></div>Baixa · cards</figure>
+    <figure><div style="box-shadow:0 6px 18px rgba(63,18,29,.08)"></div>Média · vidro sobre foto</figure>
+    <figure><div style="box-shadow:0 18px 40px rgba(63,18,29,.12)"></div>Alta · painel, modal</figure>
+  </div>
+</section>
+<section id="grade">
+  <h2>Grade e toque<span class="dot">.</span></h2>
+  <p class="lead">Celular nunca é computador encolhido, e computador nunca é celular esticado.</p>
+  <table>
+    <thead><tr><th>Tela</th><th>Largura</th><th>Colunas</th><th>Margem</th><th>Entre colunas</th></tr></thead>
+    <tbody>
+      <tr><td>Celular</td><td class="n">até 599px</td><td class="n">4</td><td class="n">20px</td><td class="n">12px</td></tr>
+      <tr><td>Tablet</td><td class="n">600–959px</td><td class="n">8</td><td class="n">32px</td><td class="n">16px</td></tr>
+      <tr><td>Computador</td><td class="n">960px ou mais</td><td class="n">12</td><td class="n">48px</td><td class="n">24px</td></tr>
+    </tbody>
+  </table>
+  <div class="grid-demo" style="grid-template-columns:repeat(12,1fr)">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+  <p class="note" style="margin-top:4px">Conteúdo até 1240px de largura no computador.</p>
+  <h3>Toque</h3>
+  <div class="demo"><button class="btn">Adicionar · 48px</button><button class="btn g">Agora não · 48px</button><button class="chip" style="border-radius:999px">Penne · 40px</button></div>
+  <p class="note">Nenhuma área tocável abaixo de 44px. Chips têm 40px visíveis e área de toque estendida a 44px.</p>
+</section>
+<section id="icones">
+<h2>Ícones<span class="dot">.</span></h2>
+<p class="lead">Silhueta cheia numa cor, detalhe recortado na cor do fundo. Carimbo de trattoria. Grade 64, legível em 32px.</p>
+<div class="icg"><figure><svg aria-label="espaguete" width="56" height="56" viewBox="0 0 56 56"><g transform="scale(0.8750)"><path d="M9 37a23 20 0 0 1 46 0" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#F03C22"/><path d="M15 37a17 14 0 0 1 34 0" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#F03C22"/><path d="M19 37a9 9 0 0 1 18 0" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#F03C22"/><path d="M23 37a5 5 0 0 1 10 0" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#F03C22"/><path d="M27 37a9 9 0 0 1 18 0" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFBF0"/><path d="M31 37a5 5 0 0 1 10 0" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFBF0"/><path d="M27 37a9 9 0 0 1 18 0" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#F03C22"/><path d="M31 37a5 5 0 0 1 10 0" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#F03C22"/><path d="M4 41c0-2 12-3 28-3s28 1 28 3c0 6-12 9-28 9S4 47 4 41z" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#F03C22"/><path d="M14 45c5 2 11 3 18 3s13-1 18-3" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke="#F03C22"/><path d="M24 53h16" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke="#F03C22"/></g></svg><br>espaguete</figure><figure><svg aria-label="penne" width="56" height="56" viewBox="0 0 56 56"><g transform="scale(0.8750)"><path d="M8 48 36 12c2-2 5-2 7 0l12 9c2 2 2 5 0 7L28 58c-2 2-5 2-7 0L8 52z" stroke="none" fill="#F03C22"/><path d="M18 44l12 9" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFBF0"/><path d="M25 35l13 9" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFBF0"/><path d="M32 26l13 9" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFBF0"/><path d="M39 18l11 8" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFBF0"/></g></svg><br>penne</figure><figure><svg aria-label="farfalle" width="56" height="56" viewBox="0 0 56 56"><g transform="scale(0.8750)"><path d="M32 32 11 15c-3-2-5 0-6 3-2 9-2 19 0 28 1 3 3 5 6 3z" stroke="none" fill="#F03C22"/><path d="M32 32l21-17c3-2 5 0 6 3 2 9 2 19 0 28-1 3-3 5-6 3z" stroke="none" fill="#F03C22"/><rect x="26" y="22" width="12" height="20" rx="5" stroke="none" fill="#F03C22"/><path d="M13 22c3 6 3 14 0 20" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFBF0"/><path d="M51 22c-3 6-3 14 0 20" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFBF0"/><path d="M30 27v10" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFBF0"/><path d="M34 27v10" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFBF0"/></g></svg><br>farfalle</figure><figure><svg aria-label="fusilli" width="56" height="56" viewBox="0 0 56 56"><g transform="scale(0.8750)"><rect x="22" y="6" width="20" height="52" rx="10" stroke="none" fill="#F03C22"/><path d="M22 14l20 7" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFBF0"/><path d="M22 24l20 7" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFBF0"/><path d="M22 34l20 7" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFBF0"/><path d="M22 44l20 7" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFBF0"/></g></svg><br>fusilli</figure><figure><svg aria-label="rigatoni" width="56" height="56" viewBox="0 0 56 56"><g transform="scale(0.8750)"><path d="M16 12h32l-3 40H19z" stroke="none" fill="#F03C22"/><ellipse cx="32" cy="12" rx="16" ry="5" stroke="none" fill="#F03C22"/><ellipse cx="32" cy="12" rx="9" ry="2.4" stroke="none" fill="#FFFBF0"/><path d="M25 20l1 28" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFBF0"/><path d="M32 20v29" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFBF0"/><path d="M39 20l-1 28" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFBF0"/></g></svg><br>rigatoni</figure><figure><svg aria-label="ravioli" width="56" height="56" viewBox="0 0 56 56"><g transform="scale(0.8750)"><rect x="10" y="10" width="44" height="44" rx="3" stroke="none" fill="#F03C22"/><circle cx="10" cy="10" r="3.2" stroke="none" fill="#F03C22"/><circle cx="18.8" cy="10" r="3.2" stroke="none" fill="#F03C22"/><circle cx="27.6" cy="10" r="3.2" stroke="none" fill="#F03C22"/><circle cx="36.4" cy="10" r="3.2" stroke="none" fill="#F03C22"/><circle cx="45.2" cy="10" r="3.2" stroke="none" fill="#F03C22"/><circle cx="54" cy="10" r="3.2" stroke="none" fill="#F03C22"/><circle cx="10" cy="54" r="3.2" stroke="none" fill="#F03C22"/><circle cx="18.8" cy="54" r="3.2" stroke="none" fill="#F03C22"/><circle cx="27.6" cy="54" r="3.2" stroke="none" fill="#F03C22"/><circle cx="36.4" cy="54" r="3.2" stroke="none" fill="#F03C22"/><circle cx="45.2" cy="54" r="3.2" stroke="none" fill="#F03C22"/><circle cx="54" cy="54" r="3.2" stroke="none" fill="#F03C22"/><circle cx="10" cy="18.8" r="3.2" stroke="none" fill="#F03C22"/><circle cx="10" cy="27.6" r="3.2" stroke="none" fill="#F03C22"/><circle cx="10" cy="36.4" r="3.2" stroke="none" fill="#F03C22"/><circle cx="10" cy="45.2" r="3.2" stroke="none" fill="#F03C22"/><circle cx="54" cy="18.8" r="3.2" stroke="none" fill="#F03C22"/><circle cx="54" cy="27.6" r="3.2" stroke="none" fill="#F03C22"/><circle cx="54" cy="36.4" r="3.2" stroke="none" fill="#F03C22"/><circle cx="54" cy="45.2" r="3.2" stroke="none" fill="#F03C22"/><path d="M18 18h28v28H18z" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFBF0"/><circle cx="32" cy="32" r="5" stroke="none" fill="#FFFBF0"/></g></svg><br>ravioli</figure><figure><svg aria-label="tomate" width="56" height="56" viewBox="0 0 56 56"><g transform="scale(0.8750)"><path d="M32 18c13 0 23 8 23 20S45 58 32 58 9 50 9 38s10-20 23-20z" stroke="none" fill="#F03C22"/><path d="M32 24 20 17l9 0 3-9 3 9h9z" stroke="none" fill="#F03C22"/><path d="M17 37c0-6 4-11 10-12" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFBF0"/></g></svg><br>tomate</figure><figure><svg aria-label="manjericao" width="56" height="56" viewBox="0 0 56 56"><g transform="scale(0.8750)"><path d="M32 58C10 50 8 24 32 6c24 18 22 44 0 52z" stroke="none" fill="#F03C22"/><path d="M32 54V14" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFBF0"/><path d="M32 26l-8-5" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFBF0"/><path d="M32 36l9-6" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFBF0"/><path d="M32 45l-8-5" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFBF0"/></g></svg><br>manjericao</figure><figure><svg aria-label="alho" width="56" height="56" viewBox="0 0 56 56"><g transform="scale(0.8750)"><path d="M32 6c3 6 4 9 8 13 10 7 15 14 15 23 0 11-10 16-23 16S9 53 9 42c0-9 5-16 15-23 4-4 5-7 8-13z" stroke="none" fill="#F03C22"/><path d="M32 24v30" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFBF0"/><path d="M22 30c-4 6-4 16 2 22" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFBF0"/><path d="M42 30c4 6 4 16-2 22" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFBF0"/></g></svg><br>alho</figure><figure><svg aria-label="queijo" width="56" height="56" viewBox="0 0 56 56"><g transform="scale(0.8750)"><path d="M6 40 44 14c2-1 3-1 4 0l12 25z" stroke="none" fill="#F03C22"/><rect x="6" y="40" width="54" height="12" rx="3" stroke="none" fill="#F03C22"/><circle cx="38" cy="31" r="3.5" stroke="none" fill="#FFFBF0"/><circle cx="26" cy="35" r="2.4" stroke="none" fill="#FFFBF0"/><circle cx="48" cy="34" r="2" stroke="none" fill="#FFFBF0"/><circle cx="18" cy="47" r="2.4" stroke="none" fill="#FFFBF0"/><circle cx="44" cy="46" r="3" stroke="none" fill="#FFFBF0"/></g></svg><br>queijo</figure><figure><svg aria-label="pimenta" width="56" height="56" viewBox="0 0 56 56"><g transform="scale(0.8750)"><path d="M44 16c6 2 10 7 9 14-2 14-16 26-38 28-3 0-4-3-1-4 14-6 20-16 22-28 1-7 3-10 8-10z" stroke="none" fill="#F03C22"/><path d="M44 17c0-5 2-9 6-11l2 2c-3 2-4 5-4 9z" stroke="none" fill="#F03C22"/><path d="M47 24c1 4 0 9-3 14" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFBF0"/></g></svg><br>pimenta</figure><figure><svg aria-label="garfo" width="56" height="56" viewBox="0 0 56 56"><g transform="scale(0.8750)"><path d="M20 6h4v14h3V6h4v14h3V6h4v16c0 6-4 9-7 10l1 24c0 3-2 5-4 5s-4-2-4-5l1-24c-3-1-5-4-5-10z" stroke="none" fill="#F03C22"/></g></svg><br>garfo</figure><figure><svg aria-label="bebida" width="56" height="56" viewBox="0 0 56 56"><g transform="scale(0.8750)"><path d="M18 12c0-2 2-4 4-4h20c2 0 4 2 4 4l-2 4v32l2 4c0 2-2 4-4 4H22c-2 0-4-2-4-4l2-4V16z" stroke="none" fill="#F03C22"/><path d="M21 22h22" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFBF0"/><path d="M21 44h22" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFBF0"/><path d="M27 29c4-2 6 2 10 0" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFBF0"/><path d="M27 36c4-2 6 2 10 0" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFBF0"/></g></svg><br>bebida</figure><figure><svg aria-label="sacola" width="56" height="56" viewBox="0 0 56 56"><g transform="scale(0.8750)"><path d="M10 22h44l-3 34c0 2-2 4-4 4H17c-2 0-4-2-4-4z" stroke="none" fill="#F03C22"/><path d="M23 23v-5a9 9 0 0 1 18 0v5" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#F03C22"/><path d="M22 38c4 5 16 5 20 0" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFBF0"/></g></svg><br>sacola</figure><figure><svg aria-label="moto" width="56" height="56" viewBox="0 0 56 56"><g transform="scale(0.8750)"><rect x="5" y="12" width="22" height="17" rx="3" stroke="none" fill="#F03C22"/><path d="M5 33c0-2 2-3 4-3h18c3 0 5 2 5 5v5h9l6-22h5l-6 26c-1 3-3 4-6 4H24c0-6-5-10-10-10S5 42 4 46c-1-4 0-9 1-13z" stroke="none" fill="#F03C22"/><path d="M44 15h11c1 0 2 1 2 2s-1 2-2 2H44z" stroke="none" fill="#F03C22"/><circle cx="14" cy="48" r="9" stroke="none" fill="#F03C22"/><circle cx="50" cy="48" r="9" stroke="none" fill="#F03C22"/><path d="M43 38l5-2 5 12-5 2z" stroke="none" fill="#F03C22"/><circle cx="14" cy="48" r="3.4" stroke="none" fill="#FFFBF0"/><circle cx="50" cy="48" r="3.4" stroke="none" fill="#FFFBF0"/><path d="M10 20h12" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFBF0"/></g></svg><br>moto</figure><figure><svg aria-label="quentinho" width="56" height="56" viewBox="0 0 56 56"><g transform="scale(0.8750)"><path d="M6 34h52c0 13-11 22-26 22S6 47 6 34z" stroke="none" fill="#F03C22"/><rect x="22" y="54" width="20" height="5" rx="2.5" stroke="none" fill="#F03C22"/><path d="M11 38c8 4 34 4 42 0" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFBF0"/><path d="M22 28c-4-4 4-8 0-14M32 28c-4-4 4-8 0-14M42 28c-4-4 4-8 0-14" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#F03C22"/></g></svg><br>quentinho</figure></div><p class="note">Tomate sobre claro; off-white sobre tomate ou vinho. Arquivos em <code>diretriz/icones/</code> (SVG, sprite, CSS).</p>
+</section>
+
+<section id="vidro">
+<h2>Vidro<span class="dot">.</span></h2>
+<p class="lead">Vidro só sobre foto, nunca em cartão comum. Três usos e uma barra.</p>
+<div class="pair"><div class="glass" style="background-image:url(img/salmao.jpg)"><p style="background:rgba(255,251,240,.52)"><b>Espaguete ao sugo</b><br>R$ 42,00</p></div><div class="glass" style="background-image:url(img/embalagem.jpg)"><p style="background:rgba(63,18,29,.72);color:#F7F1E1"><span style="color:#BEE3EA">Pedido #1042</span><br><b style="font-size:24px">12 min</b></p></div></div>
+<ul class="r note"><li><b>Claro e transparente</b> (creme 52%, blur 22): destaque da home, pequeno, só nome e preço.</li><li><b>Vinho</b> (72%): montador do prato e acompanhamento da entrega.</li><li><b>Barra off-white</b> (72%, blur): topo das telas internas, para o título não flutuar.</li></ul>
+</section>
+
+<section id="movimento">
+<h2>Movimento<span class="dot">.</span></h2>
+<p class="lead">Curto e só quando informa. Posição, escala e opacidade. Tudo desliga com “reduzir movimento”.</p>
+<div class="card" style="display:flex;align-items:center;gap:24px;height:120px"><div class="fly"></div><div style="flex:1"></div><div class="bag">Sacola · 1</div></div>
+<table style="margin-top:16px"><thead><tr><th>Movimento</th><th>Quando</th><th>Tempo</th></tr></thead><tbody>
+<tr><td>Voo até a sacola</td><td>item adicionado; a foto faz um arco até a sacola</td><td class="n">620ms</td></tr>
+<tr><td>Sacola estufa</td><td>ao receber o item, enche e volta</td><td class="n">420ms</td></tr>
+<tr><td>Toque</td><td>todo botão encolhe para 0,94</td><td class="n">120ms</td></tr>
+<tr><td>Pop no prato</td><td>ingrediente aparece no vidro do montador</td><td class="n">260ms</td></tr>
+<tr><td>Deslize de passo</td><td>montador avança sozinho 380ms após escolha única</td><td class="n">240ms</td></tr>
+<tr><td>Contador</td><td>tempo de entrega rola ao atualizar</td><td class="n">400ms</td></tr></tbody></table>
+<p class="note">Curva padrão cubic-bezier(.2,.8,.2,1). Com reduzir movimento: sem voo, só o número da sacola muda.</p>
+</section>
+
+<section id="padroes">
+<h2>Padrões de tela<span class="dot">.</span></h2>
+<p class="lead">Padrões que tiram a dúvida do cliente.</p>
+<ul class="r"><li><b>Foi pra sacola.</b> Após adicionar: foto com ✓, nome e preço. Abaixo, bebidas em lista (foto, nome, preço à direita), 4 visíveis. Aparece uma vez; “Agora não” do mesmo tamanho; nunca repete.</li>
+<li><b>Monte seu prato.</b> Massa, molho, proteína e extras (os dois últimos opcionais). Avança sozinho; escolhas viram chips para voltar ao passo. Um botão só: “Adicionar à sacola”.</li>
+<li><b>Home.</b> Destaques, Novidades, Monte seu prato, Cardápio, Bebidas. “Pedir de novo” no topo para quem já pediu.</li>
+<li><b>Checkout.</b> Entrega ou retirada no balcão, observação para a cozinha, Pix/Cartão/Dinheiro, status pelo WhatsApp.</li>
+<li><b>Grazie!</b> Tela tomate com o gelo grande, depois o acompanhamento.</li>
+<li><b>Acabou hoje.</b> Foto em cinza e “Me avise quando voltar”.</li></ul>
+</section>
+
+<section id="fotos">
+<h2>Fotos<span class="dot">.</span></h2>
+<p class="lead">As fotos atuais são provisórias, de outro cardápio. As de sexta substituem.</p>
+<table><tbody><tr><td>Cartões</td><td>quadrado, de cima ou 45°, fundo claro, luz de janela</td></tr><tr><td>Destaque</td><td>vertical 4:5, espaço embaixo para o vidro</td></tr><tr><td>Montador e entrega</td><td>horizontal: massa crua, molho no fogo, embalagem fechada</td></tr><tr><td>Bebidas</td><td>por enquanto ícones; foto depois</td></tr></tbody></table>
+</section>
+</main>
+</div>
+</body>
+</html>

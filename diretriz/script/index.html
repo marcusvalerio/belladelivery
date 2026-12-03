@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bella · Escrita monolinear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600&family=Inter:wght@400;500&display=swap">
+<style>
+/* VOICE: oficina de letreiro, calma
+   IDEA: folha de prova de um letrista — a palavra desenhada num traço só
+   PICTURE: "Bella" grande em traço contínuo, reto, sobre creme e vinho
+   COLOUR and TYPE: paleta Bella; Familjen e Inter só na interface
+   LAYOUT: prova grande no topo, espessuras e ícone embaixo */
+:root{color-scheme:light;--bg:#FBF7F2;--sf:#FFFDF9;--ink:#2C2224;--mute:#635559;--line:#958589;--wine:#6E2430;--cream:#F0E2CF;--sw:15}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:40px max(4vw,16px) 80px}
+h1{font:400 33px/1.1 'Familjen Grotesk',system-ui;letter-spacing:-.02em;margin:0 0 8px}
+h2{font:400 23px/1.15 'Familjen Grotesk',system-ui;letter-spacing:-.02em;margin:40px 0 12px}
+.lead{color:var(--mute);max-width:68ch;margin:0 0 24px}
+.hero{background:var(--sf);border-radius:16px;padding:clamp(20px,4vw,48px);display:grid;place-items:center}
+.hero svg{width:100%;max-width:880px;height:auto}
+.ctrl{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin:16px 0;padding:14px 16px;background:var(--sf);border-radius:12px}
+.ctrl label{display:flex;gap:10px;align-items:center}
+.ctrl input{accent-color:var(--wine);width:180px}
+.ctrl output{color:var(--mute);font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tile{border-radius:12px;padding:24px;display:grid;place-items:center;min-height:180px}
+.tile svg{width:100%;max-width:320px;height:auto}
+.cap{font-size:12px;color:var(--mute);margin-top:6px;text-align:center}
+.icons{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end}
+.ic{display:grid;place-items:center;background:var(--wine);overflow:hidden;margin:0 auto}
+.ic svg{width:72%;height:72%}
+figure{margin:0;text-align:center;font-size:12px;color:var(--mute)}
+.lock{display:flex;align-items:center;gap:14px;background:var(--sf);border-radius:12px;padding:14px 22px}
+.lock b{font:600 34px/1 'Familjen Grotesk',system-ui;letter-spacing:-.02em;color:var(--ink)}
+.note{margin-top:36px;padding:20px;background:var(--sf);border-radius:12px;font-size:14px;color:var(--mute)}
+.note b{color:var(--ink);font-weight:500}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<h1>Escrita monolinear da Bella · versão 2</h1>
+<p class="lead">Redesenhada a partir da referência: traço fino e contínuo, letras estreitas e altas, o B com volta no topo e laço no pé que puxa a ligação até o e, os l em alça longa e o a com rabinho. Tudo ligado num gesto só. Aqui está reto, como você pediu; embaixo, uma prévia de como fica inclinado.</p>
+<div class="hero"><svg viewBox="40 20 920 640" role="img" aria-label="Bella"><use href="#word" class="w"/></svg></div>
+<div class="ctrl"><label>Espessura do traço <input type="range" id="sw" min="8" max="40" value="15"><output id="swo">15</output></label><span style="font-size:13px;color:var(--mute)">Na referência o traço é fino; 12 a 18 fica mais próximo.</span></div>
+
+<h2>Lado a lado com a referência</h2>
+<div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+<div><div class="tile" style="background:#1F3A2E"><img src="ref-monolinear.jpg" alt="Referência" style="width:100%;max-width:260px;border-radius:8px"></div><div class="cap">Referência (só para comparar)</div></div>
+<div><div class="tile" style="background:#1F3A2E"><svg viewBox="40 20 920 640"><use href="#word" style="--c:#F3EAD8"/></svg></div><div class="cap">Bella reta, mesmo fundo</div></div>
+<div><div class="tile" style="background:#1F3A2E"><svg viewBox="-60 -40 1100 760"><g transform="rotate(-8 500 350) skewX(-14)"><use href="#word" style="--c:#F3EAD8"/></g></svg></div><div class="cap">Prévia inclinada e subindo · o laboratório vai regular isso</div></div>
+</div>
+<h2>Sobre as cores da marca</h2>
+<div class="grid">
+<div><div class="tile" style="background:var(--wine)"><svg viewBox="40 20 920 640"><use href="#word" style="--c:#FBF7F2"/></svg></div><div class="cap">Creme sobre vinho</div></div>
+<div><div class="tile" style="background:var(--cream)"><svg viewBox="40 20 920 640"><use href="#word" style="--c:#6E2430"/></svg></div><div class="cap">Vinho sobre creme</div></div>
+<div><div class="tile" style="background:#DCE0CC"><svg viewBox="40 20 920 640"><use href="#word" style="--c:#2C2224"/></svg></div><div class="cap">Texto sobre sálvia</div></div>
+</div>
+
+<h2>O B sozinho, como ícone</h2>
+<div class="icons" id="icons"></div>
+
+<div class="note"><b>O que existe hoje e o que falta.</b> Desenhei só as letras de "Bella" (B, e, l, a), que é o que o logo usa. Para virar uma fonte de verdade, com alfabeto completo, números e acentos para usar em cardápio e embalagem, é preciso desenhar o resto das letras no mesmo traço e gerar um arquivo de fonte. Dá para fazer por etapas, começando pelas letras dos nomes dos pratos.</div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="word" fill="none" stroke="var(--c,#2C2224)" stroke-width="var(--sw)" stroke-linecap="round" stroke-linejoin="round" transform="translate(0,0)"><path d="M128,596 C118,430 122,240 152,96 C162,52 228,40 262,78 C300,122 262,232 162,300 C150,308 150,296 166,292 C290,272 352,370 326,470 C300,568 196,616 128,596 C86,584 66,548 92,534 C120,520 150,600 214,604 C270,606 320,570 374,524"/><path transform="translate(70,0)" d="M304,524 C330,470 376,410 362,393 C344,372 306,420 306,500 C306,572 330,604 360,602 C392,600 412,570 428,538 C452,450 492,262 482,152 C476,104 452,106 448,142 C440,222 446,470 462,560 C472,604 494,610 514,592 C528,578 538,560 546,540 C570,452 610,262 600,152 C594,104 570,106 566,142 C558,222 564,470 580,560 C590,604 612,610 632,592 C646,580 654,566 664,546 C682,470 712,400 770,402 C742,376 674,410 672,520 C672,590 708,614 736,582 C756,558 766,470 768,398 C766,482 766,580 792,600 C812,614 834,596 850,574"/></g>
+<g id="bee" fill="none" stroke="var(--c,#fff)" stroke-width="var(--sw)" stroke-linecap="round" stroke-linejoin="round"><path d="M128,596 C118,430 122,240 152,96 C162,52 228,40 262,78 C300,122 262,232 162,300 C150,308 150,296 166,292 C290,272 352,370 326,470 C300,568 196,616 128,596 C86,584 66,548 92,534 C120,520 150,600 214,604 C270,606 320,570 374,524"/></g>
+</defs></svg>
+<script>
+{
+const r=document.documentElement,i=document.getElementById('sw'),o=document.getElementById('swo');
+const set=()=>{r.style.setProperty('--sw',i.value);o.textContent=i.value};i.oninput=set;set();
+const ic=(px,rad,bg,c,l)=>`<figure><div class="ic" style="width:${px}px;height:${px}px;border-radius:${rad}px;background:${bg}"><svg viewBox="30 10 360 640"><use href="#bee" style="--c:${c}"/></svg></div>${l}</figure>`;
+document.getElementById('icons').innerHTML=ic(180,40,'#6E2430','#FBF7F2','180px')+ic(64,14,'#6E2430','#FBF7F2','64px')+ic(32,7,'#6E2430','#FBF7F2','32px')+ic(64,14,'#F0E2CF','#6E2430','64px creme')+`<figure><div class="lock">${'<div class="ic" style="width:44px;height:44px;border-radius:10px"><svg viewBox="30 10 360 640"><use href="#bee" style="--c:#FBF7F2"/></svg></div>'}<b>Bella</b></div>Conjunto com Familjen</figure>`;
+}
+</script></body></html>

@@ -1,0 +1,60 @@
+/* Bella Delivery — tokens da diretriz
+   Fase 2 (tipografia e cores) e Fase 3 (medidas) aprovadas */
+:root{
+  /* Cores — paleta 2 (vinho noite, tomate, gelo, off-white)
+     Proporção: 70% base (off-white + creme) · 15% vinho noite · 10% tomate · 5% gelo */
+  --color-bg: #F7F1E1;          /* base: fundo do app (70%, com surface) */
+  --color-surface: #FFFBF0;     /* base: cartões */
+  --color-ink: #3F121D;         /* vinho noite: texto, cabeçalho (15%) */
+  --color-mute: #6B4A50;        /* texto secundário */
+  --color-line: #D9CDB8;        /* divisórias (decorativo) */
+  --color-action: #F03C22;      /* tomate: botão, destaque (10%) */
+  --color-on-action: #3F121D;   /* texto no botão tomate: vinho, nunca branco */
+  --color-action-text: #B8301B; /* tomate para preço e link no claro (5,4:1) */
+  --color-ice: #BEE3EA;         /* gelo: só em pontos (5%) — recado sobre vinho; no tomate só grande */
+  --color-on-dark: #F7F1E1;     /* texto no vinho noite */
+  /* Tipografia — escala 1,2 sobre 16px, arredondada */
+  --font-title: "Hanken Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --title-weight: 600;
+  --title-tracking: -0.02em;
+  --text-caption: 13px;   /* legenda, etiqueta */
+  --text-body: 16px;      /* texto */
+  --text-h4: 19px;        /* nome de prato em card */
+  --text-h3: 23px;        /* título de painel */
+  --text-h2: 28px;        /* título de seção */
+  --text-h1: 33px;        /* título de tela */
+  --text-display: 40px;   /* destaque principal */
+  --leading-title: 1.1;
+  --leading-body: 1.5;
+
+  /* Espaço — unidade 8px */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+
+  /* Curvas — base 7px */
+  --radius-sm: 5px;     /* etiqueta, chip */
+  --radius: 7px;        /* botão, campo, card */
+  --radius-lg: 12px;    /* foto, cartão de vidro */
+  --radius-xl: 16px;    /* painel que sobe, modal */
+  --radius-full: 999px; /* avatar, contador */
+
+  /* Sombras — tom quente do texto, nunca preto puro */
+  --shadow-sm: 0 1px 2px rgba(44,34,36,.06);
+  --shadow-md: 0 6px 18px rgba(44,34,36,.08);
+  --shadow-lg: 0 18px 40px rgba(44,34,36,.12);
+
+  /* Tamanhos de toque */
+  --tap-min: 44px;
+  --control-h: 48px;   /* botão e campo */
+  --chip-h: 40px;      /* área de toque estendida a 44px */
+
+  /* Grade */
+  --content-max: 1240px;
+}
+/* Pontos de quebra: celular < 600px · tablet 600–959px · computador ≥ 960px · largo ≥ 1280px
+   Celular: 4 colunas, margem 20px, espaço entre colunas 12px
+   Tablet: 8 colunas, margem 32px, espaço 16px
+   Computador: 12 colunas, até 1240px, margem 48px, espaço 24px */
+
+/* Logo: nome em Familjen Grotesk 600, -0.02em, "Bella". Ícone: B em Dancing Script (versão de acabamento em escolha). */

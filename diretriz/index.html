@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bella · Laboratório de marca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="gf" rel="stylesheet" href="">
+<style>
+/* VOICE: calmo, preciso, apetitoso — uma ferramenta de decisão para o dono
+   IDEA: a prova de gráfica — controles à esquerda, a prova "impressa" do app à direita
+   PICTURE: o app montado de verdade (celular + desktop) com as fotos da direção de arte
+   COLOUR and TYPE: a ferramenta é neutra; quem tem cor é a prova
+   LAYOUT: painel fixo 320px + prova; no celular, painel recolhível acima */
+:root{color-scheme:light;--ui-bg:#F4F3EF;--ui-ink:#1D1D1A;--ui-mute:#6B6A63;--ui-line:#DCDAD2;
+  /* tokens da marca (editáveis) */
+  --bg:#FBF8F1;--surface:#FFFDF8;--ink:#2E3124;--mute:#5E6152;--line:#8E8A7C;--action:#4A5230;--on-action:#FFFFFF;--accent:#F1E4B5;--tint1:#C9D8EA;--tint2:#DCE0CC;
+  --fh:'Inter',system-ui,sans-serif;--fb:'Inter',system-ui,sans-serif;--wh:400;--trk:-0.02em;
+  --r:14px;--u:8px;--scale:1.25;--base:16px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ui-bg);color:var(--ui-ink);font:14px/1.5 system-ui,-apple-system,sans-serif;overflow-x:clip}
+.app{display:grid;grid-template-columns:330px minmax(0,1fr);min-height:100vh}
+aside{background:#fff;border-right:1px solid var(--ui-line);padding:20px;position:sticky;top:0;height:100vh;overflow:auto}
+aside h1{font-size:17px;margin:0 0 2px;font-weight:600}
+aside .sub{color:var(--ui-mute);margin:0 0 16px;font-size:13px}
+fieldset{border:0;border-top:1px solid var(--ui-line);margin:0;padding:14px 0}
+legend{font-weight:600;font-size:13px;padding:0 0 8px}
+label.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0;font-size:13px}
+select,input[type=text]{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--ui-line);border-radius:8px;background:#fff;width:100%;min-height:44px}
+input[type=color]{width:44px;height:36px;border:1px solid var(--ui-line);border-radius:8px;padding:2px;background:#fff;cursor:pointer}
+input[type=range]{width:100%;accent-color:#1D1D1A}
+.pal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pal button{display:flex;flex-direction:column;gap:6px;align-items:flex-start;border:1px solid var(--ui-line);background:#fff;border-radius:10px;padding:8px;cursor:pointer;font:inherit;font-size:12px;min-height:44px;text-align:left}
+.pal button[aria-pressed=true]{outline:2px solid #1D1D1A;outline-offset:1px}
+.sw{display:flex;gap:3px}.sw i{width:18px;height:18px;border-radius:50%;border:1px solid #0001}
+.fonts{display:grid;gap:6px}
+.fonts button{border:1px solid var(--ui-line);background:#fff;border-radius:10px;padding:8px 10px;text-align:left;cursor:pointer;min-height:44px;font-size:18px}
+.fonts button[aria-pressed=true]{outline:2px solid #1D1D1A;outline-offset:1px}
+.fonts small{display:block;font:12px system-ui;color:var(--ui-mute)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.btns button{font:inherit;font-size:13px;border:1px solid var(--ui-line);background:#fff;border-radius:8px;padding:0 12px;min-height:40px;cursor:pointer}
+.btns .pri{background:#1D1D1A;color:#fff;border-color:#1D1D1A}
+:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1D1D1A;color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+/* ===== PROVA ===== */
+main{padding:28px clamp(16px,3vw,40px) 60px}
+.tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+.tabs button{font:inherit;border:1px solid var(--ui-line);background:#fff;border-radius:999px;padding:0 16px;min-height:40px;cursor:pointer}
+.tabs button[aria-selected=true]{background:#1D1D1A;color:#fff;border-color:#1D1D1A}
+.view{display:none}.view.on{display:block}
+.stage{display:grid;grid-template-columns:390px minmax(0,1fr);gap:28px;align-items:start}
+.cap{font-size:12px;color:var(--ui-mute);margin:0 0 8px}
+/* brand surfaces */
+.b{background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:var(--base);line-height:1.5}
+.b h1,.b h2,.b h3,.b .h{font-family:var(--fh);font-weight:var(--wh);letter-spacing:var(--trk);line-height:1.08;margin:0}
+.phone{width:390px;max-width:100%;height:780px;border-radius:36px;overflow:hidden;border:8px solid #1D1D1A;position:relative;box-shadow:0 20px 50px #0002}
+.phone .scr{height:100%;overflow:auto;padding-bottom:90px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:calc(var(--u)*2) calc(var(--u)*2.5)}
+.logo{font-family:var(--fh);font-size:22px;font-weight:600;letter-spacing:var(--trk)}
+.addr{font-size:13px;color:var(--mute)}
+.bag{min-width:44px;height:44px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-size:13px}
+.sec{padding:calc(var(--u)*1.5) calc(var(--u)*2.5) calc(var(--u)*3)}
+.sec h2{font-size:calc(var(--base)*var(--scale)*var(--scale));margin-bottom:calc(var(--u)*1.5)}
+.hero{position:relative;border-radius:calc(var(--r) + 6px);overflow:hidden;background:var(--tint2);aspect-ratio:4/4.4}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;top:12px;left:12px;background:var(--surface);color:var(--ink);font-size:12px;padding:5px 9px;border-radius:calc(var(--r)/2)}
+.glass{position:absolute;left:12px;right:12px;bottom:12px;background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:var(--r);padding:calc(var(--u)*1.75);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.glass .h{font-size:calc(var(--base)*var(--scale))}
+.meta{font-size:13px;color:var(--mute)}
+.btn{font-family:var(--fb);font-size:15px;border:0;border-radius:var(--r);min-height:48px;padding:0 calc(var(--u)*2.5);background:var(--action);color:var(--on-action);cursor:pointer;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.price{font-variant-numeric:tabular-nums;white-space:nowrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:calc(var(--u)*2)}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:calc(var(--r)*.7);padding:0 14px;min-height:40px;font:inherit;font-size:14px}
+.chip.on{background:var(--action);color:var(--on-action);border-color:var(--action)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--u)*1.5)}
+.card .ph{aspect-ratio:1;border-radius:var(--r);overflow:hidden;background:var(--tint1)}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.card .n{font-size:15px;margin-top:8px}
+.new{display:flex;gap:12px;align-items:center;background:var(--surface);border-radius:var(--r);padding:10px;border:1px solid color-mix(in srgb,var(--line) 40%,transparent)}
+.new img{width:72px;height:72px;border-radius:calc(var(--r)*.7);object-fit:cover}
+.build{background:var(--accent);border-radius:calc(var(--r) + 6px);padding:calc(var(--u)*2.5)}
+.steps{display:flex;gap:6px;margin:12px 0}
+.steps i{flex:1;height:4px;border-radius:2px;background:color-mix(in srgb,var(--ink) 18%,transparent)}.steps i.on{background:var(--action)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:calc(var(--r) + 8px) calc(var(--r) + 8px) 0 0;padding:calc(var(--u)*2.5);box-shadow:0 -10px 40px #0002}
+.sheet .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.drinks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.drinks div{border:1px solid var(--line);border-radius:var(--r);padding:10px 6px;text-align:center;font-size:12px}
+.drinks b{display:block;height:34px;width:20px;margin:0 auto 6px;border-radius:5px 5px 7px 7px;background:var(--tint1)}
+/* desktop */
+.desk{border-radius:14px;overflow:hidden;border:1px solid var(--ui-line);box-shadow:0 20px 50px #0001}
+.desk .bar{height:30px;background:#E9E7E1;display:flex;gap:6px;align-items:center;padding:0 12px}.desk .bar i{width:10px;height:10px;border-radius:50%;background:#C9C6BD}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:calc(var(--u)*3);padding:calc(var(--u)*3)}
+.dside{background:var(--surface);border-radius:calc(var(--r) + 6px);padding:calc(var(--u)*3);border:1px solid color-mix(in srgb,var(--line) 40%,transparent)}
+.dside h3{font-size:calc(var(--base)*var(--scale))}
+.line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 45%,transparent);font-size:15px}
+.timeline{display:flex;gap:6px;margin:14px 0 6px}.timeline i{flex:1;height:6px;border-radius:3px;background:color-mix(in srgb,var(--ink) 15%,transparent)}.timeline i.on{background:var(--action)}
+/* tokens view */
+.tok{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.tk{background:#fff;border:1px solid var(--ui-line);border-radius:12px;overflow:hidden}
+.tk .c{height:84px}.tk p{margin:0;padding:10px 12px;font-size:12px}.tk b{display:block;font-size:13px}
+.ok{color:#166534}.bad{color:#B42318}
+.tsc{background:#fff;border:1px solid var(--ui-line);border-radius:12px;padding:20px;margin-top:20px}
+.tsc .r{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:baseline;padding:8px 0;border-bottom:1px solid #eee}
+.tsc .r span{font:12px system-ui;color:var(--ui-mute)}
+.spc{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;margin-top:12px}
+.spc div{background:var(--action);opacity:.85}
+.spc figure{margin:0;text-align:center;font-size:11px;color:var(--ui-mute)}
+.rad{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
+.rad div{width:70px;height:70px;background:var(--tint2);border:1px solid var(--line)}
+pre{background:#1D1D1A;color:#EDEBE4;padding:16px;border-radius:12px;font-size:12px;overflow-x:auto}
+.note{font-size:12px;color:var(--ui-mute);margin-top:14px}
+@media(max-width:1180px){.stage{grid-template-columns:1fr}.phone{margin:0 auto}}
+@media(max-width:860px){.app{grid-template-columns:1fr}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--ui-line)}.dgrid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside aria-label="Controles da marca">
+  <h1>Laboratório de marca</h1>
+  <p class="sub">Escolha fontes e cores e veja o app montado. As escolhas ficam salvas neste navegador.</p>
+
+  <fieldset><legend>Fonte dos títulos</legend><div class="fonts" id="fh"></div></fieldset>
+  <fieldset><legend>Fonte do texto</legend>
+    <select id="fb" aria-label="Fonte do texto"></select>
+    <label class="row">Peso dos títulos <select id="wh" style="width:120px"><option value="300">Leve 300</option><option value="400" selected>Regular 400</option><option value="500">Médio 500</option><option value="600">Semi 600</option></select></label>
+    <label class="row">Aperto das letras <input type="range" id="trk" min="-4" max="2" step="1" value="-2" style="width:120px"></label>
+  </fieldset>
+
+  <fieldset><legend>Paleta pronta</legend><div class="pal" id="pal"></div></fieldset>
+  <fieldset><legend>Ajuste fino das cores</legend><div id="cols"></div></fieldset>
+
+  <fieldset><legend>Forma e ritmo</legend>
+    <label class="row">Curvas (raio) <output id="ro">14px</output></label><input type="range" id="r" min="0" max="28" value="14" aria-label="Raio">
+    <label class="row">Unidade de espaço <output id="uo">8px</output></label><input type="range" id="u" min="4" max="12" value="8" aria-label="Unidade de espaço">
+    <label class="row">Escala tipográfica <select id="sc" style="width:150px"><option value="1.2">1,200 · discreta</option><option value="1.25" selected>1,250 · equilibrada</option><option value="1.333">1,333 · marcante</option></select></label>
+  </fieldset>
+
+  <fieldset><legend>Salvar e comparar</legend>
+    <div class="btns"><button class="pri" id="copy">Copiar tokens</button><button id="save">Guardar opção</button><button id="reset">Voltar ao V2-I</button></div>
+    <div class="btns" id="saved"></div>
+  </fieldset>
+</aside>
+
+<main>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-v="app">App montado</button>
+    <button role="tab" aria-selected="false" data-v="tok">Cores, tipos e medidas</button>
+  </div>
+
+  <section class="view on" id="v-app">
+    <div class="stage">
+      <div>
+        <p class="cap">Celular · início e oferta de bebida</p>
+        <div class="phone b"><div class="scr">
+          <div class="top"><div><div class="logo">Bella</div><div class="addr">Entrega em 35–45 min · Centro</div></div><div class="bag">2</div></div>
+          <div class="sec">
+            <div class="hero"><img src="img/salmao.jpg" alt="Bowl de salmão"><span class="tag">Mais pedido</span>
+              <div class="glass"><div><div class="h">Bowl de salmão miso</div><div class="meta">612 kcal · 42 g proteína</div></div><div class="price">R$ 46,90</div></div></div>
+          </div>
+          <div class="sec"><h2>Novidades</h2>
+            <div class="new"><img src="img/beterraba.jpg" alt=""><div style="flex:1"><div>Beterraba assada e cavala</div><div class="meta">Chegou esta semana</div></div><span class="price">R$ 42,00</span></div>
+          </div>
+          <div class="sec"><div class="build"><h2 style="margin:0">Monte seu prato</h2><div class="steps"><i class="on"></i><i class="on"></i><i></i><i></i></div><div class="meta" style="color:var(--ink)">Base · Proteína · Acompanhamentos · Molho</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px"><span class="price">A partir de R$ 32,00</span><button class="btn">Começar</button></div></div></div>
+          <div class="sec"><h2>Cardápio</h2>
+            <div class="chips"><button class="chip on">Todos</button><button class="chip">Proteico</button><button class="chip">Vegetal</button><button class="chip">Sem glúten</button></div>
+            <div class="grid"><div class="card"><div class="ph"><img src="img/frango.jpg" alt=""></div><div class="n">Frango e freekeh</div><div class="meta price">R$ 39,90</div></div><div class="card"><div class="ph"><img src="img/salmao-azul.jpg" alt=""></div><div class="n">Salmão na brasa</div><div class="meta price">R$ 48,00</div></div></div>
+          </div>
+        </div>
+          <div class="sheet" role="dialog" aria-label="Oferta de bebida (exemplo)"><div class="h" style="font-size:calc(var(--base)*var(--scale))">Quer uma bebida para acompanhar?</div><div class="meta">Opcional. Dá para adicionar depois na sacola.</div>
+            <div class="drinks"><div><b></b>Água</div><div><b style="background:var(--accent)"></b>Limonada</div><div><b style="background:var(--tint2)"></b>Chá gelado</div><div><b style="background:#d9b9b0"></b>Refri</div></div>
+            <div class="row2"><button class="btn ghost">Agora não</button><button class="btn">Adicionar</button></div></div>
+        </div>
+      </div>
+      <div>
+        <p class="cap">Computador · sacola e acompanhamento</p>
+        <div class="desk"><div class="bar"><i></i><i></i><i></i></div>
+          <div class="b">
+            <div class="top" style="padding:20px 24px;border-bottom:1px solid color-mix(in srgb,var(--line) 40%,transparent)"><div class="logo">Bella</div><div style="display:flex;gap:24px;align-items:center;font-size:15px"><span>Destaques</span><span>Cardápio</span><span>Monte seu prato</span><span>Bebidas</span><div class="bag">2</div></div></div>
+            <div class="dgrid">
+              <div>
+                <h1 style="font-size:calc(var(--base)*var(--scale)*var(--scale)*var(--scale)*var(--scale));margin-bottom:10px">Seu pedido está a caminho.</h1>
+                <p class="meta" style="font-size:16px;margin:0 0 6px">Chega por volta de 19h40 · Pedido 1042</p>
+                <div class="timeline"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+                <div class="meta" style="display:flex;justify-content:space-between"><span>Recebido</span><span>Preparo</span><span>Saiu</span><span>Entregue</span></div>
+                <div class="hero" style="aspect-ratio:16/8;margin-top:20px"><img src="img/salmao-azul.jpg" alt=""><div class="glass" style="right:auto;max-width:360px"><div><div class="h">Bowl de salmão miso</div><div class="meta">Sem cebola · observação enviada</div></div></div></div>
+              </div>
+              <div class="dside"><h3 style="margin-bottom:10px">Sacola</h3>
+                <div class="line"><span>Bowl de salmão miso</span><span class="price">R$ 46,90</span></div>
+                <div class="line"><span>Prato montado</span><span class="price">R$ 38,00</span></div>
+                <div class="line"><span class="meta">Entrega</span><span class="price meta">R$ 6,00</span></div>
+                <div class="line" style="border:0;font-size:18px"><span>Total</span><span class="price">R$ 90,90</span></div>
+                <div class="chips" style="margin:10px 0"><button class="chip on">Entrega</button><button class="chip">Retirar no balcão · grátis</button></div>
+                <button class="btn" style="width:100%">Pedir de novo</button>
+                <p class="meta" style="margin:10px 0 0">Status também pelo WhatsApp</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Dados e preços são exemplos. Fotos: recortes provisórios das suas referências.</p>
+  </section>
+
+  <section class="view" id="v-tok">
+    <div class="tok" id="tok"></div>
+    <div class="tsc" id="tsc"></div>
+    <div class="tsc"><b>Espaços</b> <span class="meta" id="spl"></span><div class="spc" id="spc"></div>
+      <b style="display:block;margin-top:20px">Curvas</b><div class="rad" id="rad"></div></div>
+    <div class="tsc"><b>Tokens atuais</b><pre id="css"></pre></div>
+  </section>
+</main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const FH=[['Inter','Neutra, precisa'],['Manrope','Geométrica, macia'],['DM Sans','Simpática, limpa'],['Instrument Sans','Editorial, estreita'],['Figtree','Calorosa, legível'],['Hanken Grotesk','Clássica suíça'],['Plus Jakarta Sans','Moderna, aberta'],['Geist','Técnica, fina'],['Fraunces','Serifa calorosa'],['Instrument Serif','Serifa elegante'],['Newsreader','Serifa de revista']];
+const FB=['Inter','Manrope','DM Sans','Instrument Sans','Figtree','Hanken Grotesk','Plus Jakarta Sans','Geist'];
+const KEYS=[['bg','Fundo'],['surface','Superfície'],['ink','Texto'],['mute','Texto secundário'],['line','Bordas'],['action','Ação (botões)'],['on-action','Texto no botão'],['accent','Acento (Monte seu prato)'],['tint1','Fundo de foto 1'],['tint2','Fundo de foto 2']];
+const PAL={
+ 'Oliva (V2-I)':{bg:'#FBF8F1',surface:'#FFFDF8',ink:'#2E3124',mute:'#5A5D4E',line:'#8E8A7C','action':'#4A5230','on-action':'#FFFFFF',accent:'#F1E4B5',tint1:'#C9D8EA',tint2:'#DCE0CC'},
+ 'Sálvia clara':{bg:'#F7F7F2',surface:'#FFFFFF',ink:'#22261F',mute:'#565C52',line:'#8A9085','action':'#3E5B45','on-action':'#FFFFFF',accent:'#E4EADB',tint1:'#DDE6E0',tint2:'#EFE9DC'},
+ 'Terracota':{bg:'#FAF6F0',surface:'#FFFCF7',ink:'#2B2420',mute:'#62574F',line:'#94877C','action':'#9C3A1E','on-action':'#FFFFFF',accent:'#F3DFC8',tint1:'#E9D9C7',tint2:'#D8DDD0'},
+ 'Grafite e âmbar':{bg:'#F5F4F1',surface:'#FFFFFF',ink:'#1F1F1D',mute:'#5C5B57',line:'#8C8A84','action':'#1F1F1D','on-action':'#FFFFFF',accent:'#F2D79A',tint1:'#D9DDE2',tint2:'#ECE6D8'},
+ 'Azul sereno':{bg:'#F6F7F8',surface:'#FFFFFF',ink:'#1E2430',mute:'#535B69',line:'#858C99','action':'#2F4A6B','on-action':'#FFFFFF',accent:'#E6E0CC',tint1:'#C9D8EA',tint2:'#E8E4DA'},
+ 'Vinho e creme':{bg:'#FBF7F2',surface:'#FFFDF9',ink:'#2C2224',mute:'#635559',line:'#958589','action':'#6E2430','on-action':'#FFFFFF',accent:'#F0E2CF',tint1:'#E6D6D2',tint2:'#DCE0CC'}
+};
+const DEF={pal:'Oliva (V2-I)',c:{...PAL['Oliva (V2-I)']},fh:'Inter',fb:'Inter',wh:'400',trk:-2,r:14,u:8,sc:'1.25'};
+let S;try{S=JSON.parse(localStorage.getItem('bella-lab'))||structuredClone(DEF)}catch(e){S=structuredClone(DEF)}
+let saved;try{saved=JSON.parse(localStorage.getItem('bella-lab-saved'))||[]}catch(e){saved=[]}
+const $=s=>document.querySelector(s),R=document.documentElement;
+// fonts
+$('#gf').href='https://fonts.googleapis.com/css2?'+[...new Set([...FH.map(f=>f[0]),...FB])].map(f=>'family='+f.replace(/ /g,'+')+':wght@300;400;500;600').join('&')+'&display=swap';
+$('#fh').innerHTML=FH.map(([f,d])=>`<button type="button" data-f="${f}" style="font-family:'${f}'">${f}<small>${d}</small></button>`).join('');
+$('#fb').innerHTML=FB.map(f=>`<option>${f}</option>`).join('');
+$('#pal').innerHTML=Object.entries(PAL).map(([n,p])=>`<button type="button" data-p="${n}"><span class="sw">${['bg','ink','action','accent','tint1'].map(k=>`<i style="background:${p[k]}"></i>`).join('')}</span>${n}</button>`).join('');
+$('#cols').innerHTML=KEYS.map(([k,l])=>`<label class="row">${l}<input type="color" data-k="${k}" aria-label="${l}"></label>`).join('');
+// contrast
+const lum=h=>{const n=h.replace('#','');const v=[0,2,4].map(i=>parseInt(n.slice(i,i+2),16)/255).map(c=>c<=.03928?c/12.92:((c+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+function apply(){
+  for(const[k]of KEYS)R.style.setProperty('--'+k,S.c[k]);
+  R.style.setProperty('--fh',`'${S.fh}',system-ui,sans-serif`);R.style.setProperty('--fb',`'${S.fb}',system-ui,sans-serif`);
+  R.style.setProperty('--wh',S.wh);R.style.setProperty('--trk',(S.trk/100)+'em');R.style.setProperty('--r',S.r+'px');R.style.setProperty('--u',S.u+'px');R.style.setProperty('--scale',S.sc);
+  document.querySelectorAll('#fh button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===S.fh));
+  document.querySelectorAll('#pal button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===S.pal));
+  document.querySelectorAll('#cols input').forEach(i=>i.value=S.c[i.dataset.k]);
+  $('#fb').value=S.fb;$('#wh').value=S.wh;$('#trk').value=S.trk;$('#r').value=S.r;$('#u').value=S.u;$('#sc').value=S.sc;$('#ro').textContent=S.r+'px';$('#uo').textContent=S.u+'px';
+  // tokens view
+  const pairs={bg:['ink','bg'],surface:['ink','surface'],ink:['ink','bg'],mute:['mute','bg'],line:['line','bg',3],action:['on-action','action'],'on-action':['on-action','action'],accent:['ink','accent'],tint1:['ink','tint1'],tint2:['ink','tint2']};
+  $('#tok').innerHTML=KEYS.map(([k,l])=>{const[a,b,min=4.5]=pairs[k];const v=cr(S.c[a],S.c[b]);return `<div class="tk"><div class="c" style="background:${S.c[k]}"></div><p><b>${l}</b>${S.c[k].toUpperCase()}<br><span class="${v>=min?'ok':'bad'}">${v.toFixed(2)}:1 ${v>=min?'passa':'abaixo de '+min+':1'}</span></p></div>`}).join('');
+  const sc=+S.sc,b=16,sz=[['Display',b*sc**5],['Título 1',b*sc**4],['Título 2',b*sc**2],['Título 3',b*sc],['Texto',b],['Legenda',13]];
+  $('#tsc').innerHTML='<b>Escala tipográfica</b>'+sz.map(([n,s],i)=>`<div class="r b" style="background:transparent"><span>${n} · ${Math.round(s)}px</span><div style="font-family:${i<4?'var(--fh)':'var(--fb)'};font-weight:${i<4?'var(--wh)':400};letter-spacing:${i<4?'var(--trk)':0};font-size:${s}px;line-height:1.1;color:var(--ink)">Bowl de salmão miso</div></div>`).join('');
+  const sp=[.5,1,1.5,2,3,4,6,8].map(m=>m*S.u);$('#spl').textContent=sp.join(' · ')+' px';
+  $('#spc').innerHTML=sp.map(v=>`<figure><div style="width:${v}px;height:${v}px"></div>${v}</figure>`).join('');
+  $('#rad').innerHTML=[['Chip',S.r*.7],['Botão',S.r],['Card',S.r],['Foto',S.r+6],['Painel',S.r+8]].map(([n,v])=>`<figure style="margin:0;text-align:center;font-size:11px;color:var(--ui-mute)"><div style="border-radius:${Math.round(v)}px"></div>${n} ${Math.round(v)}px</figure>`).join('');
+  $('#css').textContent=css();
+  try{localStorage.setItem('bella-lab',JSON.stringify(S))}catch(e){}
+}
+function css(){return ':root{\n'+KEYS.map(([k])=>`  --color-${k}: ${S.c[k].toUpperCase()};`).join('\n')+`\n  --font-title: "${S.fh}", system-ui, sans-serif;\n  --font-body: "${S.fb}", system-ui, sans-serif;\n  --title-weight: ${S.wh};\n  --title-tracking: ${S.trk/100}em;\n  --type-scale: ${S.sc};\n  --space-unit: ${S.u}px;\n  --radius: ${S.r}px;\n}`}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
+function renderSaved(){$('#saved').innerHTML=saved.map((s,i)=>`<button data-i="${i}" title="Carregar">${i+1}. ${s.fh} · ${s.pal}</button>`).join('')}
+$('#fh').onclick=e=>{const b=e.target.closest('button');if(b){S.fh=b.dataset.f;apply()}};
+$('#pal').onclick=e=>{const b=e.target.closest('button');if(b){S.pal=b.dataset.p;S.c={...PAL[S.pal]};apply()}};
+$('#cols').oninput=e=>{S.c[e.target.dataset.k]=e.target.value;S.pal='Personalizada';apply()};
+$('#fb').onchange=e=>{S.fb=e.target.value;apply()};$('#wh').onchange=e=>{S.wh=e.target.value;apply()};
+$('#trk').oninput=e=>{S.trk=+e.target.value;apply()};$('#r').oninput=e=>{S.r=+e.target.value;apply()};$('#u').oninput=e=>{S.u=+e.target.value;apply()};$('#sc').onchange=e=>{S.sc=e.target.value;apply()};
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(css());toast('Tokens copiados')}catch(e){document.querySelector('[data-v=tok]').click();toast('Copie o bloco em "Tokens atuais"')}};
+$('#save').onclick=()=>{saved.push(structuredClone(S));saved=saved.slice(-6);try{localStorage.setItem('bella-lab-saved',JSON.stringify(saved))}catch(e){}renderSaved();toast('Opção guardada')};
+$('#saved').onclick=e=>{const b=e.target.closest('button');if(b){S=structuredClone(saved[+b.dataset.i]);apply();toast('Opção carregada')}};
+$('#reset').onclick=()=>{S=structuredClone(DEF);apply()};
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v))};
+renderSaved();apply();
+}
+</script>
+</body>
+</html>

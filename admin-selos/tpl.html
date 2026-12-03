@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bella · Admin · Selos e posts</title>
+<style>
+@font-face{font-family:"H";src:url(data:font/woff2;base64,__FONT__) format("woff2");font-weight:100 900}
+:root{--bg:#F7F1E1;--card:#FFFBF0;--ink:#3F121D;--mute:#6B4A50;--line:#D9CDB8;--tom:#F03C22;--tt:#B8301B}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "H",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:rgba(247,241,225,.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:14px 24px;display:flex;align-items:center;gap:16px}
+header h1{font-size:22px;font-weight:600;margin:0;letter-spacing:-.02em}header h1 span{color:var(--tom)}
+header p{margin:0;color:var(--mute);font-size:14px}
+.wrap{display:grid;grid-template-columns:380px minmax(0,1fr);gap:32px;max-width:1280px;margin:0 auto;padding:24px}
+aside{display:flex;flex-direction:column;gap:20px}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+legend{font-weight:600;font-size:14px;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button,.ic button{font:inherit;font-size:14px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:transform .12s}
+.seg button:active,.ic button:active,.btn:active{transform:scale(.94)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ic{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.ic button{padding:0;height:52px;border-radius:12px;display:grid;place-items:center}
+.ic button[aria-pressed=true]{outline:3px solid var(--tom);outline-offset:-1px}
+.ic svg{width:34px;height:34px}
+input[type=text],textarea{font:inherit;width:100%;border:1px solid var(--line);background:var(--card);border-radius:7px;padding:10px 12px;color:var(--ink)}
+textarea{resize:vertical;min-height:72px}
+label.ck{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+label.ck input{width:20px;height:20px;accent-color:var(--tom)}
+.sw{width:44px;height:44px;border-radius:999px;border:2px solid var(--line);padding:0!important}
+.sw[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.btn{font:inherit;font-weight:600;min-height:48px;padding:0 20px;border-radius:7px;border:0;background:var(--tom);color:var(--ink);cursor:pointer;transition:transform .12s}
+.btn.g{background:var(--card);border:1px solid var(--line)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;place-items:center;min-height:560px;
+ background-image:linear-gradient(45deg,#efe6d2 25%,transparent 25%,transparent 75%,#efe6d2 75%),linear-gradient(45deg,#efe6d2 25%,transparent 25%,transparent 75%,#efe6d2 75%);background-size:24px 24px;background-position:0 0,12px 12px}
+.stage svg{max-width:100%;max-height:640px;width:auto;height:auto;filter:drop-shadow(0 18px 40px rgba(63,18,29,.14))}
+h2{font-size:22px;font-weight:600;margin:32px 0 12px;letter-spacing:-.02em}h2 span{color:var(--tom)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.gal button{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;font:inherit;font-size:13px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .12s}
+.gal button:active{transform:scale(.94)}
+.gal svg{width:100%;height:auto}
+.note{font-size:13px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:900px){.wrap{grid-template-columns:1fr;padding:16px;gap:20px}main{display:contents}#stage{order:-1;min-height:0;padding:16px;position:sticky;top:50px;z-index:3}main>h2,main>p,#gal,main>.acts{order:1}.stage svg{max-height:38vh}header{padding:12px 16px}header p{display:none}.ic{grid-template-columns:repeat(6,1fr)}.acts .btn{flex:1}h2{margin-top:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><h1>Bella<span>.</span> admin</h1><p>Selos e posts para o Instagram</p></header>
+<div class="wrap">
+<aside>
+  <fieldset><legend>Formato</legend><div class="seg" id="fmt"></div></fieldset>
+  <fieldset><legend>Centro do selo</legend><div class="ic" id="ics"></div></fieldset>
+  <fieldset><legend>Cor do selo</legend><div class="seg" id="pal"></div></fieldset>
+  <fieldset id="fRing"><legend><label for="ring">Texto em volta</label></legend><input type="text" id="ring" maxlength="40"><span class="note">Repete duas vezes em volta. Até 40 letras.</span></fieldset>
+  <fieldset id="fTitle"><legend><label for="title">Título do post</label></legend><textarea id="title" maxlength="60"></textarea><span class="note">Enter quebra a linha. O ponto tomate entra sozinho no fim.</span></fieldset>
+  <fieldset id="fSub"><legend><label for="sub">Linha de apoio</label></legend><input type="text" id="sub" maxlength="50"></fieldset>
+  <fieldset id="fTx" hidden><legend>Estilo, cor e alinhamento</legend>
+  <div class="seg" id="txs"></div>
+  <div class="seg" id="txc"></div>
+  <div class="seg" id="txa"></div>
+  <label class="ck"><input type="checkbox" id="txdot" checked> Ponto no fim</label>
+  <span class="note">Palavra entre *asteriscos* ganha a cor de destaque. Sai sempre sem fundo, no tamanho exato do texto.</span></fieldset>
+  <fieldset id="fBg"><legend>Fundo</legend><div class="seg" id="bgs"></div><label class="ck"><input type="checkbox" id="transp"> Sem fundo (PNG transparente)</label></fieldset>
+  <div class="acts"><button class="btn" id="dl">Baixar PNG</button><button class="btn g" id="dlsvg">Baixar SVG</button></div>
+</aside>
+<main>
+  <div class="stage" id="stage"></div>
+  <h2>Modelos prontos<span>.</span></h2>
+  <p class="note">Toque para abrir no editor e ajustar.</p>
+  <div class="gal" id="gal"></div>
+  <div class="acts" style="margin-top:16px"><button class="btn g" id="dlAll">Baixar todos os selos sem fundo</button></div>
+</main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const ICONS=__ICONS__, BMARK=__BMARK__;
+const C={vn:'#3F121D',tom:'#F03C22',ice:'#BEE3EA',ow:'#F7F1E1',cr:'#FFFBF0'};
+// paletas: fundo do disco externo, cor do texto e aro, disco interno, tinta do ícone, recorte, ponto
+const PAL={
+ tomate:{l:'Tomate',o:C.tom,t:C.vn,i:C.vn,k:C.tom,c:C.vn,d:C.ow},
+ vinho:{l:'Vinho',o:C.vn,t:C.ice,i:C.tom,k:C.vn,c:C.tom,d:C.ow},
+ gelo:{l:'Gelo',o:C.ice,t:C.vn,i:C.vn,k:C.ice,c:C.vn,d:C.tom},
+ claro:{l:'Off-white',o:C.ow,t:C.vn,i:C.tom,k:C.ow,c:C.tom,d:C.vn}};
+const BGS={ow:{l:'Off-white',c:C.ow,t:C.vn},vn:{l:'Vinho',c:C.vn,t:C.ow},tom:{l:'Tomate',c:C.tom,t:C.vn},ice:{l:'Gelo',c:C.ice,t:C.vn}};
+const FMT={selo:{l:'Selo',w:1000,h:1000},post:{l:'Post 4:5',w:1080,h:1350},story:{l:'Story',w:1080,h:1920},destaque:{l:'Capa de destaque',w:1080,h:1080},texto:{l:'Só texto',w:0,h:0}};
+const TXS={titulo:{l:'Título',fs:160,w:700,ls:-.03,up:false},apoio:{l:'Apoio',fs:72,w:600,ls:0,up:false},etiqueta:{l:'Etiqueta',fs:56,w:600,ls:.16,up:true}};
+const TXC={vn:{l:'Vinho',c:C.vn,a:C.tom},tom:{l:'Tomate',c:C.tom,a:C.vn},ice:{l:'Gelo',c:C.ice,a:C.tom},ow:{l:'Off-white',c:C.ow,a:C.tom}};
+const TXA={start:{l:'Esquerda'},middle:{l:'Centro'},end:{l:'Direita'}};
+const PRESETS=[
+ {n:'Assinatura',icon:'B',pal:'tomate',ring:'MASSA FRESCA · FEITA HOJE',title:'Massa fresca,\nfeita hoje',sub:'Peça pelo app',bg:'ow'},
+ {n:'Prato do dia',icon:'espaguete',pal:'tomate',ring:'PRATO DO DIA · SÓ HOJE',title:'Espaguete\nao sugo',sub:'R$ 42,00 · peça pelo app',bg:'ow'},
+ {n:'Novidade',icon:'farfalle',pal:'vinho',ring:'TEM NOVIDADE NA COZINHA',title:'Farfalle\nao limone',sub:'Chegou hoje no cardápio',bg:'ow'},
+ {n:'Monte seu prato',icon:'penne',pal:'gelo',ring:'DO SEU JEITO · MASSA · MOLHO',title:'Monte\nseu prato',sub:'Massa, molho, proteína e extras',bg:'vn'},
+ {n:'Acabou hoje',icon:'ravioli',pal:'vinho',ring:'ACABOU HOJE · VOLTA AMANHÃ',title:'Acabou\no ravioli',sub:'Avisamos no app quando voltar',bg:'ice'},
+ {n:'Entrega',icon:'moto',pal:'tomate',ring:'SAIU QUENTINHO · 35–45 MIN',title:'Na sua porta,\nquentinho',sub:'Entrega e retirada no balcão',bg:'vn'},
+ {n:'Bebidas',icon:'bebida',pal:'claro',ring:'PRA ACOMPANHAR · GELADA',title:'Pra\nacompanhar',sub:'Refri, suco, vinho e cerveja',bg:'tom'},
+ {n:'Horário',icon:'quentinho',pal:'gelo',ring:'ABERTO HOJE · 18H ÀS 23H',title:'Cozinha\naberta',sub:'Todos os dias, 18h às 23h',bg:'tom'}];
+let S={fmt:'selo',...PRESETS[0],transp:true,txs:'titulo',txc:'vn',txa:'start',txdot:true};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const FONT=getComputedStyle(document.documentElement)&&document.styleSheets[0].cssRules[0].cssText;
+function icon(name,size,cx,cy,ink,cut,dot){
+ if(name==='B'){const w=size*.92,s=w/1060,x=cx-.482*w,y=cy-.37*w;
+  return `<g transform="translate(${x},${y}) scale(${s}) translate(10,740)"><g transform="scale(1,-1)">${BMARK.replaceAll('{INK}',ink).replaceAll('{DOT}',dot)}</g></g>`}
+ return `<g transform="translate(${cx-size/2},${cy-size/2}) scale(${size/64})">${ICONS[name].replaceAll('{INK}',ink).replaceAll('{CUT}',cut)}</g>`}
+let uid=0;
+function seal(cx,cy,R,p,ring,ic){
+ const id='r'+(uid++),rt=R*.795,fs=R*.1,txt=(ring.trim()+' · ').repeat(2);
+ const len=(2*Math.PI*rt-fs*.6).toFixed(0);
+ let g=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${p.o}"/>`;
+ if(ring.trim()){g+=`<circle cx="${cx}" cy="${cy}" r="${R*.925}" fill="none" stroke="${p.t}" stroke-width="${R*.01}"/>
+<path id="${id}" d="M${cx-rt},${cy} a${rt},${rt} 0 1,1 ${2*rt},0 a${rt},${rt} 0 1,1 ${-2*rt},0" fill="none"/>
+<text font-family="H" font-weight="600" font-size="${fs}" letter-spacing="${fs*.18}" fill="${p.t}"><textPath href="#${id}" textLength="${len}" lengthAdjust="spacing">${esc(txt)}</textPath></text>
+<circle cx="${cx}" cy="${cy}" r="${R*.625}" fill="${p.i}"/>`;
+  g+=icon(ic,R*(ic==='B'?.62:.8),cx,cy,ic==='B'?p.o:p.k,p.i,p.d)}
+ else g+=icon(ic,R*(ic==='B'?1:1.05),cx,cy,ic==='B'?p.t:p.t,p.o,p.d==C.vn?C.tom:p.d);
+ return g}
+const meas=document.createElementNS('http://www.w3.org/2000/svg','svg');meas.setAttribute('style','position:absolute;left:-9999px;top:0;width:4000px;height:4000px');document.body.appendChild(meas);
+function textSvg(st,forExport){
+ const t=TXS[st.txs],k=TXC[st.txc],fs=t.fs,lh=fs*(t.up?1.35:1.08);
+ let lines=(st.title||'').split('\n').filter(l=>l.trim()).slice(0,6);if(!lines.length)lines=['Escreva aqui'];
+ if(t.up)lines=lines.map(l=>l.toUpperCase());
+ const tx=st.txa==='start'?0:st.txa==='middle'?2000:4000;
+ const body=lines.map((l,i)=>{const parts=l.split('*').map((p,j)=>j%2?`<tspan fill="${k.a}">${esc(p)}</tspan>`:esc(p)).join('');
+  const dot=st.txdot&&i===lines.length-1&&!t.up?`<tspan fill="${k.a}">.</tspan>`:'';
+  return `<text x="${tx}" y="${fs+i*lh}" text-anchor="${st.txa}" font-family="H" font-weight="${t.w}" font-size="${fs}" letter-spacing="${fs*t.ls}" fill="${k.c}">${parts}${dot}</text>`}).join('');
+ meas.innerHTML=body;const b=meas.getBBox(),pd=Math.round(fs*.12);
+ const x=Math.floor(b.x-pd),y=Math.floor(b.y-pd),W=Math.ceil(b.width+2*pd),Hh=Math.ceil(b.height+2*pd);
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${W} ${Hh}" width="${W}" height="${Hh}">${forExport?`<style>${FONT}</style>`:''}${body}</svg>`}
+function render(st,forExport){
+ if(st.fmt==='texto')return textSvg(st,forExport);
+ const f=FMT[st.fmt],p=PAL[st.pal],b=BGS[st.bg],W=f.w,H=f.h;
+ let body='';const style=forExport?`<style>${FONT}</style>`:'';
+ const showBg=!(st.transp&&(st.fmt==='selo'));
+ if(showBg)body+=`<rect width="${W}" height="${H}" fill="${b.c}"/>`;
+ if(st.fmt==='selo')body+=seal(W/2,H/2,W/2-4,p,st.ring,st.icon);
+ else if(st.fmt==='destaque')body+=seal(W/2,H/2,W*.3,p,'',st.icon);
+ else{
+  const story=st.fmt==='story',R=story?400:330,cy=story?660:430;
+  body+=seal(W/2,cy,R,p,st.ring,st.icon);
+  const lines=st.title.split('\n').filter(Boolean).slice(0,3),fs=lines.some(l=>l.length>12)?112:132,lh=fs*1.02;
+  let y=cy+R+(story?220:170);
+  lines.forEach((l,i)=>{const last=i===lines.length-1;
+   body+=`<text x="${W/2}" y="${y+i*lh}" text-anchor="middle" font-family="H" font-weight="700" font-size="${fs}" letter-spacing="${-fs*.03}" fill="${b.t}">${esc(l)}${last?`<tspan fill="${st.bg==='tom'?C.vn:C.tom}">.</tspan>`:''}</text>`});
+  if(st.sub.trim())body+=`<text x="${W/2}" y="${y+(lines.length-1)*lh+fs*.85}" text-anchor="middle" font-family="H" font-weight="600" font-size="42" letter-spacing="1" fill="${b.t}" opacity=".85">${esc(st.sub)}</text>`;
+  body+=`<g transform="translate(${W/2-.482*120},${H-110}) scale(${120/1060}) translate(10,740)"><g transform="scale(1,-1)">${BMARK.replaceAll('{INK}',b.t).replaceAll('{DOT}',st.bg==='tom'?C.ow:C.tom)}</g></g>`;
+ }
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${style}${body}</svg>`}
+const $=id=>document.getElementById(id);
+function segs(el,obj,key,extra){el.innerHTML=Object.entries(obj).map(([k,v])=>`<button type="button" data-k="${k}" ${extra?extra(k,v):''}>${extra?'':v.l}</button>`).join('');
+ el.onclick=e=>{const t=e.target.closest('button');if(!t)return;S[key]=t.dataset.k;draw()}}
+segs($('fmt'),FMT,'fmt');segs($('pal'),PAL,'pal');
+segs($('bgs'),BGS,'bg',(k,v)=>`class="sw" style="background:${v.c}" aria-label="Fundo ${v.l}" title="${v.l}"`);
+$('ics').innerHTML=['B',...Object.keys(ICONS)].map(n=>`<button type="button" data-k="${n}" aria-label="${n==='B'?'B. da logo':n}" title="${n==='B'?'B.':n}"><svg viewBox="0 0 64 64">${n==='B'?icon('B',56,32,32,C.vn,C.cr,C.tom):icon(n,64,32,32,C.tom,C.cr)}</svg></button>`).join('');
+$('ics').onclick=e=>{const t=e.target.closest('button');if(!t)return;S.icon=t.dataset.k;draw()};
+['ring','title','sub'].forEach(k=>$(k).oninput=()=>{S[k]=$(k).value;draw(true)});
+segs($('txs'),TXS,'txs');segs($('txc'),TXC,'txc');segs($('txa'),TXA,'txa');
+$('txdot').onchange=()=>{S.txdot=$('txdot').checked;draw()};
+$('transp').onchange=()=>{S.transp=$('transp').checked;draw()};
+function draw(typing){
+ $('stage').innerHTML=render(S,false);
+ document.querySelectorAll('#fmt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.fmt));
+ document.querySelectorAll('#pal button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.pal));
+ document.querySelectorAll('#bgs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.bg));
+ document.querySelectorAll('#ics button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.icon));
+ if(!typing){$('ring').value=S.ring;$('title').value=S.title;$('sub').value=S.sub;$('transp').checked=S.transp}
+ const post=S.fmt==='post'||S.fmt==='story';
+ const tx=S.fmt==='texto';
+ $('fTitle').hidden=!(post||tx);$('fSub').hidden=!post;$('fRing').hidden=S.fmt==='destaque'||tx;$('fTx').hidden=!tx;
+ $('ics').parentElement.hidden=$('pal').parentElement.hidden=$('fBg').hidden=tx;
+ $('fTitle').querySelector('label').textContent=tx?'Texto':'Título do post';$('title').maxLength=tx?200:60;
+ ['txs','txc','txa'].forEach(id=>document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S[id])));
+ $('transp').parentElement.hidden=S.fmt!=='selo';$('bgs').parentElement.querySelector('legend').textContent=S.fmt==='selo'?'Fundo (se não for transparente)':'Fundo';
+}
+function slug(st){return ('bella-'+st.fmt+'-'+(st.fmt==='texto'?(st.title||'texto').slice(0,24):(st.n||st.icon))).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-')}
+let DL=null;if(window.claude&&claude.use)claude.use("downloads").then(d=>DL=d).catch(()=>{});
+async function save(blob,name){if(DL){try{await DL.save({filename:name,data:new Uint8Array(await blob.arrayBuffer())})}catch(e){toast('Download cancelado')}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+async function png(st){
+ const svg=render(st,true),f={w:+svg.match(/width="(\d+)"/)[1],h:+svg.match(/height="(\d+)"/)[1]};
+ const img=new Image();img.src=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+ await img.decode();await new Promise(r=>setTimeout(r,120));
+ const cv=document.createElement('canvas');cv.width=f.w;cv.height=f.h;const x=cv.getContext('2d');
+ x.drawImage(img,0,0);x.clearRect(0,0,f.w,f.h);await new Promise(r=>setTimeout(r,60));x.drawImage(img,0,0);
+ URL.revokeObjectURL(img.src);
+ return new Promise(r=>cv.toBlob(r,'image/png'))}
+function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('on'),1800)}
+$('dl').onclick=async()=>{save(await png(S),slug(S)+'.png');toast('PNG baixado')};
+$('dlsvg').onclick=()=>{save(new Blob([render(S,true)],{type:'image/svg+xml'}),slug(S)+'.svg');toast('SVG baixado')};
+$('dlAll').onclick=async()=>{for(const p of PRESETS){const st={...p,fmt:'selo',transp:true};save(await png(st),slug(st)+'.png');await new Promise(r=>setTimeout(r,350))}toast('8 selos baixados')};
+$('gal').innerHTML=PRESETS.map((p,i)=>`<button type="button" data-i="${i}">${render({...p,fmt:'post',transp:false},false)}${p.n}</button>`).join('');
+$('gal').onclick=e=>{const t=e.target.closest('button');if(!t)return;S={...PRESETS[+t.dataset.i],fmt:(S.fmt==='selo'||S.fmt==='texto')?'post':S.fmt,transp:S.transp};draw();scrollTo({top:0,behavior:'smooth'})};
+document.fonts.ready.then(()=>draw());draw();
+</script>
+</body>
+</html>

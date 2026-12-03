@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bella · Tags e ilustrações</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Inter:wght@400;500&display=swap">
+<style>
+/* VOICE: kit de marca, caloroso e organizado
+   IDEA: folha de carimbos de uma cantina — ícones chapados de traço grosso
+   PICTURE: o prato de espaguete grande, depois os ícones e as tags aplicadas
+   COLOUR and TYPE: vinho sobre creme (mostarda só como teste); Hanken e Inter
+   LAYOUT: ilustração no topo, grade de ícones, tags, aplicações */
+:root{color-scheme:light;--bg:#FBF7F2;--sf:#FFFDF9;--ink:#2C2224;--mute:#635559;--line:#958589;--c:#6E2430;--bgc:#F6EFE2;--soft:#F0E2CF}
+:root[data-c=mostarda]{--c:#9A6A12;--soft:#F3E3BE}
+:root[data-c=tinta]{--c:#2C2224;--soft:#E9E2D8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:40px max(4vw,16px) 80px}
+h1{font:400 33px/1.1 'Hanken Grotesk',system-ui;letter-spacing:-.02em;margin:0 0 8px}
+h2{font:400 23px/1.15 'Hanken Grotesk',system-ui;letter-spacing:-.02em;margin:44px 0 8px}
+.lead{color:var(--mute);max-width:68ch;margin:0 0 20px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;margin-bottom:20px}
+.seg button{font:14px Inter,system-ui;height:44px;padding:0 16px;border:0;background:var(--sf);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.hero{background:var(--bgc);border-radius:16px;display:grid;place-items:center;padding:clamp(24px,5vw,64px)}
+.hero svg{width:min(100%,640px);height:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+.cell{background:var(--sf);border-radius:12px;padding:18px 8px 12px;text-align:center;color:var(--c);font-size:12px}
+.cell .i{width:56px;height:56px;display:block;margin:0 auto 8px}
+.cell span{color:var(--mute)}
+.sizes{display:flex;gap:24px;align-items:flex-end;color:var(--c);background:var(--sf);border-radius:12px;padding:20px;margin-top:12px;flex-wrap:wrap}
+.sizes figure svg{color:var(--c)}
+.sizes figure{margin:0;text-align:center;font-size:12px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:10px;background:var(--sf);border-radius:12px;padding:20px}
+.tag{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 8px;border-radius:5px;font:500 13px Inter,system-ui;white-space:nowrap}
+.tag .i{width:20px;height:20px}
+.tag.f{--cut:var(--c);background:var(--c);color:#fff}
+.tag.o{--cut:var(--sf);border:1.5px solid var(--c);color:var(--c)}
+.tag.c{--cut:var(--soft);background:var(--soft);color:var(--c)}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--sf);border-radius:12px;overflow:hidden}
+.ph{aspect-ratio:4/3;background:var(--bgc);display:grid;place-items:center;position:relative;color:var(--c)}
+.ph svg.big{width:70%;height:auto}
+.ph .tag{position:absolute;top:12px;left:12px}
+.card .b{padding:14px 16px}
+.card .b b{font:400 19px 'Hanken Grotesk',system-ui;display:block}
+.card .b small{color:var(--mute);display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.seal{width:200px;height:200px;border-radius:50%;background:var(--c);color:var(--bgc);display:grid;place-items:center;margin:0 auto;position:relative}
+.seal svg.big{width:62%;height:auto;--ic:var(--bgc);--ib:var(--c)}
+.seal .ring{position:absolute;inset:8px;border:2px dashed color-mix(in srgb,var(--bgc) 60%,transparent);border-radius:50%}
+.seal p{position:absolute;bottom:34px;margin:0;font:600 12px Inter;letter-spacing:.04em}
+.box{--cut:#D9C6A8;background:#D9C6A8;border-radius:12px;display:grid;place-items:center;min-height:240px;padding:20px}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+@media(max-width:860px){.apps{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<h1>Tags e ilustrações</h1>
+<p class="lead">Kit no estilo da sua referência: formas chapadas, traço grosso com pontas redondas, uma cor só sobre fundo claro. Todos os desenhos são próprios e em vetor.</p>
+<div class="seg" role="group" aria-label="Cor"><button data-c="" aria-pressed="true">Vinho</button><button data-c="mostarda" aria-pressed="false">Mostarda (cor nova, só teste)</button><button data-c="tinta" aria-pressed="false">Tinta</button></div>
+<div class="hero"><svg viewBox="0 0 128 64" role="img" aria-label="Prato de espaguete">
+<g fill="var(--ic,var(--c))">
+ <!-- monte de massa -->
+ <path d="M30 38c0-14 15-24 34-24s34 10 34 24z"/>
+ <!-- prato -->
+ <path d="M8 38h112c-2 9-22 15-56 15S10 47 8 38z"/>
+ <path d="M44 55h40l-3 4H47z"/>
+</g>
+<g fill="none" stroke="var(--ib,var(--bgc))" stroke-width="2.4" stroke-linecap="round">
+ <path d="M14 41c14 6 86 6 100 0"/>
+ <path d="M36 37c0-10 12-18 28-18s28 8 28 18"/>
+ <path d="M42 37c0-7 10-13 22-13s22 6 22 13"/>
+ <path d="M48 37c4-6 9-8 14-8s12 3 14 8"/>
+ <path d="M54 37c3-3 6-4 9-4s8 1 10 4"/>
+ <path d="M40 30c8 4 14-6 24-4s14 8 22 4"/>
+</g>
+</svg></div>
+<p class="note">Ilustração principal: prato de espaguete, para embalagem, cardápio, telas vazias e redes.</p>
+<h2>Ícones</h2>
+<p class="lead">12 ícones no mesmo estilo da referência: silhueta cheia com linhas recortadas. Funcionam de 20px a 96px.</p>
+<div class="grid"><div class="cell"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M14 34c0-11 8-18 18-18s18 7 18 18z"/><path d="M4 34h56c-1 7-11 12-28 12S5 41 4 34z"/><path d="M22 47h20l-2 4H24z"/></g><g fill="none" stroke="var(--cut,var(--sf))" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="--ic:currentColor"><path d="M7 37c7 4 43 4 50 0"/><path d="M18 33c0-8 6-13 14-13s14 5 14 13"/><path d="M23 33c0-5 4-8 9-8s9 3 9 8"/><path d="M28 33c1-2 2-3 4-3s3 1 4 3"/><path d="M20 27c5 3 8-4 12-2s7 5 12 2"/></g></svg><span>Espaguete</span></div><div class="cell"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M10 46 38 14l16 10-28 32z"/></g><g fill="none" stroke="var(--cut,var(--sf))" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="--ic:currentColor"><path d="M19 42l14 9M25 35l14 9M31 28l14 9M37 21l12 8"/></g></svg><span>Penne</span></div><div class="cell"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M32 32 8 16c-4 10-4 22 0 32z"/><path d="M32 32l24-16c4 10 4 22 0 32z"/><rect x="27" y="24" width="10" height="16" rx="4"/></g><g fill="none" stroke="var(--cut,var(--sf))" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="--ic:currentColor"><path d="M13 22c3 6 3 14 0 20M51 22c-3 6-3 14 0 20M30 28v8M34 28v8"/></g></svg><span>Farfalle</span></div><div class="cell"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><rect x="14" y="12" width="36" height="40" rx="9"/></g><g fill="none" stroke="var(--cut,var(--sf))" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="--ic:currentColor"><path d="M23 16v32M32 16v32M41 16v32"/></g></svg><span>Rigatoni</span></div><div class="cell"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M12 12h40v40H12z"/></g><g fill="none" stroke="var(--cut,var(--sf))" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="--ic:currentColor"><rect x="18" y="18" width="28" height="28" rx="3"/><path d="M12 18v0M12 26v0M12 34v0M12 42v0M52 22v0M52 30v0M52 38v0M52 46v0M18 12v0M26 12v0M34 12v0M42 12v0M22 52v0M30 52v0M38 52v0M46 52v0"/><circle cx="32" cy="32" r="6"/></g></svg><span>Ravioli</span></div><div class="cell"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M32 18c13 0 22 8 22 19S45 56 32 56 10 48 10 37s9-19 22-19z"/><path d="M32 22 22 14l8 2 2-8 2 8 8-2z"/></g><g fill="none" stroke="var(--cut,var(--sf))" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="--ic:currentColor"><path d="M18 36c0-6 4-10 9-11"/></g></svg><span>Tomate</span></div><div class="cell"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M32 56C10 48 8 24 32 8c24 16 22 40 0 48z"/></g><g fill="none" stroke="var(--cut,var(--sf))" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="--ic:currentColor"><path d="M32 52V16M32 28l-8-5M32 38l9-6M32 46l-7-4"/></g></svg><span>Manjericão</span></div><div class="cell"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M6 44 42 16l16 28z"/><path d="M6 44h52v8H6z"/></g><g fill="none" stroke="var(--cut,var(--sf))" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="--ic:currentColor"><circle cx="36" cy="34" r="3.5"/><circle cx="24" cy="39" r="2.4"/><circle cx="47" cy="38" r="2"/><path d="M6 44h52"/></g></svg><span>Queijo</span></div><div class="cell"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M18 14h28l-4 42H22z"/><path d="M36 14l7-9 3 2-6 8z"/></g><g fill="none" stroke="var(--cut,var(--sf))" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="--ic:currentColor"><path d="M20 26h24M24 34v14"/></g></svg><span>Bebida</span></div><div class="cell"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M10 22h44l-4 34H14z"/><path d="M22 22v-4a10 10 0 0 1 20 0v4h-5v-4a5 5 0 0 0-10 0v4z"/></g><g fill="none" stroke="var(--cut,var(--sf))" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="--ic:currentColor"><path d="M20 34c4 4 20 4 24 0"/></g></svg><span>Sacola</span></div><div class="cell"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><circle cx="15" cy="46" r="9"/><circle cx="49" cy="46" r="9"/><path d="M13 30h18v10H13z"/><path d="M28 44h14l8-16h-8l-6 10H28z"/><path d="M40 22h8l3 6h-6z"/></g><g fill="none" stroke="var(--cut,var(--sf))" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="--ic:currentColor"><circle cx="15" cy="46" r="3"/><circle cx="49" cy="46" r="3"/><path d="M16 35h12"/></g></svg><span>Entrega</span></div><div class="cell"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M6 32h52c0 13-11 22-26 22S6 45 6 32z"/><path d="M22 54h20v4H22z"/></g><g fill="none" stroke="var(--cut,var(--sf))" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="--ic:currentColor"><path d="M10 36c8 4 36 4 44 0"/><path d="M22 26c-4-4 4-7 0-12M32 26c-4-4 4-7 0-12M42 26c-4-4 4-7 0-12" stroke="var(--ic,currentColor)" stroke-width="4"/></g></svg><span>Quentinho</span></div></div>
+<div class="sizes"><figure><svg class="i" style="width:96px;height:96px" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M14 34c0-11 8-18 18-18s18 7 18 18z"/><path d="M4 34h56c-1 7-11 12-28 12S5 41 4 34z"/><path d="M22 47h20l-2 4H24z"/></g><g fill="none" stroke="var(--cut,var(--sf))" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="--ic:currentColor"><path d="M7 37c7 4 43 4 50 0"/><path d="M18 33c0-8 6-13 14-13s14 5 14 13"/><path d="M23 33c0-5 4-8 9-8s9 3 9 8"/><path d="M28 33c1-2 2-3 4-3s3 1 4 3"/><path d="M20 27c5 3 8-4 12-2s7 5 12 2"/></g></svg><br>96px</figure><figure><svg class="i" style="width:56px;height:56px" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M14 34c0-11 8-18 18-18s18 7 18 18z"/><path d="M4 34h56c-1 7-11 12-28 12S5 41 4 34z"/><path d="M22 47h20l-2 4H24z"/></g><g fill="none" stroke="var(--cut,var(--sf))" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="--ic:currentColor"><path d="M7 37c7 4 43 4 50 0"/><path d="M18 33c0-8 6-13 14-13s14 5 14 13"/><path d="M23 33c0-5 4-8 9-8s9 3 9 8"/><path d="M28 33c1-2 2-3 4-3s3 1 4 3"/><path d="M20 27c5 3 8-4 12-2s7 5 12 2"/></g></svg><br>56px</figure><figure><svg class="i" style="width:32px;height:32px" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M14 34c0-11 8-18 18-18s18 7 18 18z"/><path d="M4 34h56c-1 7-11 12-28 12S5 41 4 34z"/><path d="M22 47h20l-2 4H24z"/></g><g fill="none" stroke="var(--cut,var(--sf))" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="--ic:currentColor"><path d="M7 37c7 4 43 4 50 0"/><path d="M18 33c0-8 6-13 14-13s14 5 14 13"/><path d="M23 33c0-5 4-8 9-8s9 3 9 8"/><path d="M28 33c1-2 2-3 4-3s3 1 4 3"/><path d="M20 27c5 3 8-4 12-2s7 5 12 2"/></g></svg><br>32px</figure><figure><svg class="i" style="width:20px;height:20px" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M14 34c0-11 8-18 18-18s18 7 18 18z"/><path d="M4 34h56c-1 7-11 12-28 12S5 41 4 34z"/><path d="M22 47h20l-2 4H24z"/></g><g fill="none" stroke="var(--cut,var(--sf))" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="--ic:currentColor"><path d="M7 37c7 4 43 4 50 0"/><path d="M18 33c0-8 6-13 14-13s14 5 14 13"/><path d="M23 33c0-5 4-8 9-8s9 3 9 8"/><path d="M28 33c1-2 2-3 4-3s3 1 4 3"/><path d="M20 27c5 3 8-4 12-2s7 5 12 2"/></g></svg><br>20px</figure></div>
+<h2>Tags</h2>
+<p class="lead">Três estilos: cheia para o que mais importa (novo, mais pedido, status), contorno para informação (vegetariano, picante) e suave para recursos (monte o seu, para dividir).</p>
+<div class="tags"><span class="tag f"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M6 32h52c0 13-11 22-26 22S6 45 6 32z"/><path d="M22 54h20v4H22z"/></g><g fill="none" stroke="var(--cut,var(--sf))" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="--ic:currentColor"><path d="M10 36c8 4 36 4 44 0"/><path d="M22 26c-4-4 4-7 0-12M32 26c-4-4 4-7 0-12M42 26c-4-4 4-7 0-12" stroke="var(--ic,currentColor)" stroke-width="4"/></g></svg>Novo</span><span class="tag f"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M14 34c0-11 8-18 18-18s18 7 18 18z"/><path d="M4 34h56c-1 7-11 12-28 12S5 41 4 34z"/><path d="M22 47h20l-2 4H24z"/></g><g fill="none" stroke="var(--cut,var(--sf))" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="--ic:currentColor"><path d="M7 37c7 4 43 4 50 0"/><path d="M18 33c0-8 6-13 14-13s14 5 14 13"/><path d="M23 33c0-5 4-8 9-8s9 3 9 8"/><path d="M28 33c1-2 2-3 4-3s3 1 4 3"/><path d="M20 27c5 3 8-4 12-2s7 5 12 2"/></g></svg>Mais pedido</span><span class="tag o"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M6 32h52c0 13-11 22-26 22S6 45 6 32z"/><path d="M22 54h20v4H22z"/></g><g fill="none" stroke="var(--cut,var(--sf))" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="--ic:currentColor"><path d="M10 36c8 4 36 4 44 0"/><path d="M22 26c-4-4 4-7 0-12M32 26c-4-4 4-7 0-12M42 26c-4-4 4-7 0-12" stroke="var(--ic,currentColor)" stroke-width="4"/></g></svg>Da casa</span><span class="tag o"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M32 56C10 48 8 24 32 8c24 16 22 40 0 48z"/></g><g fill="none" stroke="var(--cut,var(--sf))" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="--ic:currentColor"><path d="M32 52V16M32 28l-8-5M32 38l9-6M32 46l-7-4"/></g></svg>Vegetariano</span><span class="tag o"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M32 18c13 0 22 8 22 19S45 56 32 56 10 48 10 37s9-19 22-19z"/><path d="M32 22 22 14l8 2 2-8 2 8 8-2z"/></g><g fill="none" stroke="var(--cut,var(--sf))" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="--ic:currentColor"><path d="M18 36c0-6 4-10 9-11"/></g></svg>Picante</span><span class="tag o"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M32 32 8 16c-4 10-4 22 0 32z"/><path d="M32 32l24-16c4 10 4 22 0 32z"/><rect x="27" y="24" width="10" height="16" rx="4"/></g><g fill="none" stroke="var(--cut,var(--sf))" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="--ic:currentColor"><path d="M13 22c3 6 3 14 0 20M51 22c-3 6-3 14 0 20M30 28v8M34 28v8"/></g></svg>Sem glúten</span><span class="tag c"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M10 46 38 14l16 10-28 32z"/></g><g fill="none" stroke="var(--cut,var(--sf))" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="--ic:currentColor"><path d="M19 42l14 9M25 35l14 9M31 28l14 9M37 21l12 8"/></g></svg>Monte o seu</span><span class="tag c"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M12 12h40v40H12z"/></g><g fill="none" stroke="var(--cut,var(--sf))" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="--ic:currentColor"><rect x="18" y="18" width="28" height="28" rx="3"/><path d="M12 18v0M12 26v0M12 34v0M12 42v0M52 22v0M52 30v0M52 38v0M52 46v0M18 12v0M26 12v0M34 12v0M42 12v0M22 52v0M30 52v0M38 52v0M46 52v0"/><circle cx="32" cy="32" r="6"/></g></svg>Para dividir</span><span class="tag c"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M18 14h28l-4 42H22z"/><path d="M36 14l7-9 3 2-6 8z"/></g><g fill="none" stroke="var(--cut,var(--sf))" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="--ic:currentColor"><path d="M20 26h24M24 34v14"/></g></svg>Gelada</span><span class="tag f"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><circle cx="15" cy="46" r="9"/><circle cx="49" cy="46" r="9"/><path d="M13 30h18v10H13z"/><path d="M28 44h14l8-16h-8l-6 10H28z"/><path d="M40 22h8l3 6h-6z"/></g><g fill="none" stroke="var(--cut,var(--sf))" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="--ic:currentColor"><circle cx="15" cy="46" r="3"/><circle cx="49" cy="46" r="3"/><path d="M16 35h12"/></g></svg>Saiu para entrega</span></div>
+<h2>Aplicações</h2>
+<div class="apps">
+ <div class="card"><div class="ph"><svg class="big" viewBox="0 0 128 64">
+<g fill="var(--ic,var(--c))">
+ <!-- monte de massa -->
+ <path d="M30 38c0-14 15-24 34-24s34 10 34 24z"/>
+ <!-- prato -->
+ <path d="M8 38h112c-2 9-22 15-56 15S10 47 8 38z"/>
+ <path d="M44 55h40l-3 4H47z"/>
+</g>
+<g fill="none" stroke="var(--ib,var(--bgc))" stroke-width="2.4" stroke-linecap="round">
+ <path d="M14 41c14 6 86 6 100 0"/>
+ <path d="M36 37c0-10 12-18 28-18s28 8 28 18"/>
+ <path d="M42 37c0-7 10-13 22-13s22 6 22 13"/>
+ <path d="M48 37c4-6 9-8 14-8s12 3 14 8"/>
+ <path d="M54 37c3-3 6-4 9-4s8 1 10 4"/>
+ <path d="M40 30c8 4 14-6 24-4s14 8 22 4"/>
+</g>
+</svg><span class="tag f"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M14 34c0-11 8-18 18-18s18 7 18 18z"/><path d="M4 34h56c-1 7-11 12-28 12S5 41 4 34z"/><path d="M22 47h20l-2 4H24z"/></g><g fill="none" stroke="var(--cut,var(--sf))" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="--ic:currentColor"><path d="M7 37c7 4 43 4 50 0"/><path d="M18 33c0-8 6-13 14-13s14 5 14 13"/><path d="M23 33c0-5 4-8 9-8s9 3 9 8"/><path d="M28 33c1-2 2-3 4-3s3 1 4 3"/><path d="M20 27c5 3 8-4 12-2s7 5 12 2"/></g></svg>Mais pedido</span></div><div class="b"><b>Espaguete ao sugo</b><small><span class="tag o"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M32 56C10 48 8 24 32 8c24 16 22 40 0 48z"/></g><g fill="none" stroke="var(--cut,var(--sf))" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="--ic:currentColor"><path d="M32 52V16M32 28l-8-5M32 38l9-6M32 46l-7-4"/></g></svg>Vegetariano</span><span class="tag c"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M12 12h40v40H12z"/></g><g fill="none" stroke="var(--cut,var(--sf))" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="--ic:currentColor"><rect x="18" y="18" width="28" height="28" rx="3"/><path d="M12 18v0M12 26v0M12 34v0M12 42v0M52 22v0M52 30v0M52 38v0M52 46v0M18 12v0M26 12v0M34 12v0M42 12v0M22 52v0M30 52v0M38 52v0M46 52v0"/><circle cx="32" cy="32" r="6"/></g></svg>Para dividir</span></small></div></div>
+ <div><div class="seal"><div class="ring"></div><svg class="big" viewBox="0 0 128 64">
+<g fill="var(--ic,var(--c))">
+ <!-- monte de massa -->
+ <path d="M30 38c0-14 15-24 34-24s34 10 34 24z"/>
+ <!-- prato -->
+ <path d="M8 38h112c-2 9-22 15-56 15S10 47 8 38z"/>
+ <path d="M44 55h40l-3 4H47z"/>
+</g>
+<g fill="none" stroke="var(--ib,var(--bgc))" stroke-width="2.4" stroke-linecap="round">
+ <path d="M14 41c14 6 86 6 100 0"/>
+ <path d="M36 37c0-10 12-18 28-18s28 8 28 18"/>
+ <path d="M42 37c0-7 10-13 22-13s22 6 22 13"/>
+ <path d="M48 37c4-6 9-8 14-8s12 3 14 8"/>
+ <path d="M54 37c3-3 6-4 9-4s8 1 10 4"/>
+ <path d="M40 30c8 4 14-6 24-4s14 8 22 4"/>
+</g>
+</svg><p>MASSA FRESCA</p></div><p class="note" style="text-align:center">Selo para tampa e adesivo</p></div>
+ <div class="box"><div style="text-align:center;color:var(--c)"><svg class="i" style="width:72px;height:72px" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M6 32h52c0 13-11 22-26 22S6 45 6 32z"/><path d="M22 54h20v4H22z"/></g><g fill="none" stroke="var(--cut,var(--sf))" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="--ic:currentColor"><path d="M10 36c8 4 36 4 44 0"/><path d="M22 26c-4-4 4-7 0-12M32 26c-4-4 4-7 0-12M42 26c-4-4 4-7 0-12" stroke="var(--ic,currentColor)" stroke-width="4"/></g></svg><div style="font:400 23px 'Hanken Grotesk';margin-top:8px;color:var(--ink)">Sua sacola está vazia</div><div style="color:var(--mute);font-size:14px">Que tal um prato quentinho?</div></div></div>
+</div>
+<p class="note">A mostarda é uma cor fora da paleta aprovada. Está aqui só para comparar com a referência; só entra se você aprovar.</p>
+</div>
+<script>
+{const R=document.documentElement;document.querySelector('.seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c)R.dataset.c=b.dataset.c;else delete R.dataset.c;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b))}}
+</script></body></html>

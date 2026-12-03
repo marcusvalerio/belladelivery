@@ -1,0 +1,25 @@
+<section id="mov-micro" class="light" data-transition="fade">
+<p class="kicker">09 · Movimento</p><h2>Microinterações: curtas, só quando informam.</h2>
+<x-embed style="position:absolute;left:128px;top:330px;width:1664px;height:470px"><!doctype html><style>
+*{margin:0;box-sizing:border-box}body{background:#F7F1E1;font-family:-apple-system,system-ui,sans-serif;height:100vh;overflow:hidden;display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;padding:20px}
+.c{background:#FFFBF0;border:2px solid #E3D8C2;border-radius:24px;padding:24px;position:relative;overflow:hidden}
+.lb{font-size:24px;color:#6B4A50;font-weight:600;margin-bottom:20px}
+.gl{background:#3F121D;border-radius:18px;padding:20px;height:220px;display:flex;flex-direction:column;gap:14px}
+.gl p{color:#BEE3EA;font-size:22px;font-weight:600}.pl{display:flex;gap:12px}.pl span{width:64px;height:64px;opacity:0;animation:pop 4s infinite both}
+.pl span:nth-child(2){animation-delay:.6s}.pl span:nth-child(3){animation-delay:1.2s}
+@keyframes pop{0%{opacity:0;transform:scale(.5)}8%{opacity:1;transform:scale(1.08)}12%,85%{opacity:1;transform:scale(1)}95%,100%{opacity:0}}
+.op{display:flex;flex-direction:column;gap:12px}.op div{height:64px;border-radius:12px;border:2px solid #E3D8C2;background:#fff;font-size:26px;display:flex;align-items:center;padding:0 18px;color:#3F121D;animation:sl 3s infinite both}
+.op div:nth-child(2){animation-delay:.06s}.op div:nth-child(3){animation-delay:.12s}
+@keyframes sl{0%{opacity:0;transform:translateX(24px)}10%,90%{opacity:1;transform:none}100%{opacity:1}}
+.dk{background:#3F121D;border-radius:18px;height:300px;padding:24px;color:#F7F1E1;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.eta{font-size:88px;font-weight:700;height:100px;overflow:hidden;position:relative}.eta span{position:absolute;animation:r 6s infinite}.eta span:nth-child(2){animation-delay:-3s}
+@keyframes r{0%{transform:translateY(100%);opacity:0}8%,45%{transform:none;opacity:1}50%,100%{transform:translateY(-100%);opacity:0}}
+.br{height:10px;border-radius:9px;background:rgba(247,241,225,.2);overflow:hidden}.br i{display:block;height:100%;background:#F03C22;width:100%;transform-origin:left;animation:b 6s infinite}
+@keyframes b{0%{transform:scaleX(.3)}50%,100%{transform:scaleX(.75)}}
+</style>
+<div class="c"><p class="lb">Pop no prato</p><div class="gl"><p>Seu prato</p><div class="pl"><span><svg aria-label="penne" width="64" height="64" viewBox="0 0 64 64"><g transform="scale(1.0000)"><path d="M8 48 36 12c2-2 5-2 7 0l12 9c2 2 2 5 0 7L28 58c-2 2-5 2-7 0L8 52z" stroke="none" fill="#F03C22"/><path d="M18 44l12 9" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#3F121D"/><path d="M25 35l13 9" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#3F121D"/><path d="M32 26l13 9" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#3F121D"/><path d="M39 18l11 8" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#3F121D"/></g></svg></span><span><svg aria-label="manjericao" width="64" height="64" viewBox="0 0 64 64"><g transform="scale(1.0000)"><path d="M32 58C10 50 8 24 32 6c24 18 22 44 0 52z" stroke="none" fill="#F03C22"/><path d="M32 54V14" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#3F121D"/><path d="M32 26l-8-5" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke="#3F121D"/><path d="M32 36l9-6" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke="#3F121D"/><path d="M32 45l-8-5" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke="#3F121D"/></g></svg></span><span><svg aria-label="queijo" width="64" height="64" viewBox="0 0 64 64"><g transform="scale(1.0000)"><path d="M6 40 44 14c2-1 3-1 4 0l12 25z" stroke="none" fill="#F03C22"/><rect x="6" y="40" width="54" height="12" rx="3" stroke="none" fill="#F03C22"/><circle cx="38" cy="31" r="3.5" stroke="none" fill="#3F121D"/><circle cx="26" cy="35" r="2.4" stroke="none" fill="#3F121D"/><circle cx="48" cy="34" r="2" stroke="none" fill="#3F121D"/><circle cx="18" cy="47" r="2.4" stroke="none" fill="#3F121D"/><circle cx="44" cy="46" r="3" stroke="none" fill="#3F121D"/></g></svg></span></div></div></div>
+<div class="c"><p class="lb">Deslize entre passos</p><div class="op"><div>Sugo de tomate</div><div>Pesto</div><div>Quatro queijos</div></div></div>
+<div class="c"><p class="lb">Contador da entrega</p><div class="dk"><div class="eta"><span>30 min</span><span>12 min</span></div><div class="br"><i></i></div></div></div></x-embed>
+<p class="small" style="position:absolute;left:128px;top:830px;width:1664px">Só posição, escala e opacidade · 200 a 620ms · curva cubic-bezier(.2,.8,.2,1) · tudo desliga com “reduzir movimento”.</p>
+<aside>Demo ao vivo.</aside>
+</section>
