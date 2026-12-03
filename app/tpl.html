@@ -32,7 +32,8 @@ svg.ic{display:block;width:100%;height:100%}
 .nav a:hover{color:var(--ink);background:var(--card)}
 .bagbtn{margin-left:auto;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:var(--r);background:var(--ink);color:var(--on-dark);font-weight:500}
 .bagbtn .n{background:var(--tom);color:var(--ink);border-radius:999px;min-width:24px;height:24px;font-size:13px;font-weight:600;display:grid;place-items:center;padding:0 6px}
-.back{display:none;width:44px;height:44px;border-radius:50%;align-items:center;justify-content:center;background:rgba(240,60,34,.86);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(255,255,255,.35);box-shadow:0 8px 24px -10px rgba(240,60,34,.7);color:var(--on-dark)}
+.back{display:none;width:44px;height:44px;border-radius:50%;align-items:center;justify-content:center;background:rgba(240,60,34,.86);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(255,255,255,.35);box-shadow:0 4px 12px -6px rgba(240,60,34,.5);color:var(--on-dark);transition:transform .12s ease}
+.back:active,.plus:active,.opt:active{transform:scale(.94)}
 .back svg{width:20px;height:20px}
 body.sub .top{background:transparent;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
 body.sub.nobag .bagbtn{display:none}
@@ -51,7 +52,7 @@ section{padding:40px 0 8px}
 #againBox{flex:1 1 280px;min-width:0;max-width:440px}
 .again{display:flex;align-items:center;gap:12px;background:rgba(247,241,225,.08);border:1px solid rgba(247,241,225,.18);border-radius:var(--rl);padding:10px 10px 10px 14px;max-width:440px;width:100%}
 .again small{display:block;color:var(--ice);font-weight:600;font-size:13px}
-.again .t{flex:1;min-width:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.again .t{flex:1;min-width:0;font-size:15px;line-height:1.35}
 /* "foto" — placeholder com ícone até as fotos de sexta */
 .ph{position:relative;aspect-ratio:1;border-radius:var(--rl);background:var(--card);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;color:var(--tom);--cut:var(--card)}
 .ph .ic{width:52%;height:auto}
@@ -68,8 +69,9 @@ section{padding:40px 0 8px}
 .ph .gp{position:absolute;left:10px;bottom:10px;padding:6px 10px;border-radius:999px;font-size:14px;font-weight:600;color:var(--ink)}
 .hero2{position:relative;border-radius:var(--rx);overflow:hidden;aspect-ratio:4/5;grid-column:1/-1;background:var(--ink)}
 .hero2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero2 .glass{position:absolute;left:12px;right:12px;bottom:12px;padding:18px}
+.hero2 .glass{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:14px 16px;background:rgba(255,251,240,.52);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);display:flex;align-items:center;gap:16px}
 .hero2 .tag{z-index:1}
+.hero2 .glass:hover{background:rgba(255,251,240,.66)}
 /* destaques */
 .dest{display:grid;gap:24px 12px;grid-template-columns:1fr 1fr}
 .dest .hero{grid-column:1/-1}
@@ -87,7 +89,7 @@ section{padding:40px 0 8px}
 .btn.dark{background:var(--ink);color:var(--on-dark)}
 .btn.ice{background:var(--ice);color:var(--ink)}
 .btn.wide{width:100%}
-.btn[disabled]{opacity:.45;cursor:default}
+.btn[disabled]{background:var(--line);color:var(--mute);cursor:default}
 /* cards */
 .scroller{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 8px;scrollbar-width:none}
 .scroller::-webkit-scrollbar{display:none}
@@ -120,6 +122,12 @@ section{padding:40px 0 8px}
 .steps button.on{color:var(--ink);border-color:var(--tom)}
 .steps button.done{color:var(--ink);border-color:var(--ink)}
 .opts{display:grid;gap:8px}
+.opts.in{animation:slide .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes slide{from{transform:translateX(14px);opacity:0}}
+.picked{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.picked:empty{display:none}
+.picked button{min-height:36px;padding:0 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:14px;font-weight:500}
+.picked button::after{content:" ✎";color:var(--mute)}
+.optional{font-family:var(--fb);font-size:13px;font-weight:500;color:var(--mute);margin-left:8px;letter-spacing:0}
 .opt{min-height:56px;display:flex;align-items:center;gap:12px;padding:0 14px;border:1px solid var(--line);border-radius:var(--rl);text-align:left;background:#fff}
 .opt .oi{width:32px;height:32px;color:var(--tom);--cut:#fff;flex:none}
 .opt .bx{width:22px;height:22px;border:2px solid var(--line);border-radius:50%;flex:none;margin-left:auto}
@@ -178,12 +186,14 @@ textarea{width:100%;min-height:88px;border:1px solid var(--line);border-radius:v
 .offer .drink .di{width:32px;height:32px}
 .offer .drink[aria-pressed=true]{border:2px solid var(--ink);background:#fff}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.toast{position:fixed;left:50%;top:76px;z-index:50;background:var(--ink);color:var(--on-dark);padding:12px 18px;border-radius:var(--rl);font-size:15px;transform:translate(-50%,-20px);opacity:0;transition:transform .25s,opacity .25s;pointer-events:none;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));z-index:50;background:var(--ink);color:var(--on-dark);padding:12px 18px;border-radius:var(--rl);font-size:15px;transform:translate(-50%,20px);opacity:0;transition:transform .25s,opacity .25s;pointer-events:none;white-space:nowrap}
 .toast b{color:var(--ice);font-weight:600}
 .toast.on{transform:translate(-50%,0);opacity:1}
 /* sacola / checkout */
 .page{max-width:640px;margin:0 auto;padding:8px 16px 160px}
-.line{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.line{display:flex;gap:12px;align-items:center;padding:10px 0}
+.sumcard{background:var(--card);border:1px solid var(--line);border-radius:var(--rl);padding:16px;margin-top:16px}
+.addlink{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:500;text-decoration:none;margin-top:8px}
 .line .th{width:60px;height:60px;border-radius:var(--rl);flex:none;background:var(--card);border:1px solid var(--line);color:var(--tom);padding:10px;--cut:var(--card)}
 .line .info{flex:1;min-width:0}.line .info small{color:var(--mute);display:block;font-size:13px}
 .sum{margin-top:20px;display:grid;gap:6px}
@@ -209,6 +219,8 @@ textarea{width:100%;min-height:88px;border:1px solid var(--line);border-radius:v
 .track-hero .ord{color:var(--ice);font-weight:600;font-size:13px}
 .track-hero .vis{width:52px;height:52px;color:var(--tom);flex:none}
 .track-hero .glass{background:rgba(63,18,29,.72)}
+@keyframes roll{from{transform:translateY(40%);opacity:0}}
+.eta.roll{animation:roll .35s cubic-bezier(.2,.8,.2,1)}
 .eta{font-family:var(--ft);font-size:48px;font-weight:500;letter-spacing:-.03em;line-height:1}
 .bar{height:6px;background:rgba(247,241,225,.18);border-radius:9px;overflow:hidden}
 .bar i{display:block;height:100%;width:100%;background:var(--tom);transform-origin:left;transition:transform .8s ease}
@@ -230,7 +242,7 @@ textarea{width:100%;min-height:88px;border:1px solid var(--line);border-radius:v
  section{padding:64px 0 8px}
  .dest{grid-template-columns:2fr 1fr 1fr;align-items:start;gap:20px}
  .dest .hero2{grid-column:auto;aspect-ratio:auto;min-height:520px}
- .hero2 .glass{left:20px;bottom:20px;right:auto;width:420px;padding:24px}
+ .hero2 .glass{left:20px;bottom:20px;padding:16px 20px}
  .hero .ph{aspect-ratio:auto;min-height:100%}
  .hero .body{padding:28px!important}.hero h2{font-size:33px!important}
  .hero .body{padding:40px;display:flex;flex-direction:column;justify-content:center}
@@ -271,24 +283,25 @@ textarea{width:100%;min-height:88px;border:1px solid var(--line);border-radius:v
 <main>
 <div class="view on" id="v-home">
  <div class="hello"><div class="wrap">
-  <div><p class="rec" id="openNow">Aberto agora · entrega em 35–45 min</p><h1>Massa <em>fresca</em>, feita hoje.</h1><p style="opacity:.8;margin-top:4px;font-size:15px">Receitas da casa, do fogão direto pra sua mesa.</p></div>
+  <div><p class="rec" id="openNow">Aberto agora · entrega em 35–45 min</p><h1>Massa <em>fresca</em>, feita hoje.</h1></div>
   <div id="againBox"></div>
  </div></div>
  <div class="wrap">
  <section id="destaques" style="padding-top:28px">
-  <div class="shead"><div><p class="eyebrow">Destaques da casa</p><h2>Escolhidos pela cozinha</h2></div></div>
+  <div class="shead"><div><p class="eyebrow">Destaques da casa</p><h2>Escolhidos pela cozinha<span class="dot">.</span></h2></div></div>
   <div class="dest" id="destGrid"></div>
  </section>
  <section id="novidades">
-  <div class="shead"><div><p class="eyebrow">Novidades</p><h2>Chegaram esta semana</h2></div></div>
+  <div class="shead"><div><p class="eyebrow">Novidades</p><h2>Chegaram esta semana<span class="dot">.</span></h2></div></div>
   <div class="scroller" id="novos"></div>
  </section>
  <section id="monte">
-  <div class="shead"><div><p class="eyebrow">Monte seu prato</p><h2>Do seu jeito, em 4 passos</h2></div></div>
+  <div class="shead"><div><p class="eyebrow">Monte seu prato</p><h2>Do seu jeito, em 4 passos<span class="dot">.</span></h2></div></div>
   <div class="builder">
    <div class="bvis"><div class="glass dk"><div><p class="sum" style="font-size:13px;font-weight:600">Seu prato</p><p id="bSummary" style="font-family:var(--ft);font-size:23px;font-weight:500;margin-top:6px;letter-spacing:-.02em">Comece pela massa.</p></div><div class="plate" id="bPlate" aria-hidden="true"></div></div></div>
    <div class="bbody">
     <div class="steps" id="bSteps" role="tablist"></div>
+    <div class="picked" id="bPicked"></div>
     <h3 id="bQ" style="font-size:23px;margin-bottom:14px"></h3>
     <div class="opts" id="bOpts"></div>
     <div class="bfoot">
@@ -299,12 +312,12 @@ textarea{width:100%;min-height:88px;border:1px solid var(--line);border-radius:v
   </div>
  </section>
  <section id="cardapio">
-  <div class="shead"><div><p class="eyebrow">Cardápio</p><h2>Todas as massas</h2></div><span class="muted num" id="countDishes" style="font-size:14px"></span></div>
+  <div class="shead"><div><p class="eyebrow">Cardápio</p><h2>Todas as massas<span class="dot">.</span></h2></div><span class="muted num" id="countDishes" style="font-size:14px"></span></div>
   <div class="chips" id="chips"></div>
   <div class="grid" id="menu"></div>
  </section>
  <section id="bebidas">
-  <div class="shead"><div><p class="eyebrow">Bebidas</p><h2>Para acompanhar</h2></div></div>
+  <div class="shead"><div><p class="eyebrow">Bebidas</p><h2>Para acompanhar<span class="dot">.</span></h2></div></div>
   <div class="drinks" id="drinks"></div>
  </section>
  </div>
@@ -360,10 +373,10 @@ const $=s=>document.querySelector(s);
 const save=()=>{sessionStorage.bag=JSON.stringify(bag);sessionStorage.offer=offerDismissed?'1':'0';paintBag()};
 const card=x=>`<div class="card${x.out?' soldout':''}"><button style="display:block;width:100%;text-align:left" data-open="${x.id}" aria-label="${x.n}"><div class="ph">${x.img?`<img src="img/${x.img}" alt="" loading="lazy" style="${x.out?'filter:grayscale(1);opacity:.5':''}">`:ic(x.i)}${x.out?'<span class="tag out">Acabou hoje</span>':x.novo?'<span class="tag ice">Novo</span>':''}</div></button>${x.out?'':`<button class="plus" style="position:relative;float:right;margin-top:-54px;margin-right:10px" data-add="${x.id}" aria-label="Adicionar ${x.n}">+</button>`}<h3>${x.n}</h3><p class="meta num">${x.out?'Volta amanhã':`<span class="price">${R(x.p)}</span> · ${x.g} g`}</p>${x.out?`<button class="notify" data-notify="${x.id}" aria-pressed="${notif.includes(x.id)}">${notif.includes(x.id)?'✓ Vamos te avisar':'Me avise quando voltar'}</button>`:''}</div>`;
 function renderHome(){
- $('#againBox').innerHTML=`<div class="again"><div class="t"><small>Pedir de novo · ${last.when}</small>${last.items.map(x=>x.q+'× '+x.n).join(' + ')}</div><button class="btn" id="againBtn" style="min-height:44px;padding:0 14px">Repetir</button></div>`;
+ $('#againBox').innerHTML=`<div class="again"><div class="t"><small>Pedir de novo · ${last.when}</small>${last.items[0].n}${last.items.length>1?' + '+(last.items.length-1)+(last.items.length>2?' itens':' item'):''} · <span class="num">${R(last.items.reduce((a,x)=>a+x.p*x.q,0))}</span></div><button class="btn" id="againBtn" style="min-height:44px;padding:0 14px">Repetir</button></div>`;
  $('#againBtn').onclick=()=>{last.items.forEach(x=>{const e=bag.find(b=>b.id===x.id);if(e)e.q+=x.q;else bag.push({...x})});save();toast('<b>Pedido anterior</b> na sacola')};
  const d=D.filter(x=>x.dest),h=d[0];
- $('#destGrid').innerHTML=`<div class="hero2"><img src="img/${h.img}" alt="${h.n}"><span class="tag">Mais pedido</span><div class="glass"><p class="eyebrow">Receita da casa</p><h2 style="margin:4px 0 6px">${h.n}</h2><p class="muted" style="font-size:15px">${h.d}</p><div class="row" style="margin-top:16px;flex-wrap:wrap"><span class="price-live num" style="color:var(--tom-t)">${R(h.p)}</span><div style="display:flex;gap:8px"><button class="btn ghost" data-open="${h.id}">Ver prato</button><button class="btn" data-add="${h.id}">Adicionar</button></div></div></div></div>
+ $('#destGrid').innerHTML=`<div class="hero2"><img src="img/${h.img}" alt="${h.n}"><span class="tag">Mais pedido</span><button class="glass" data-open="${h.id}" style="text-align:left"><span><b style="display:block;font-family:var(--ft);font-size:19px;font-weight:600;letter-spacing:-.02em">${h.n}</b><span class="num" style="font-weight:600">${R(h.p)}</span></span></button><button class="plus" data-add="${h.id}" aria-label="Adicionar ${h.n}" style="right:12px;bottom:12px;width:52px;height:52px">+</button></div>
  ${d.slice(1).map(card).join('')}`;
  $('#novos').innerHTML=D.filter(x=>x.novo).map(card).join('');
  $('#chips').innerHTML=F.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${filt===k}">${l} <small class="num">${k==='all'?D.length:D.filter(x=>x.t.includes(k)).length}</small></button>`).join('');
@@ -377,8 +390,10 @@ function bPrice(){let t=0;B.forEach(s=>sel(s).forEach(i=>t+=s.o[i][1]));return t
 function bText(){const p=[];B.forEach(s=>sel(s).forEach(i=>{if(s.o[i][1]||s.k!=='prot'||i)p.push(s.o[i][0])}));return p.join(' · ')}
 function renderBuilder(){
  const s=B[bs];
- $('#bSteps').innerHTML=B.map((x,i)=>`<button role="tab" aria-selected="${i===bs}" class="${i===bs?'on':sel(x).length?'done':''}" data-bs="${i}">${i+1}. ${x.l}</button>`).join('');
- $('#bQ').textContent=s.q;
+ $('#bSteps').innerHTML=B.map((x,i)=>`<button role="tab" aria-selected="${i===bs}" class="${i===bs?'on':sel(x).length?'done':''}" data-bs="${i}">${x.l}</button>`).join('');
+ $('#bQ').innerHTML=s.q+(s.k==='prot'||s.multi?'<span class="optional">opcional</span>':'');
+ $('#bPicked').innerHTML=B.map((x,i)=>i!==bs&&sel(x).length&&!(x.k==='prot'&&sel(x)[0]===0)?`<button data-bs="${i}" aria-label="Trocar ${x.l}">${sel(x).map(j=>x.o[j][0]).join(', ')}</button>`:'').join('');
+ if(window._lastBs!==bs){$('#bOpts').classList.remove('in');void $('#bOpts').offsetWidth;$('#bOpts').classList.add('in');window._lastBs=bs}
  $('#bOpts').innerHTML=s.o.map((o,i)=>{const on=sel(s).includes(i);return `<button class="opt ${s.multi?'multi':''}" aria-pressed="${on}" data-bo="${i}"><span class="oi">${ic(o[2])}</span><span>${o[0]}<br><span class="p num">${o[1]?'+ '+R(o[1]):s.k==='massa'?'':'incluso'}</span></span><span class="bx"></span></button>`}).join('').replace(/\+ R\$ 3[02],00/g,m=>m.slice(2));
  $('#bPrice').textContent=R(bPrice());
  $('#bSummary').textContent=bText()||'Comece pela massa.';
@@ -401,7 +416,7 @@ function fly(src,cb){
 }
 let srcEl=null;
 const hasDrink=()=>bag.some(x=>x.drink);
-function afterAdd(name,it){const go=()=>{if(!hasDrink()&&!offerDismissed&&!it?.drink)openOffer(it);else toast('<b>'+name+'</b> na sacola')};fly(srcEl,go);srcEl=null}
+function afterAdd(name,it){const go=()=>{if(!hasDrink()&&!offerDismissed&&!it?.drink)setTimeout(()=>openOffer(it),RM?0:150);else toast('<b>'+name+'</b> na sacola')};fly(srcEl,go);srcEl=null}
 function addDish(id,q=1,obs=''){const x=D.find(d=>d.id===id);const it={id:x.id+(obs?'-'+Date.now():''),n:x.n,p:x.p,i:x.i,img:x.img,q,obs,custom:!!obs};addItem(it);afterAdd(x.n,it)}
 function addDrink(id){const x=DR.find(d=>d.id===id);const it={id:x.id,n:x.n,p:x.p,i:x.i,drink:1};addItem(it);afterAdd(x.n,it)}
 let offSel=null,lastFocus=null;
@@ -418,7 +433,7 @@ $('#scrim').onclick=$('#offNo').onclick;
 $('#offYes').onclick=()=>{if(offSel){srcEl=document.querySelector(`[data-od="${offSel}"] .th`);addDrink(offSel);closeOffer()}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet').classList.contains('on'))$('#offNo').click()});
 let tt;function toast(t){const el=$('#toast');el.innerHTML=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2200)}
-function paintBag(){const n=bag.reduce((a,x)=>a+x.q,0),t=bag.reduce((a,x)=>a+x.q*x.p,0);$('#bagN').textContent=n;$('#mbarN').textContent=n+(n>1?' itens':' item');$('#mbarT').textContent=R(t);$('#mbar').classList.toggle('show',n>0&&(!location.hash.startsWith('#/')||location.hash==='#/'))}
+function paintBag(){const n=bag.reduce((a,x)=>a+x.q,0),t=bag.reduce((a,x)=>a+x.q*x.p,0);$('#bagN').textContent=n;$('#mbarN').textContent=n+(n>1?' itens':' item');$('#mbarT').textContent=R(t);$('#mbar').classList.toggle('show',n>0&&!builderVis&&(!location.hash.startsWith('#/')||location.hash==='#/'))}
 document.addEventListener('click',e=>{
  const a=e.target.closest('[data-add]');if(a){e.stopPropagation();e.preventDefault();srcEl=a.closest('.card,.hero2')?.querySelector('.ph,.hero2')||a.closest('.hero2')||a;addDish(a.dataset.add);return}
  const nt=e.target.closest('[data-notify]');if(nt){const id=nt.dataset.notify,j=notif.indexOf(id);if(j>=0)notif.splice(j,1);else{notif.push(id);toast('Avisamos pelo <b>WhatsApp</b> quando voltar')}localStorage.bellaNotif=JSON.stringify(notif);renderHome();return}
@@ -449,8 +464,8 @@ function renderSacola(){
  const t=bag.reduce((a,x)=>a+x.q*x.p,0);
  if(!bag.length){$('#sacola').innerHTML=`<div class="empty"><div class="ic">${ic('sacola')}</div><h2>Sua sacola está vazia<span class="dot">.</span></h2><p class="muted" style="margin:8px 0 24px">Que tal começar pelos destaques?</p><a class="btn" href="#/">Ver cardápio</a></div>`;return}
  $('#sacola').innerHTML=`${bag.map((x,i)=>`<div class="line"><div class="th">${ic(x.i)}</div><div class="info"><div style="font-weight:500">${x.n}</div>${x.desc?`<small>${x.desc}</small>`:''}${x.obs?`<small>Obs.: ${x.obs}</small>`:''}<small class="num">${R(x.p)}</small></div><div class="qty"><button data-q="-1" data-i="${i}" aria-label="Menos">−</button><span class="num">${x.q}</span><button data-q="1" data-i="${i}" aria-label="Mais">+</button></div></div>`).join('')}
- ${hasDrink()?'':`<a href="#bebidas" onclick="location.hash='#/';setTimeout(()=>document.getElementById('bebidas').scrollIntoView(),60);return false" style="display:inline-flex;min-height:44px;align-items:center;font-weight:500;color:var(--tom-t)">+ Adicionar bebida</a>`}
- <div class="sum"><div class="row muted"><span>Subtotal</span><span class="num">${R(t)}</span></div></div>
+ ${hasDrink()?'':`<a href="#bebidas" onclick="location.hash='#/';setTimeout(()=>document.getElementById('bebidas').scrollIntoView(),60);return false" class="addlink">+ Adicionar bebida</a>`}
+ <div class="sumcard"><div class="row"><span>Subtotal · ${bag.reduce((a,x)=>a+x.q,0)} itens</span><span class="num" style="font-weight:600">${R(t)}</span></div><p class="muted" style="font-size:13px;margin-top:4px">Entrega ou retirada você escolhe no próximo passo.</p></div>
  <div class="sticky-cta"><div class="in"><a class="btn wide" href="#/checkout">Continuar · <span class="num">${R(t)}</span></a></div></div>`}
 let mode='entrega';
 function renderCheckout(){if(!bag.length){location.hash='#/sacola';return}
@@ -473,7 +488,7 @@ function renderTrack(){
  const ent=o.mode!=='balcao';
  const ST=ent?[['Pedido recebido','A cozinha confirmou'],['No fogão','Sua massa está sendo preparada'],['Saiu para entrega','O Carlos está a caminho','moto'],['Entregue','Buon appetito!']]:[['Pedido recebido','A cozinha confirmou'],['No fogão','Sua massa está sendo preparada'],['Pronto no balcão','Pode vir buscar','sacola'],['Retirado','Buon appetito!']];
  let s=1;const paint=()=>{const eta=ent?[40,30,12,0][s]:[20,12,0,0][s];
-  $('#track').innerHTML=`<div class="track-hero"><div class="glass dk"><p class="ord">PEDIDO #1042 · ${ent?'ENTREGA':'RETIRADA'}</p><div><div class="row" style="align-items:center"><div class="eta num">${eta?eta+' min':ST[s][0]}</div><div class="vis">${ic(ST[s][2]||'quentinho')}</div></div><p style="opacity:.85;margin-top:8px">${ST[s][1]}</p></div><div class="bar"><i style="transform:scaleX(${(s+1)/4})"></i></div>${o.wa?`<div class="wa">✓ Você recebe cada etapa no WhatsApp</div>`:''}</div></div>
+  $('#track').innerHTML=`<div class="track-hero"><div class="glass dk"><p class="ord">PEDIDO #1042 · ${ent?'ENTREGA':'RETIRADA'}</p><div><div class="row" style="align-items:center"><div class="eta num roll">${eta?eta+' min':ST[s][0]}</div><div class="vis">${ic(ST[s][2]||'quentinho')}</div></div><p style="opacity:.85;margin-top:8px">${ST[s][1]}</p></div><div class="bar"><i style="transform:scaleX(${(s+1)/4})"></i></div>${o.wa?`<div class="wa">✓ Você recebe cada etapa no WhatsApp</div>`:''}</div></div>
   <div><h1>${ST[s][0]}<span class="dot">.</span></h1><ol class="tl">${ST.map((x,i)=>`<li class="${i<s?'done':i===s?'now':''}"><span class="d"></span><span>${x[0]}<br><small class="muted" style="font-weight:400">${i<=s?x[1]:''}</small></span></li>`).join('')}</ol>
   <p class="muted" style="margin-top:20px;font-size:14px">${o.items.map(x=>x.q+'× '+x.n).join(' · ')}</p><div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap"><button class="btn ghost">Falar com o restaurante</button><a class="btn ghost" href="#/">Voltar ao início</a></div></div>`};
  paint();clearInterval(trk);trk=setInterval(()=>{if(s<3){s++;paint()}else clearInterval(trk)},RM?8000:5000);
@@ -493,6 +508,7 @@ function route(){
  if(v==='pedido'){renderTrack();$('#v-pedido').classList.add('on')}
  if(sub)scrollTo(0,0);paintBag();
 }
+let builderVis=false;new IntersectionObserver(es=>{builderVis=es[0].isIntersecting;paintBag()},{threshold:.15}).observe(document.querySelector('.builder'));
 addEventListener('hashchange',route);
 route();
 </script>
