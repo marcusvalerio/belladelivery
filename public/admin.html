@@ -355,6 +355,28 @@ body.kfull nav,body.kfull .top{display:none}body.kfull .wrap{grid-template-colum
 .nota .n-code{margin-top:10px;text-align:center}.nota .n-code b{font:700 22px "Hanken Grotesk",sans-serif;letter-spacing:.2em;margin-left:6px}
 .nota .n-end{text-align:center;margin-top:14px;font-size:12px}.nota .n-end b{font:700 22px "Hanken Grotesk",sans-serif}
 @media print{@page{size:80mm auto;margin:3mm}body *{visibility:hidden}.comanda,.comanda *{visibility:visible}.modal{position:static;background:none;padding:0}.comanda.nota{position:absolute;left:0;top:0;width:74mm;box-shadow:none;padding:0}.nota-wrap .acts{display:none}}
+
+/* login-2026 */
+.login{max-width:400px;margin:0 auto;padding:56px 20px 40px;text-align:left}
+.llogo{display:block;width:132px;margin-bottom:6px}.llogo svg{width:100%;height:auto;display:block}.lstore{margin:0 0 28px;color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.llogo:last-of-type+.lh{margin-top:28px}
+.lh{font:600 23px/1.2 "Hanken Grotesk",Inter,sans-serif;margin:0 0 4px;color:var(--ink)}
+.login .sub{margin:0 0 20px;color:var(--muted)}
+.users{display:grid;grid-template-columns:1fr;gap:8px}
+.ut{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;min-height:56px;border:1px solid var(--line);border-radius:10px;background:var(--card);box-shadow:none}
+.ut .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#F7F1E1;font:600 15px "Hanken Grotesk",sans-serif;flex:none}
+.ut b{display:block;font-weight:600}.ut small{display:block;color:var(--muted);font-weight:400;font-size:13px}
+.ut.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pinbox{margin:20px 0 0;max-width:none}
+.dots{justify-content:flex-start;margin:0 0 14px}.dots i{width:14px;height:14px;border:1.5px solid var(--ink)}
+.dots.bad{animation:shake .24s linear}@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.pad button{height:56px;border-radius:10px;box-shadow:none}
+.lerr{color:#B8301B;font-size:14px;margin:0 0 12px}
+.lform{display:grid;gap:12px}.lform .lbl{display:grid;gap:6px;font-size:13px;color:var(--muted);font-weight:500}
+.lform.row{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:end}
+.lform .btn{min-height:48px}
+.lnk{background:none;border:0;padding:12px 0;margin-top:16px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-size:14px;cursor:pointer;min-height:44px}
+.muted{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.dots.bad{animation:none}.dots.bad i{border-color:#B8301B}}
 </style></head><body>
 <div id="app"></div>
 <script>
@@ -446,7 +468,7 @@ async function pull(first){if(!TOKEN)return;try{const r=await api("/api/state"+(
 const isTyping=()=>{const a=document.activeElement;return!!a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.type!=="checkbox"};
 function setNet(ok){document.body.classList.toggle("offline",!ok)}
 function logout(){TOKEN=null;try{localStorage.removeItem("bella-token")}catch(e){}S.user=null;S.loginSel=null;S.pinIn="";S.orders=[];SINCE=null;
-  fetch("/api/login").then(r=>r.json()).then(u=>{S.loginUsers=u;render()}).catch(()=>render())}
+  fetch("/api/login").then(r=>r.json()).then(u=>{setTeam(u);render()}).catch(()=>render())}
 async function geocode(q){return api("/api/geocode?q="+encodeURIComponent(q))}
 setInterval(()=>pull(false),4000);
 
@@ -523,12 +545,24 @@ function render(){
       <main>${({pedidos:vPedidos,cozinha:vCozinha,pdv:vPDV,cardapio:vCardapio,estoque:vEstoque,entregas:vEntregas,area:vArea,caixa:vCaixa,clientes:vClientes,relatorios:vRel,app:vCourier,config:vConfig})[S.view]()}</main></div>`;
   app.innerHTML=h;tick();
 }
-function vLogin(){const sel=S.loginSel&&S.loginUsers.find(x=>x.id===S.loginSel);
-  return`<div class="band"></div><div class="login"><span class="logo" style="font-size:44px">${esc(window.LOJA_NOME||"Bella")}<span class="dot">.</span></span><p class="sub" style="margin:10px auto 18px">${window.MOTO?"Entregador, toque no seu nome":"Quem está entrando?"}</p>
-  <div class="users">${S.loginUsers.filter(u=>!window.MOTO||u.role==="entregador").map(u=>`<button class="ut ${sel&&sel.id===u.id?"on":""}" data-login="${u.id}"><span class="av" style="background:${RC[u.role]}">${esc(u.name[0])}</span><b>${esc(u.name.replace(/ \(dono\)$/,""))}</b><small>${ROLES[u.role]}</small></button>`).join("")}</div>
-  ${sel?`<div class="pinbox"><p>PIN de <b>${esc(sel.name)}</b></p><div class="dots">${[0,1,2,3].map(i=>`<i class="${S.pinIn.length>i?"on":""}"></i>`).join("")}</div>
+function setTeam(j){S.loginUsers=Array.isArray(j)?j.filter(u=>u.role!=="dono"):(j.team||[]);S.ownerReady=Array.isArray(j)?true:!!j.owner}
+function vLogin(){const sel=S.loginSel&&S.loginUsers.find(x=>x.id===S.loginSel),mode=window.MOTO?"pin":(S.loginMode||"pin"),err=S.loginErr?`<p class="lerr" role="alert">${esc(S.loginErr)}</p>`:"";
+  const head=`<div class="login"><span class="llogo">${MLOGO}</span>${window.LOJA_NOME&&!/^bella\.?$/i.test(window.LOJA_NOME)?`<p class="lstore">${esc(window.LOJA_NOME)}</p>`:""}`;
+  if(mode==="dono"){const setup=!S.ownerReady;
+    return head+`<h2 class="lh">${setup?"Criar acesso do dono":"Entrar como dono"}</h2>
+    <p class="sub">${setup?"Primeira vez: confirme com o PIN atual do dono e crie seu e-mail e senha. Depois disso o PIN do dono deixa de funcionar.":"Use o e-mail e a senha da conta do dono."}</p>
+    <form class="lform" data-form="${setup?"setup":"dono"}">
+     ${setup?`<label class="lbl">PIN atual do dono<input class="in" name="pin" inputmode="numeric" maxlength="4" autocomplete="off" required></label>`:""}
+     <label class="lbl">E-mail<input class="in" name="email" type="email" autocomplete="username" required></label>
+     <label class="lbl">Senha<input class="in" name="senha" type="password" autocomplete="${setup?"new-password":"current-password"}" minlength="${setup?8:1}" required></label>
+     ${setup?`<label class="lbl">Repita a senha<input class="in" name="senha2" type="password" autocomplete="new-password" required></label>`:""}
+     ${err}<button class="btn red" type="submit">${setup?"Criar acesso e entrar":"Entrar"}</button></form>
+    <button class="lnk" data-lmode="pin">Sou da equipe, entrar com PIN</button></div>`}
+  return head+`<h2 class="lh">${window.MOTO?"Entregador":"Equipe"}</h2><p class="sub">${sel?"Digite seu PIN de 4 números":"Toque no seu nome"}</p>
+  <div class="users">${S.loginUsers.filter(u=>!window.MOTO||u.role==="entregador").map(u=>`<button class="ut ${sel&&sel.id===u.id?"on":""}" data-login="${u.id}"><span class="av">${esc(u.name[0])}</span><span><b>${esc(u.name)}</b><small>${ROLES[u.role]}</small></span></button>`).join("")||`<p class="hint">Nenhum funcionário cadastrado.</p>`}</div>
+  ${sel?`<div class="pinbox"><div class="dots${S.pinBad?" bad":""}">${[0,1,2,3].map(i=>`<i class="${S.pinIn.length>i?"on":""}"></i>`).join("")}</div>${err}
    <div class="pad">${["1","2","3","4","5","6","7","8","9","","0","⌫"].map(k=>k===""?"<span></span>":`<button data-pin="${k}" aria-label="${k==="⌫"?"Apagar":k}">${k}</button>`).join("")}</div></div>`:""}
-  <p class="hint" style="text-align:center">Entre com o PIN de 4 números. Troque os PINs em Configurações › Equipe.</p></div>`}
+  ${window.MOTO?"":`<button class="lnk" data-lmode="dono">Sou o dono, entrar com e-mail</button>`}</div>`}
 function tick(){const now=Date.now();document.querySelectorAll("[data-t]").forEach(e=>{const m=Math.floor((now-+e.dataset.t)/60000);e.textContent=m<1?"agora":`${m} min`;e.classList.toggle("late",m>=30)})}
 setInterval(tick,15000);
 
@@ -767,11 +801,17 @@ function vConfig(){const t=S.cfg,st=storeStatus();let body="";
    ${Object.keys(WA_ST).map(k=>`<div class="card wa" style="margin-top:12px"><label class="chk"><input type="checkbox" data-waon="${k}" ${S.wa.on[k]?"checked":""}> <b>${WA_ST[k]}</b></label>
     <div class="wa2"><textarea class="in" rows="3" data-tpl="${k}">${esc(S.wa.tpl[k])}</textarea><div class="bubble">${esc(fillTpl(S.wa.tpl[k],ex))}<small>${hhmm(Date.now())} ✓✓</small></div></div></div>`).join("")}`}
   else body=`<div class="card" style="overflow-x:auto"><p class="sec">Equipe e acessos</p><table class="tbl"><thead><tr><th>Nome</th><th>Função</th><th>PIN</th><th>Pode acessar</th><th></th></tr></thead><tbody>
-   ${S.users.map(u=>`<tr><td><input class="in" data-us="${u.id}" data-k="name" value="${esc(u.name)}"></td><td>${u.role==="entregador"||u.id===S.user?`<b>${ROLES[u.role]}</b>`:`<select class="in" data-us="${u.id}" data-k="role">${["dono","atendente","cozinha"].map(r=>`<option value="${r}" ${u.role===r?"selected":""}>${ROLES[r]}</option>`).join("")}</select>`}</td>
-    <td><input class="in" data-us="${u.id}" data-k="pin" value="${u.pin}" maxlength="4" inputmode="numeric" style="width:80px"></td><td><small style="color:var(--muted);font-weight:700">${u.role==="entregador"?"App do entregador":NAV.filter(n=>n[3].includes(u.role)).map(n=>n[2]).join(", ")}</small></td>
-    <td style="white-space:nowrap">${u.id===S.user?"":`<a class="btn sm ghost" target="_blank" rel="noopener" title="Enviar acesso pelo WhatsApp" href="https://wa.me/?text=${encodeURIComponent(`Olá, ${u.name}! Seu acesso ao sistema da ${S.store.name||"loja"}:\n${location.origin}${PAINEL}\nToque no seu nome e digite o PIN: ${u.pin}`)}">📲 Enviar</a> <button class="btn sm ghost" data-act="usdel" data-id="${u.id}" aria-label="Remover">✕</button>`}</td></tr>`).join("")}</tbody></table>
-   <div class="addrow"><input class="in" id="un" placeholder="Nome da pessoa"><select class="in" id="ur"><option value="atendente">Atendente</option><option value="cozinha">Cozinha</option><option value="entregador">Entregador</option><option value="dono">Dono</option></select><button class="btn red" data-act="usadd">+ Adicionar</button></div>
-   <p class="hint">Cada pessoa entra com o próprio PIN e só vê as telas da sua função. O PIN novo aparece ao criar; dá para trocar aqui.</p></div>`;
+   ${S.users.map(u=>`<tr><td><input class="in" data-us="${u.id}" data-k="name" value="${esc(u.name)}"></td><td>${u.role==="entregador"||u.id===S.user?`<b>${ROLES[u.role]}</b>`:`<select class="in" data-us="${u.id}" data-k="role">${["atendente","cozinha"].map(r=>`<option value="${r}" ${u.role===r?"selected":""}>${ROLES[r]}</option>`).join("")}</select>`}</td>
+    <td>${u.role==="dono"?`<small class="muted">E-mail e senha</small>`:`<input class="in" data-us="${u.id}" data-k="pin" value="${u.pin}" maxlength="4" inputmode="numeric" style="width:80px">`}</td><td><small style="color:var(--muted);font-weight:700">${u.role==="entregador"?"App do entregador":NAV.filter(n=>n[3].includes(u.role)).map(n=>n[2]).join(", ")}</small></td>
+    <td style="white-space:nowrap">${u.id===S.user||u.role==="dono"?"":`<a class="btn sm ghost" target="_blank" rel="noopener" title="Enviar acesso pelo WhatsApp" href="https://wa.me/?text=${encodeURIComponent(`Olá, ${u.name}! Seu acesso ao sistema da ${S.store.name||"loja"}:\n${location.origin}${PAINEL}\nToque no seu nome e digite o PIN: ${u.pin}`)}">Enviar</a> <button class="btn sm ghost" data-act="usdel" data-id="${u.id}" aria-label="Remover">✕</button>`}</td></tr>`).join("")}</tbody></table>
+   <div class="addrow"><input class="in" id="un" placeholder="Nome da pessoa"><select class="in" id="ur"><option value="atendente">Atendente</option><option value="cozinha">Cozinha</option><option value="entregador">Entregador</option></select><button class="btn red" data-act="usadd">+ Adicionar</button></div>
+   <p class="hint">Cada pessoa entra com o próprio PIN e só vê as telas da sua função. O PIN novo aparece ao criar; dá para trocar aqui. O dono entra com e-mail e senha.</p></div>
+   ${cur().role==="dono"?`<div class="card" style="margin-top:12px"><p class="sec">Acesso do dono</p><form class="lform row" data-form="troca">
+    <label class="lbl">Senha atual<input class="in" name="atual" type="password" autocomplete="current-password" required></label>
+    <label class="lbl">Novo e-mail (opcional)<input class="in" name="email" type="email" autocomplete="username"></label>
+    <label class="lbl">Nova senha (opcional)<input class="in" name="senha" type="password" autocomplete="new-password" minlength="8"></label>
+    <label class="lbl">Repita a nova senha<input class="in" name="senha2" type="password" autocomplete="new-password"></label>
+    <button class="btn" type="submit">Salvar acesso</button></form></div>`:""}`;
   return`<div class="hd"><div><h1 class="t">Configurações</h1></div><span class="sp"></span><div class="seg">${[["loja","Loja"],["horarios","Horários"],["whatsapp","WhatsApp"],["equipe","Equipe"]].map(([k,x])=>`<button data-cfg="${k}" class="${t===k?"on":""}">${x}</button>`).join("")}</div></div>${body}`}
 
 function geoList(f){if(S.geoFor!==f||!S.geoR)return"";if(S.geoR==="…")return`<p class="hint">Buscando…</p>`;
@@ -877,10 +917,11 @@ function comanda(o){const m=document.createElement("div");m.className="modal";co
 
 document.addEventListener("click",e=>{
   const t=e.target.closest("button,[data-zsel],a");if(!t)return;const d=t.dataset;
-  if(d.login){S.loginSel=d.login;S.pinIn="";return commit()}
+  if(d.login){S.loginSel=d.login;S.pinIn="";S.loginErr="";return commit()}
+  if(d.lmode){S.loginMode=d.lmode;S.loginErr="";S.loginSel=null;return commit()}
   if(d.pin!==undefined){S.pinIn=d.pin==="⌫"?S.pinIn.slice(0,-1):S.pinIn+d.pin;
     if(S.pinIn.length===4){const id=S.loginSel,pin=S.pinIn;S.pinIn="";api("/api/login",{method:"POST",body:JSON.stringify({id,pin})}).then(async j=>{TOKEN=j.token;try{localStorage.setItem("bella-token",TOKEN)}catch(e){}
-      S.user=j.user.id;S.loginSel=null;await pull(true);const u=cur();if(!u)return;S.view=(NAV.find(n=>n[3].includes(u.role))||["pedidos"])[0];S.cTab="rota";render();toast(`Olá, ${u.name.split(" ")[0]}!`)}).catch(()=>{toast("PIN incorreto");render()})}return commit()}
+      S.user=j.user.id;S.loginSel=null;await pull(true);const u=cur();if(!u)return;S.view=(NAV.find(n=>n[3].includes(u.role))||["pedidos"])[0];S.cTab="rota";render();toast(`Olá, ${u.name.split(" ")[0]}!`)}).catch(()=>{S.loginErr="PIN incorreto. Tente de novo.";S.pinBad=1;render();setTimeout(()=>{S.pinBad=0},400)})}else{S.loginErr="";S.pinBad=0}return commit()}
   if(d.cfg){S.cfg=d.cfg;return commit()}
   if(d.rep){S.rep=d.rep;return commit()}
   if(d.nav){S.view=d.nav;commit();scrollTo(0,0);return}
@@ -1028,9 +1069,19 @@ addEventListener("pointermove",e=>{if(!drag)return;const p=svgPt(e),z=S.zones.fi
   else if(drag.k==="move"){const dx=p.x-drag.p0.x,dy=p.y-drag.p0.y;if(z.type==="circle"){z.cx=Math.round(drag.o.cx+dx);z.cy=Math.round(drag.o.cy+dy)}else z.pts=drag.o.map(([x,y])=>[Math.round(x+dx),Math.round(y+dy)])}
   redraw()});
 addEventListener("pointerup",()=>{if(drag){drag=null;save()}});
+async function afterLogin(j){TOKEN=j.token;try{localStorage.setItem("bella-token",TOKEN)}catch(e){}
+  S.user=j.user.id;S.loginSel=null;S.loginErr="";await pull(true);const u=cur();if(!u)return;S.view=(NAV.find(n=>n[3].includes(u.role))||["pedidos"])[0];S.cTab="rota";render()}
+document.addEventListener("submit",async e=>{const f=e.target.closest("form[data-form]");if(!f)return;e.preventDefault();const v=Object.fromEntries(new FormData(f)),k=f.dataset.form;
+  const btn=f.querySelector("button[type=submit]");
+  try{
+    if(k==="setup"){if(v.senha!==v.senha2)throw new Error("As senhas não conferem");btn.disabled=true;await afterLogin(await api("/api/login",{method:"POST",body:JSON.stringify({setup:1,pin:v.pin,email:v.email,senha:v.senha})}));S.ownerReady=true;return}
+    if(k==="dono"){btn.disabled=true;return await afterLogin(await api("/api/login",{method:"POST",body:JSON.stringify({email:v.email,senha:v.senha})}))}
+    if(k==="troca"){if(v.senha&&v.senha!==v.senha2)throw new Error("As senhas novas não conferem");btn.disabled=true;const r=await api("/api/login",{method:"POST",body:JSON.stringify({troca:1,atual:v.atual,email:v.email,senha:v.senha})});f.reset();toast("Acesso atualizado: "+r.email);btn.disabled=false;return}
+  }catch(x){btn.disabled=false;const m=x.message==="auth"?"Sessão expirada":x.message;if(k==="troca"){toast(m);return}S.loginErr=m;render()}
+});
 async function boot(){fresh();try{Object.assign(S,JSON.parse(localStorage.getItem("bella-ui")||"{}"))}catch(e){}
   if(TOKEN){try{const me=await api("/api/login?me=1");S.user=me.id;await pull(true)}catch(e){S.user=null}}
-  if(!S.user){try{S.loginUsers=await(await fetch("/api/login")).json()}catch(e){S.loginUsers=[]}}
+  if(!S.user){try{setTeam(await(await fetch("/api/login")).json())}catch(e){S.loginUsers=[]}}
   if(!S.courier&&S.riders[0])S.courier=S.riders[0].id;render()}
 boot();
 </script></body></html>
