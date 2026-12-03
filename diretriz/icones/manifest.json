@@ -1,0 +1,120 @@
+{
+  "name": "bella-icones",
+  "style": "bella-carimbo",
+  "framework": "svg",
+  "grid": 64,
+  "icons": [
+    {
+      "name": "espaguete",
+      "label": "Espaguete",
+      "group": "massas",
+      "tags": [],
+      "component": "EspagueteIcon"
+    },
+    {
+      "name": "penne",
+      "label": "Penne",
+      "group": "massas",
+      "tags": [],
+      "component": "PenneIcon"
+    },
+    {
+      "name": "farfalle",
+      "label": "Farfalle",
+      "group": "massas",
+      "tags": [],
+      "component": "FarfalleIcon"
+    },
+    {
+      "name": "rigatoni",
+      "label": "Rigatoni",
+      "group": "massas",
+      "tags": [],
+      "component": "RigatoniIcon"
+    },
+    {
+      "name": "ravioli",
+      "label": "Ravioli",
+      "group": "massas",
+      "tags": [],
+      "component": "RavioliIcon"
+    },
+    {
+      "name": "fusilli",
+      "label": "Fusilli",
+      "group": "massas",
+      "tags": [],
+      "component": "FusilliIcon"
+    },
+    {
+      "name": "tomate",
+      "label": "Tomate",
+      "group": "ingredientes",
+      "tags": [],
+      "component": "TomateIcon"
+    },
+    {
+      "name": "manjericao",
+      "label": "Manjericão",
+      "group": "ingredientes",
+      "tags": [],
+      "component": "ManjericaoIcon"
+    },
+    {
+      "name": "alho",
+      "label": "Alho",
+      "group": "ingredientes",
+      "tags": [],
+      "component": "AlhoIcon"
+    },
+    {
+      "name": "queijo",
+      "label": "Queijo",
+      "group": "ingredientes",
+      "tags": [],
+      "component": "QueijoIcon"
+    },
+    {
+      "name": "pimenta",
+      "label": "Picante",
+      "group": "ingredientes",
+      "tags": [],
+      "component": "PimentaIcon"
+    },
+    {
+      "name": "garfo",
+      "label": "Garfo",
+      "group": "utensilios",
+      "tags": [],
+      "component": "GarfoIcon"
+    },
+    {
+      "name": "bebida",
+      "label": "Refrigerante",
+      "group": "bebidas",
+      "tags": [],
+      "component": "BebidaIcon"
+    },
+    {
+      "name": "sacola",
+      "label": "Sacola",
+      "group": "entrega",
+      "tags": [],
+      "component": "SacolaIcon"
+    },
+    {
+      "name": "moto",
+      "label": "Moto de entrega",
+      "group": "entrega",
+      "tags": [],
+      "component": "MotoIcon"
+    },
+    {
+      "name": "quentinho",
+      "label": "Quentinho",
+      "group": "entrega",
+      "tags": [],
+      "component": "QuentinhoIcon"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{"name":"bella-carimbo","grid":64,"live":60,"paint":"fill","minBar":2.5,
+ "stroke":{"width":3,"linecap":"round","linejoin":"round"},"radius":{"outer":4,"inner":2},"prefix":"bella",
+ "tones":{"ink":{"fallback":"currentColor","fallbackOpacity":1},"cut":{"fallback":"palette","fallbackOpacity":1}},
+ "palette":{"light":{"default":{"ink":{"hex":"#6E2430","token":"--action"},"cut":{"hex":"#FBF7F2","token":"--bg"}},
+   "hover":{"ink":"#5A1C27","cut":"#FBF7F2"},"disabled":{"ink":"#958589","cut":"#FBF7F2"}},
+  "dark":{"default":{"ink":"#F0E2CF","cut":"#2C2224"}}},
+ "sizes":[24,32,48],"darkMode":"class","darkSelector":[".dark"],"primaryCheck":false,
+ "context":{"font":"Inter, sans-serif","radius":7,"brand":"#6E2430","onBrand":"#FFFFFF","surface":"#FFFDF9","sidebar":"#FBF7F2","text":"#2C2224","border":"#958589","surfaceDark":"#2C2224","sidebarDark":"#231B1D","textDark":"#F0E2CF","borderDark":"#635559"},
+ "rationale":[{"decision":"silhueta cheia + recortes na cor do fundo","because":"referência do prato de espaguete do dono","source":"upload"},{"decision":"vinho #6E2430 sobre creme","because":"tokens aprovados","source":"diretriz/tokens.css"},{"decision":"grade 64","because":"traço gordo com recortes de 3px fica legível em 32px","source":"teste"}]}
