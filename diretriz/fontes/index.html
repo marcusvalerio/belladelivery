@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link id="gf" rel="stylesheet" href="">
 <link id="gx" rel="stylesheet" href="">
+<link rel="stylesheet" href="fs/fontshare.css">
 <style>
 /* VOICE: ferramenta calma de escolha
    IDEA: provador de tipos — a palavra é a peça, o resto some
@@ -37,7 +38,7 @@ h2{font:500 13px/1 'Inter',system-ui;color:var(--mute);margin:24px 0 10px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
 .seg button{font:14px 'Inter',system-ui;height:40px;padding:0 14px;border:0;background:var(--surface);color:var(--ink);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
-.name{font-family:var(--f),system-ui,sans-serif;font-weight:var(--w);letter-spacing:var(--t);line-height:1;white-space:nowrap}
+.name{font-style:var(--it,normal);font-family:var(--f),system-ui,sans-serif;font-weight:var(--w);letter-spacing:var(--t);line-height:1;white-space:nowrap}
 .proof{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
 .big{background:var(--surface);border-radius:12px;min-height:340px;display:grid;place-items:center;padding:24px;overflow:hidden}
 .big .name{font-size:clamp(72px,12vw,168px)}
@@ -77,6 +78,8 @@ h2{font:500 13px/1 'Inter',system-ui;color:var(--mute);margin:24px 0 10px}
   <div class="fonts" id="sans"></div>
   <h2>Serifadas</h2>
   <div class="fonts" id="serif"></div>
+  <h2>Fontshare · Zodiak e Sentient têm itálico; as outras não têm</h2>
+  <div class="fonts" id="fsh"></div>
   <h2>Cursivas de traço único · mais perto da referência de letreiro</h2>
   <div class="fonts" id="mono"></div>
   <h2>Cursivas · a maioria tem um peso só (o controle de peso não muda nelas)</h2>
@@ -115,11 +118,13 @@ h2{font:500 13px/1 'Inter',system-ui;color:var(--mute);margin:24px 0 10px}
 {
 const SANS=['Hanken Grotesk','Inter Tight','Manrope','DM Sans','Outfit','Sora','Urbanist','Plus Jakarta Sans','Figtree','Space Grotesk','Syne','Unbounded','Archivo','Familjen Grotesk','Schibsted Grotesk','Onest','Geist','Lexend','Red Hat Display','Epilogue'];
 const SERIF=['Fraunces','Newsreader','Gelasio'];
+const FS=[['Telma',0],['Zodiak',0],['Zodiak',1],['Paquito',0],['Melodrama',0],['Sentient',0],['Sentient',1],['Gambarino',0]];
 const MONO=['Satisfy','Marck Script','Sacramento','Birthstone Bounce','Damion','Grand Hotel','Cookie','Norican','Mr Dafoe','Meow Script','Courgette','Kristi'];
 const SCRIPT=['Great Vibes','Pinyon Script','Alex Brush','Allura','Parisienne','Italianno','Petit Formal Script','Dancing Script','Yellowtail','Corinthia','Imperial Script','Rouge Script'];
 const $=s=>document.querySelector(s),R=document.documentElement;
 // pesos reais disponíveis por família
 const WR={'Hanken Grotesk':[100,900],'Inter Tight':[100,900],'Manrope':[200,800],'DM Sans':[100,1000],'Outfit':[100,900],'Sora':[100,800],'Urbanist':[100,900],'Plus Jakarta Sans':[200,800],'Figtree':[300,900],'Space Grotesk':[300,700],'Syne':[400,800],'Unbounded':[200,900],'Archivo':[100,900],'Familjen Grotesk':[400,700],'Schibsted Grotesk':[400,900],'Onest':[100,900],'Geist':[100,900],'Lexend':[100,900],'Red Hat Display':[300,900],'Epilogue':[100,900],'Fraunces':[100,900],'Newsreader':[200,800],'Gelasio':[400,700],'Dancing Script':[400,700]};
+Object.assign(WR,{'Telma':[300,700],'Zodiak':[300,800],'Paquito':[400,700],'Melodrama':[300,700],'Sentient':[300,700],'Gambarino':[400,400]});
 for(const f of [...SCRIPT,...MONO])if(!WR[f])WR[f]=[400,400];
 $('#gf').href='https://fonts.googleapis.com/css2?'+[...SANS,...SERIF,...SCRIPT,...MONO].map(f=>'family='+f.replace(/ /g,'+')+(WR[f][0]===WR[f][1]?'':':wght@'+WR[f][0]+'..'+WR[f][1])).join('&')+'&display=swap';
 let S={f:'Familjen Grotesk',w:600,t:-2,c:'Bella',dot:false,sk:0,ro:0},favs=[{f:'Familjen Grotesk',w:600,t:-2,c:'Bella',dot:false}],custom=[];
@@ -129,8 +134,8 @@ function loadCustom(){if(custom.length)$('#gx').href='https://fonts.googleapis.c
 function btns(list,el){el.innerHTML=list.map(f=>`<button type="button" data-f="${esc(f)}" style="font-family:'${esc(f)}',system-ui;font-weight:600"><span class="s">Bella</span><small>${esc(f)}</small>${favs.some(x=>x.f===f)?'<span class="fav">★</span>':''}</button>`).join('')}
 function word(c){return c+(S.dot?'<span style="color:#6E2430">.</span>':'')}
 function render(){
-  btns(SANS,$('#sans'));btns([...SERIF,...custom],$('#serif'));btns(SCRIPT,$('#script'));btns(MONO,$('#mono'));
-  document.querySelectorAll('.fonts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===S.f));
+  btns(SANS,$('#sans'));btns([...SERIF,...custom],$('#serif'));btns(SCRIPT,$('#script'));btns(MONO,$('#mono'));$('#fsh').innerHTML=FS.map(([f,it])=>`<button type="button" data-f="${f}" data-it="${it}" style="font-family:'${f}',system-ui;font-weight:500;font-style:${it?'italic':'normal'}"><span class="s">Bella</span><small>${f}${it?' itálico':''}</small>${favs.some(x=>x.f===f&&!!x.it===!!it)?'<span class="fav">★</span>':''}</button>`).join('');
+  document.querySelectorAll('.fonts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===S.f&&(b.dataset.it?(+b.dataset.it)===(S.it?1:0):!S.it)));R.style.setProperty('--it',S.it?'italic':'normal');
   R.style.setProperty('--f',`'${S.f}'`);R.style.setProperty('--w',S.w);R.style.setProperty('--sk',(S.sk||0)+'deg');R.style.setProperty('--ro',(S.ro||0)+'deg');$('#sk').value=S.sk||0;$('#sko').textContent=(S.sk||0)+'°';$('#ro').value=S.ro||0;$('#roo').textContent=(S.ro||0)+'°';R.style.setProperty('--t',(S.t/100)+'em');
   document.querySelectorAll('[data-n]').forEach(e=>e.innerHTML=word(S.c));
   document.querySelectorAll('.neg [data-n]').forEach(e=>e.innerHTML=S.c+(S.dot?'<span style="color:#F0E2CF">.</span>':''));
@@ -140,19 +145,19 @@ function render(){
   $('#w').value=S.w;$('#wo').textContent=S.w;$('#t').value=S.t;$('#to').textContent=(S.t<0?'−':'')+'0,'+String(Math.abs(S.t)).padStart(2,'0');$('#dot').checked=S.dot;
   const r=WR[S.f];$('#cur').textContent=S.f+' · '+S.w+(r&&(S.w<r[0]||S.w>r[1])?` (esta fonte vai de ${r[0]} a ${r[1]})`:'');
   $('#fav').textContent=favs.some(x=>x.f===S.f&&x.w===S.w&&x.c===S.c)?'★ Favoritada':'★ Favoritar';
-  $('#cmp').innerHTML=favs.length?favs.map((x,i)=>`<div class="row"><span>${esc(x.f)} · ${x.w} · ${x.t/100}em</span><div class="name" style="font-family:'${esc(x.f)}',system-ui;font-weight:${x.w};letter-spacing:${x.t/100}em">${esc(x.c)}${x.dot?'<span style="color:#6E2430">.</span>':''}</div><div style="display:flex;gap:6px"><button class="btn" data-load="${i}">Abrir</button><button class="btn" data-del="${i}" aria-label="Remover">✕</button></div></div>`).join(''):'<div class="empty">Nenhuma favorita ainda. Use ★ Favoritar.</div>';
+  $('#cmp').innerHTML=favs.length?favs.map((x,i)=>`<div class="row"><span>${esc(x.f)} · ${x.w} · ${x.t/100}em</span><div class="name" style="font-style:${x.it?'italic':'normal'};font-family:'${esc(x.f)}',system-ui;font-weight:${x.w};letter-spacing:${x.t/100}em">${esc(x.c)}${x.dot?'<span style="color:#6E2430">.</span>':''}</div><div style="display:flex;gap:6px"><button class="btn" data-load="${i}">Abrir</button><button class="btn" data-del="${i}" aria-label="Remover">✕</button></div></div>`).join(''):'<div class="empty">Nenhuma favorita ainda. Use ★ Favoritar.</div>';
   try{localStorage.setItem('bella-fontes',JSON.stringify(S));localStorage.setItem('bella-fontes-fav',JSON.stringify(favs));localStorage.setItem('bella-fontes-custom',JSON.stringify(custom))}catch(e){}
 }
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
 document.addEventListener('click',e=>{
-  const f=e.target.closest('.fonts button');if(f){S.f=f.dataset.f;const r=WR[S.f];if(r&&S.w>r[1])S.w=Math.floor(r[1]/100)*100;if(r&&S.w<r[0])S.w=Math.ceil(r[0]/100)*100;render();return}
+  const f=e.target.closest('.fonts button');if(f){S.f=f.dataset.f;S.it=f.dataset.it==='1';const r=WR[S.f];if(r&&S.w>r[1])S.w=Math.floor(r[1]/100)*100;if(r&&S.w<r[0])S.w=Math.ceil(r[0]/100)*100;render();return}
   const c=e.target.closest('.seg button');if(c){S.c=c.dataset.c;render();return}
   const l=e.target.closest('[data-load]');if(l){Object.assign(S,favs[+l.dataset.load]);render();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
   const d=e.target.closest('[data-del]');if(d){favs.splice(+d.dataset.del,1);render()}
 });
 $('#w').oninput=e=>{S.w=+e.target.value;render()};$('#t').oninput=e=>{S.t=+e.target.value;render()};$('#sk').oninput=e=>{S.sk=+e.target.value;render()};$('#ro').oninput=e=>{S.ro=+e.target.value;render()};$('#dot').onchange=e=>{S.dot=e.target.checked;render()};
-$('#fav').onclick=()=>{const i=favs.findIndex(x=>x.f===S.f&&x.w===S.w&&x.c===S.c);if(i>=0)favs.splice(i,1);else favs.push({...S});render();toast(i>=0?'Removida das favoritas':'Favoritada')};
-$('#copy').onclick=async()=>{const t=`Logo Bella: ${S.f}, peso ${S.w}, espaçamento ${S.t/100}em, inclinação ${S.sk||0}°, subida ${S.ro||0}°, "${S.c}"${S.dot?' com ponto vinho':''}`+(favs.length?`\nFavoritas: `+favs.map(x=>`${x.f} ${x.w} (${x.c})`).join('; '):'');try{await navigator.clipboard.writeText(t);toast('Escolha copiada')}catch(e){toast(t)}};
+$('#fav').onclick=()=>{const i=favs.findIndex(x=>x.f===S.f&&x.w===S.w&&x.c===S.c&&!!x.it===!!S.it);if(i>=0)favs.splice(i,1);else favs.push({...S});render();toast(i>=0?'Removida das favoritas':'Favoritada')};
+$('#copy').onclick=async()=>{const t=`Logo Bella: ${S.f}${S.it?' itálico':''}, peso ${S.w}, espaçamento ${S.t/100}em, inclinação ${S.sk||0}°, subida ${S.ro||0}°, "${S.c}"${S.dot?' com ponto vinho':''}`+(favs.length?`\nFavoritas: `+favs.map(x=>`${x.f}${x.it?' itálico':''} ${x.w} (${x.c})`).join('; '):'');try{await navigator.clipboard.writeText(t);toast('Escolha copiada')}catch(e){toast(t)}};
 $('#cf').onsubmit=e=>{e.preventDefault();const v=$('#cfi').value.trim().replace(/[^A-Za-z0-9 ]/g,'');if(!v)return;if(!custom.includes(v))custom.push(v);loadCustom();S.f=v;$('#cfi').value='';render();toast('Se a fonte não mudar, o nome não existe no Google Fonts')};
 loadCustom();render();
 }
