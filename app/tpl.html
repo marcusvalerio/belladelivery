@@ -241,7 +241,13 @@ textarea{width:100%;min-height:88px;border:1px solid var(--line);border-radius:v
  h1{font-size:40px}
  section{padding:64px 0 8px}
  .dest{grid-template-columns:2fr 1fr 1fr;align-items:start;gap:20px}
- .dest .hero2{grid-column:auto;aspect-ratio:auto;min-height:520px}
+ .dest .hero2{grid-column:auto;aspect-ratio:auto;min-height:0;height:100%}
+ #novos{grid-template-columns:repeat(3,1fr)}
+ .dest{align-items:stretch!important}
+ body.v-sacola .top .wrap,body.v-checkout .top .wrap{max-width:800px}
+ body.v-pedido .top .wrap{max-width:1180px}
+ .trackwrap{margin:0 auto}
+ .track-hero{min-height:560px}
  .hero2 .glass{left:20px;bottom:20px;padding:16px 20px}
  .hero .ph{aspect-ratio:auto;min-height:100%}
  .hero .body{padding:28px!important}.hero h2{font-size:33px!important}
@@ -358,7 +364,7 @@ const D=[
  {id:'lasanha',img:'salmao-azul.jpg',n:'Lasanha da nonna',d:'Massa fresca em camadas, ragu, bechamel e muçarela gratinada.',p:56,i:'quentinho',g:450,t:['recheada','trad'],out:1},
  {id:'alho',img:'salmao-mini.jpg',n:'Espaguete alho e óleo',d:'O clássico simples: alho dourado, azeite, salsinha e pimenta.',p:38,i:'alho',g:380,t:['trad','veg']},
 ];
-const DR=[{id:'guarana',n:'Guaraná lata',p:7,s:'350 ml',i:'bebida',d:'Gelado'},{id:'refri',n:'Refrigerante lata',p:7,s:'350 ml',i:'bebida'},{id:'limonada',n:'Limonada siciliana',p:12,s:'400 ml',i:'bebida'},{id:'agua',n:'Água com gás',p:6,s:'500 ml',i:'bebida'},{id:'chinotto',n:'Soda italiana',p:14,s:'350 ml',i:'bebida'},{id:'suco',n:'Suco de laranja',p:11,s:'400 ml',i:'bebida'},{id:'vinho',n:'Taça de vinho tinto',p:22,s:'150 ml',i:'bebida'}];
+const DR=[{id:'guarana',n:'Guaraná lata',p:7,s:'350 ml',i:'bebida',d:'Gelado'},{id:'refri',n:'Refrigerante lata',p:7,s:'350 ml',i:'bebida'},{id:'limonada',n:'Limonada siciliana',p:12,s:'400 ml',i:'bebida'},{id:'agua',n:'Água com gás',p:6,s:'500 ml',i:'bebida'},{id:'chinotto',n:'Soda italiana',p:14,s:'350 ml',i:'bebida'},{id:'suco',n:'Suco de laranja',p:11,s:'400 ml',i:'bebida'},{id:'vinho',n:'Taça de vinho tinto',p:22,s:'150 ml',i:'bebida'},{id:'cerveja',n:'Cerveja italiana',p:16,s:'330 ml',i:'bebida'}];
 const F=[['all','Todas'],['trad','Tradicionais'],['veg','Sem carne'],['recheada','Recheadas'],['picante','Picantes']];
 const B=[
  {k:'massa',l:'Massa',q:'Escolha a massa',o:[['Espaguete',30,'espaguete'],['Penne',30,'penne'],['Fusilli',30,'fusilli'],['Rigatoni',32,'rigatoni'],['Farfalle',32,'farfalle']]},
@@ -499,6 +505,7 @@ function route(){
  document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));
  const sub=!!v;document.body.classList.toggle('sub',sub);
  document.body.classList.toggle('nobag',v&&v!=='prato');
+ document.body.className=document.body.className.replace(/\bv-\w+/g,'').trim()+(v?' v-'+v:'');
  $('#ptitle').innerHTML=({sacola:'Sacola',checkout:'Finalizar pedido',pedido:'Seu pedido'}[v]||'')&&({sacola:'Sacola',checkout:'Finalizar pedido',pedido:'Seu pedido'}[v]+'<span class="dot">.</span>');
  if(v!=='pedido')clearInterval(trk);
  if(!v){renderHome();$('#v-home').classList.add('on')}
