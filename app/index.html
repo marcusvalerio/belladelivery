@@ -32,10 +32,10 @@ svg.ic{display:block;width:100%;height:100%}
 .nav a:hover{color:var(--ink);background:var(--card)}
 .bagbtn{margin-left:auto;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:var(--r);background:var(--ink);color:var(--on-dark);font-weight:500}
 .bagbtn .n{background:var(--tom);color:var(--ink);border-radius:999px;min-width:24px;height:24px;font-size:13px;font-weight:600;display:grid;place-items:center;padding:0 6px}
-.back{display:none;width:44px;height:44px;border-radius:50%;align-items:center;justify-content:center;background:rgba(240,60,34,.86);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(255,255,255,.35);box-shadow:0 4px 12px -6px rgba(240,60,34,.5);color:var(--on-dark);transition:transform .12s ease}
+.back{display:none;width:44px;height:44px;border-radius:50%;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--line);color:var(--ink);transition:transform .12s ease}
 .back:active,.plus:active,.opt:active{transform:scale(.94)}
 .back svg{width:20px;height:20px}
-body.sub .top{background:transparent;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.sub .top{background:rgba(247,241,225,.72);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border-color:rgba(63,18,29,.08)}
 body.sub.nobag .bagbtn{display:none}
 .dot{color:var(--tom)}
 #ptitle{display:none;font-family:var(--ft);font-weight:600;font-size:28px;letter-spacing:-.02em}body.sub #ptitle{display:block}
@@ -110,10 +110,11 @@ section{padding:40px 0 8px}
 .chip[aria-pressed=true] small{color:var(--ice)}
 /* montador */
 .builder{background:var(--card);border:1px solid var(--line);border-radius:var(--rx);overflow:hidden;display:grid}
-.bvis{position:relative;min-height:340px;background:var(--ink) url(img/salmao-lado.jpg) center/cover;color:var(--on-dark);padding:12px;display:flex;flex-direction:column;justify-content:flex-end}
-.bvis .glass{padding:16px;display:flex;flex-direction:column;gap:12px;--cut:transparent}
-.bvis .plate{display:flex;gap:10px;flex-wrap:wrap}.bvis .plate:empty{display:none}
-.bvis .plate span{width:44px;height:44px;color:var(--tom);animation:pop .3s cubic-bezier(.2,.8,.2,1)}
+.bvis{position:relative;height:300px;background:var(--ink) url(img/salmao-lado.jpg) center/cover;color:var(--on-dark);padding:12px;display:flex;flex-direction:column;justify-content:flex-end}
+.bvis .glass{padding:16px;display:flex;flex-direction:column;gap:10px;--cut:transparent;height:168px}
+#bSummary{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:19px!important;line-height:1.25}
+.bvis .plate{display:flex;gap:8px;height:36px;overflow:hidden;margin-top:auto}
+.bvis .plate span{width:36px;height:36px;flex:none;color:var(--tom);animation:pop .3s cubic-bezier(.2,.8,.2,1)}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
 .bvis .sum{color:var(--ice);font-weight:500}
 .bbody{padding:20px}
@@ -124,7 +125,8 @@ section{padding:40px 0 8px}
 .opts{display:grid;gap:8px}
 .opts.in{animation:slide .22s cubic-bezier(.2,.8,.2,1)}
 @keyframes slide{from{transform:translateX(14px);opacity:0}}
-.picked{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.picked:empty{display:none}
+.picked{display:flex;gap:6px;margin-bottom:12px;height:36px;overflow-x:auto;scrollbar-width:none}.picked::-webkit-scrollbar{display:none}.picked:empty::before{content:"Suas escolhas aparecem aqui";color:var(--mute);font-size:14px;align-self:center}
+.picked button{flex:none}
 .picked button{min-height:36px;padding:0 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:14px;font-weight:500}
 .picked button::after{content:" ✎";color:var(--mute)}
 .optional{font-family:var(--fb);font-size:13px;font-weight:500;color:var(--mute);margin-left:8px;letter-spacing:0}
@@ -258,8 +260,8 @@ textarea{width:100%;min-height:88px;border:1px solid var(--line);border-radius:v
  .chips{margin:0 0 20px;padding:0;flex-wrap:wrap}
  .grid{grid-template-columns:repeat(4,1fr);gap:32px 20px}
  .builder{grid-template-columns:1fr 1.2fr}
- .bvis{padding:24px;min-height:560px}
- .bvis .plate span{width:56px;height:56px}
+ .bvis{padding:24px;height:auto;min-height:560px}
+ .bvis .plate span{width:36px;height:36px}
  .bbody{padding:40px}
  .drinks{grid-template-columns:repeat(4,1fr);gap:20px}
  .drink{min-height:200px;padding:20px}
