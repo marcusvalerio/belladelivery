@@ -9,8 +9,8 @@ export const DEFAULTS = {
   store: { name: "Bella Massa & Batata", addr: "Praça da Sé, São Paulo - SP (provisório: troque em Configurações › Loja)", lat: -23.5503, lng: -46.6339 },
   paused: false,
   zones: [
-    { id: "z1", name: "Pertinho", type: "circle", cx: 600, cy: 410, r: 230, fee: 500, eta: "30–40", on: true, color: "#2f7d4f" },
-    { id: "z2", name: "Bairros vizinhos", type: "circle", cx: 600, cy: 410, r: 430, fee: 800, eta: "40–55", on: true, color: "#d99a1e" },
+    { id: "z1", name: "Pertinho", type: "circle", cx: 600, cy: 410, r: 230, fee: 500, eta: "30–40", on: true, color: "#2F6B3F" },
+    { id: "z2", name: "Bairros vizinhos", type: "circle", cx: 600, cy: 410, r: 430, fee: 800, eta: "40–55", on: true, color: "#B8301B" },
   ],
   hours: [0, 1, 2, 3, 4, 5, 6].map(i => (i === 1 ? { on: true, a: "18:00", b: "23:00" } : { on: true, a: "11:00", b: "23:30" })),
   holidays: [{ d: "2026-12-25", n: "Natal" }, { d: "2027-01-01", n: "Ano Novo" }],
@@ -48,8 +48,8 @@ export const DEFAULTS = {
     { id: "emb", n: "Embalagem delivery", u: "un", q: 100, min: 40 },
   ],
   riders: [
-    { id: "r1", name: "João", moto: "Moto não informada", color: "#3c6fb6", online: false, pos: { x: 600, y: 410 }, kmT: 0 },
-    { id: "r2", name: "Carla", moto: "Moto não informada", color: "#8a4fb0", online: false, pos: { x: 600, y: 410 }, kmT: 0 },
+    { id: "r1", name: "João", moto: "Moto não informada", color: "#6B4A50", online: false, pos: { x: 600, y: 410 }, kmT: 0 },
+    { id: "r2", name: "Carla", moto: "Moto não informada", color: "#9E5A3C", online: false, pos: { x: 600, y: 410 }, kmT: 0 },
   ],
   users: [
     { id: "u1", name: "Bella (dona)", role: "dono", pin: "1234" },

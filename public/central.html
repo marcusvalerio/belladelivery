@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="pt-BR"><head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Central · Restaurantes</title>
 <style>
-:root{--bg:#f6f3ee;--card:#fff;--ink:#231d17;--mut:#7a7066;--line:#e7e0d6;--acc:#b8322a;--ok:#2f7d4f;--warn:#b7791f}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+:root{--bg:#F7F1E1;--card:#FFFBF0;--ink:#3F121D;--mut:#6B4A50;--line:#D9CDB8;--acc:#F03C22;--ok:#2F6B3F;--warn:#B8301B}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Inter",system-ui,sans-serif}
 .wrap{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
 h1{font-size:26px;margin:0}h2{font-size:17px;margin:0 0 12px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
@@ -28,6 +29,14 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
 .login{max-width:360px;margin:12vh auto}
 .hint{font-size:12px;color:var(--mut)}
 dialog{border:none;border-radius:14px;padding:20px;max-width:420px;width:calc(100% - 32px)}
+
+/* design-bella-2026 */
+h1,h2,h3{font-family:"Hanken Grotesk",sans-serif;font-weight:600;letter-spacing:-.02em}
+h1::after{content:".";color:var(--acc)}
+.links a{color:#B8301B}
+button.pri{color:var(--ink)!important}
+button,.btn{border-radius:7px;min-height:40px;transition:transform .12s}button:active{transform:scale(.94)}
+input:focus{outline:2px solid var(--acc);outline-offset:1px}
 </style></head><body><div class="wrap" id="app"></div>
 <script>
 const $=s=>document.querySelector(s),app=$("#app");

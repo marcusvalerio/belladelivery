@@ -16,3 +16,11 @@ Primeiro acesso ao painel: Bella, PIN 1234. Troque os PINs em Configurações �
 - `/<loja>`: site do restaurante · `/<loja>/painel`: painel. Sem loja na URL (`/`, `/admin`) = loja `bella`.
 - No banco, `kv` e `orders` têm a coluna `tenant`; a tabela `tenants` lista os restaurantes.
 - Loja nova começa **pausada**, com cardápio de exemplo e só o usuário dono.
+
+## Design (dez/2026)
+
+Site, painel, app do entregador e central seguem a diretriz Bella: vinho noite, tomate só em ação, gelo em recados, Hanken Grotesk + Inter, ponto tomate nos títulos.
+- `diretriz/`: manual, ícones, logo, aplicações e apresentação do branding book
+- `app/`: protótipo navegável do app do cliente (dados de exemplo)
+- `admin-selos/`: gerador de selos, posts e textos para o Instagram
+- `ferramentas/design/`: scripts que aplicaram o design novo em `public/`
