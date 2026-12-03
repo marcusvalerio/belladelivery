@@ -148,7 +148,9 @@ function draw(typing){
  $('transp').parentElement.hidden=S.fmt!=='selo';$('bgs').parentElement.querySelector('legend').textContent=S.fmt==='selo'?'Fundo (se não for transparente)':'Fundo';
 }
 function slug(st){return ('bella-'+st.fmt+'-'+(st.n||st.icon)).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-')}
-function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+let DL=null;if(window.claude&&claude.use)claude.use("downloads").then(d=>DL=d).catch(()=>{});
+async function save(blob,name){if(DL){try{await DL.save({filename:name,data:new Uint8Array(await blob.arrayBuffer())})}catch(e){toast('Download cancelado')}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 async function png(st){
  const svg=render(st,true),f=FMT[st.fmt];
  const img=new Image();img.src=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
