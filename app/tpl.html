@@ -56,6 +56,15 @@ section{padding:40px 0 8px}
 .tag.ice{background:var(--ice);color:var(--ink)}
 .tag.out{background:var(--card);color:var(--mute);border:1px solid var(--line)}
 .plus{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:var(--r);background:var(--tom);color:var(--ink);display:grid;place-items:center;font-size:24px;font-weight:500;line-height:1}
+.glass{background:rgba(255,251,240,.78);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(255,255,255,.6);border-radius:var(--rx);box-shadow:0 12px 40px -12px rgba(63,18,29,.35)}
+.glass.dk{background:rgba(63,18,29,.62);border-color:rgba(247,241,225,.18);color:var(--on-dark)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.card:hover .ph img{transform:scale(1.03)}
+.ph .gp{position:absolute;left:10px;bottom:10px;padding:6px 10px;border-radius:999px;font-size:14px;font-weight:600;color:var(--ink)}
+.hero2{position:relative;border-radius:var(--rx);overflow:hidden;aspect-ratio:4/5;grid-column:1/-1;background:var(--ink)}
+.hero2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero2 .glass{position:absolute;left:12px;right:12px;bottom:12px;padding:18px}
+.hero2 .tag{z-index:1}
 /* destaques */
 .dest{display:grid;gap:24px 12px;grid-template-columns:1fr 1fr}
 .dest .hero{grid-column:1/-1}
@@ -94,9 +103,10 @@ section{padding:40px 0 8px}
 .chip[aria-pressed=true] small{color:var(--ice)}
 /* montador */
 .builder{background:var(--card);border:1px solid var(--line);border-radius:var(--rx);overflow:hidden;display:grid}
-.bvis{background:var(--ink);color:var(--on-dark);padding:20px;display:flex;flex-direction:column;gap:16px;--cut:var(--ink)}
-.bvis .plate{display:flex;gap:10px;flex-wrap:wrap;min-height:56px}
-.bvis .plate span{width:56px;height:56px;color:var(--tom);animation:pop .3s cubic-bezier(.2,.8,.2,1)}
+.bvis{position:relative;min-height:340px;background:var(--ink) url(img/salmao-lado.jpg) center/cover;color:var(--on-dark);padding:12px;display:flex;flex-direction:column;justify-content:flex-end}
+.bvis .glass{padding:16px;display:flex;flex-direction:column;gap:12px;--cut:transparent}
+.bvis .plate{display:flex;gap:10px;flex-wrap:wrap}.bvis .plate:empty{display:none}
+.bvis .plate span{width:44px;height:44px;color:var(--tom);animation:pop .3s cubic-bezier(.2,.8,.2,1)}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
 .bvis .sum{color:var(--ice);font-weight:500}
 .bbody{padding:20px}
@@ -175,9 +185,10 @@ textarea{width:100%;min-height:88px;border:1px solid var(--line);border-radius:v
 .sticky-cta .in{max-width:608px;margin:0 auto}
 /* acompanhamento */
 .trackwrap{display:grid;gap:24px}
-.track-hero{background:var(--ink);color:var(--on-dark);border-radius:var(--rx);padding:24px;display:grid;gap:16px;--cut:var(--ink)}
+.track-hero{position:relative;background:var(--ink) url(img/embalagem.jpg) center/cover;border-radius:var(--rx);min-height:460px;display:flex;align-items:flex-end;padding:12px}
+.track-hero .glass{width:100%;padding:20px;display:grid;gap:14px;--cut:transparent}
 .track-hero .ord{color:var(--ice);font-weight:600;font-size:13px}
-.track-hero .vis{width:120px;height:120px;color:var(--tom)}
+.track-hero .vis{width:56px;height:56px;color:var(--tom)}
 .eta{font-family:var(--ft);font-size:48px;font-weight:500;letter-spacing:-.03em;line-height:1}
 .bar{height:6px;background:rgba(247,241,225,.18);border-radius:9px;overflow:hidden}
 .bar i{display:block;height:100%;width:100%;background:var(--tom);transform-origin:left;transition:transform .8s ease}
@@ -198,7 +209,8 @@ textarea{width:100%;min-height:88px;border:1px solid var(--line);border-radius:v
  h1{font-size:40px}.hello h1{font-size:40px}
  section{padding:64px 0 8px}
  .dest{grid-template-columns:2fr 1fr 1fr;align-items:start;gap:20px}
- .dest .hero{grid-column:auto;grid-template-columns:1fr 1fr}
+ .dest .hero2{grid-column:auto;aspect-ratio:auto;min-height:520px}
+ .hero2 .glass{left:20px;bottom:20px;right:auto;width:420px;padding:24px}
  .hero .ph{aspect-ratio:auto;min-height:100%}
  .hero .body{padding:28px!important}.hero h2{font-size:33px!important}
  .hero .body{padding:40px;display:flex;flex-direction:column;justify-content:center}
@@ -208,8 +220,8 @@ textarea{width:100%;min-height:88px;border:1px solid var(--line);border-radius:v
  .chips{margin:0 0 20px;padding:0;flex-wrap:wrap}
  .grid{grid-template-columns:repeat(4,1fr);gap:32px 20px}
  .builder{grid-template-columns:1fr 1.2fr}
- .bvis{padding:40px;justify-content:space-between}
- .bvis .plate span{width:80px;height:80px}
+ .bvis{padding:24px;min-height:560px}
+ .bvis .plate span{width:56px;height:56px}
  .bbody{padding:40px}
  .drinks{grid-template-columns:repeat(4,1fr);gap:20px}
  .drink{min-height:200px;padding:20px}
@@ -254,7 +266,7 @@ textarea{width:100%;min-height:88px;border:1px solid var(--line);border-radius:v
  <section id="monte">
   <div class="shead"><div><p class="eyebrow">Monte seu prato</p><h2>Do seu jeito, em 4 passos</h2></div></div>
   <div class="builder">
-   <div class="bvis"><div><p class="sum" style="font-size:13px;font-weight:600">Seu prato</p><p id="bSummary" style="font-family:var(--ft);font-size:23px;font-weight:500;margin-top:6px;letter-spacing:-.02em">Comece pela massa.</p></div><div class="plate" id="bPlate" aria-hidden="true"></div></div>
+   <div class="bvis"><div class="glass dk"><div><p class="sum" style="font-size:13px;font-weight:600">Seu prato</p><p id="bSummary" style="font-family:var(--ft);font-size:23px;font-weight:500;margin-top:6px;letter-spacing:-.02em">Comece pela massa.</p></div><div class="plate" id="bPlate" aria-hidden="true"></div></div></div>
    <div class="bbody">
     <div class="steps" id="bSteps" role="tablist"></div>
     <h3 id="bQ" style="font-size:23px;margin-bottom:14px"></h3>
@@ -303,16 +315,16 @@ const ic=n=>IC[n]||'';
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const R=v=>'R$ '+v.toFixed(2).replace('.',',');
 const D=[
- {id:'sugo',n:'Espaguete ao sugo',d:'Espaguete fresco, molho de tomate italiano cozido por 4 horas, manjericão e parmesão ralado na hora.',p:42,i:'espaguete',g:420,t:['trad','veg'],dest:1,top:1},
- {id:'carbonara',n:'Rigatoni à carbonara',d:'Rigatoni, gema curada, guanciale crocante, pecorino e pimenta-do-reino moída na hora.',p:52,i:'rigatoni',g:400,t:['trad'],dest:1},
- {id:'pesto',n:'Fusilli ao pesto',d:'Fusilli, pesto de manjericão com castanha-do-pará, alho confitado e parmesão.',p:46,i:'fusilli',g:380,t:['veg'],dest:1},
- {id:'ravioli',n:'Ravioli de queijo na manteiga',d:'Ravioli recheado com ricota e parmesão, manteiga de sálvia e noz-moscada.',p:54,i:'ravioli',g:350,t:['recheada','veg'],novo:1},
- {id:'arrabbiata',n:'Penne all’arrabbiata',d:'Penne, molho de tomate com alho e pimenta calabresa. Picante de verdade.',p:44,i:'penne',g:400,t:['trad','picante','veg'],novo:1},
- {id:'farfalle',n:'Farfalle ao limone',d:'Farfalle, creme de limão-siciliano, raspas e pimenta-do-reino.',p:45,i:'farfalle',g:380,t:['veg'],novo:1},
- {id:'bolonhesa',n:'Espaguete à bolonhesa',d:'Ragu de carne cozido lentamente com vinho tinto e tomate.',p:49,i:'espaguete',g:420,t:['trad']},
- {id:'quatro',n:'Rigatoni quatro queijos',d:'Gorgonzola, parmesão, muçarela e provolone.',p:50,i:'queijo',g:400,t:['veg']},
- {id:'lasanha',n:'Lasanha da nonna',d:'Massa fresca em camadas, ragu, bechamel e muçarela gratinada.',p:56,i:'quentinho',g:450,t:['recheada','trad'],out:1},
- {id:'alho',n:'Espaguete alho e óleo',d:'O clássico simples: alho dourado, azeite, salsinha e pimenta.',p:38,i:'alho',g:380,t:['trad','veg']},
+ {id:'sugo',img:'salmao.jpg',n:'Espaguete ao sugo',d:'Espaguete fresco, molho de tomate italiano cozido por 4 horas, manjericão e parmesão ralado na hora.',p:42,i:'espaguete',g:420,t:['trad','veg'],dest:1,top:1},
+ {id:'carbonara',img:'frango.jpg',n:'Rigatoni à carbonara',d:'Rigatoni, gema curada, guanciale crocante, pecorino e pimenta-do-reino moída na hora.',p:52,i:'rigatoni',g:400,t:['trad'],dest:1},
+ {id:'pesto',img:'beterraba.jpg',n:'Fusilli ao pesto',d:'Fusilli, pesto de manjericão com castanha-do-pará, alho confitado e parmesão.',p:46,i:'fusilli',g:380,t:['veg'],dest:1},
+ {id:'ravioli',img:'salmao-azul.jpg',n:'Ravioli de queijo na manteiga',d:'Ravioli recheado com ricota e parmesão, manteiga de sálvia e noz-moscada.',p:54,i:'ravioli',g:350,t:['recheada','veg'],novo:1},
+ {id:'arrabbiata',img:'salmao-mini.jpg',n:'Penne all’arrabbiata',d:'Penne, molho de tomate com alho e pimenta calabresa. Picante de verdade.',p:44,i:'penne',g:400,t:['trad','picante','veg'],novo:1},
+ {id:'farfalle',img:'frango.jpg',n:'Farfalle ao limone',d:'Farfalle, creme de limão-siciliano, raspas e pimenta-do-reino.',p:45,i:'farfalle',g:380,t:['veg'],novo:1},
+ {id:'bolonhesa',img:'salmao-lado.jpg',n:'Espaguete à bolonhesa',d:'Ragu de carne cozido lentamente com vinho tinto e tomate.',p:49,i:'espaguete',g:420,t:['trad']},
+ {id:'quatro',img:'beterraba.jpg',n:'Rigatoni quatro queijos',d:'Gorgonzola, parmesão, muçarela e provolone.',p:50,i:'queijo',g:400,t:['veg']},
+ {id:'lasanha',img:'salmao-azul.jpg',n:'Lasanha da nonna',d:'Massa fresca em camadas, ragu, bechamel e muçarela gratinada.',p:56,i:'quentinho',g:450,t:['recheada','trad'],out:1},
+ {id:'alho',img:'salmao-mini.jpg',n:'Espaguete alho e óleo',d:'O clássico simples: alho dourado, azeite, salsinha e pimenta.',p:38,i:'alho',g:380,t:['trad','veg']},
 ];
 const DR=[{id:'refri',n:'Refrigerante lata',p:7,s:'350 ml',i:'bebida'},{id:'limonada',n:'Limonada siciliana',p:12,s:'400 ml',i:'bebida'},{id:'agua',n:'Água com gás',p:6,s:'500 ml',i:'bebida'},{id:'chinotto',n:'Soda italiana',p:14,s:'350 ml',i:'bebida'}];
 const F=[['all','Todas'],['trad','Tradicionais'],['veg','Sem carne'],['recheada','Recheadas'],['picante','Picantes']];
@@ -327,12 +339,12 @@ let notif=JSON.parse(localStorage.bellaNotif||'[]');
 const last=JSON.parse(localStorage.bellaLast||'null')||{items:[{id:'sugo',n:'Espaguete ao sugo',p:42,i:'espaguete',q:1},{id:'refri',n:'Refrigerante lata',p:7,i:'bebida',drink:1,q:1}],when:'sexta passada'};
 const $=s=>document.querySelector(s);
 const save=()=>{sessionStorage.bag=JSON.stringify(bag);sessionStorage.offer=offerDismissed?'1':'0';paintBag()};
-const card=x=>`<div class="card${x.out?' soldout':''}"><button style="display:block;width:100%;text-align:left" data-open="${x.id}" aria-label="${x.n}"><div class="ph">${ic(x.i)}${x.out?'<span class="tag out">Acabou hoje</span>':x.novo?'<span class="tag ice">Novo</span>':''}</div></button>${x.out?'':`<button class="plus" style="position:relative;float:right;margin-top:-54px;margin-right:10px" data-add="${x.id}" aria-label="Adicionar ${x.n}">+</button>`}<h3>${x.n}</h3><p class="meta num">${x.out?'Volta amanhã':`<span class="price">${R(x.p)}</span> · ${x.g} g`}</p>${x.out?`<button class="notify" data-notify="${x.id}" aria-pressed="${notif.includes(x.id)}">${notif.includes(x.id)?'✓ Vamos te avisar':'Me avise quando voltar'}</button>`:''}</div>`;
+const card=x=>`<div class="card${x.out?' soldout':''}"><button style="display:block;width:100%;text-align:left" data-open="${x.id}" aria-label="${x.n}"><div class="ph">${x.img?`<img src="img/${x.img}" alt="" loading="lazy" style="${x.out?'filter:grayscale(1);opacity:.5':''}">`:ic(x.i)}${x.out?'<span class="tag out">Acabou hoje</span>':x.novo?'<span class="tag ice">Novo</span>':''}</div></button>${x.out?'':`<button class="plus" style="position:relative;float:right;margin-top:-54px;margin-right:10px" data-add="${x.id}" aria-label="Adicionar ${x.n}">+</button>`}<h3>${x.n}</h3><p class="meta num">${x.out?'Volta amanhã':`<span class="price">${R(x.p)}</span> · ${x.g} g`}</p>${x.out?`<button class="notify" data-notify="${x.id}" aria-pressed="${notif.includes(x.id)}">${notif.includes(x.id)?'✓ Vamos te avisar':'Me avise quando voltar'}</button>`:''}</div>`;
 function renderHome(){
  $('#againBox').innerHTML=`<div class="again"><div class="t"><small>Pedir de novo · ${last.when}</small>${last.items.map(x=>x.q+'× '+x.n).join(' + ')}</div><button class="btn" id="againBtn" style="min-height:44px;padding:0 14px">Repetir</button></div>`;
  $('#againBtn').onclick=()=>{last.items.forEach(x=>{const e=bag.find(b=>b.id===x.id);if(e)e.q+=x.q;else bag.push({...x})});save();toast('<b>Pedido anterior</b> na sacola')};
  const d=D.filter(x=>x.dest),h=d[0];
- $('#destGrid').innerHTML=`<div class="hero"><div class="ph">${ic(h.i)}<span class="tag">Mais pedido</span></div><div class="body"><p class="eyebrow">Receita da casa</p><h2>${h.n}</h2><p class="muted">${h.d}</p><div class="row" style="margin-top:20px;flex-wrap:wrap"><span class="price-live num" style="color:var(--tom-t)">${R(h.p)}</span><div style="display:flex;gap:8px;flex:1;justify-content:flex-end"><button class="btn ghost" data-open="${h.id}">Ver prato</button><button class="btn" data-add="${h.id}">Adicionar</button></div></div></div></div>
+ $('#destGrid').innerHTML=`<div class="hero2"><img src="img/${h.img}" alt="${h.n}"><span class="tag">Mais pedido</span><div class="glass"><p class="eyebrow">Receita da casa</p><h2 style="margin:4px 0 6px">${h.n}</h2><p class="muted" style="font-size:15px">${h.d}</p><div class="row" style="margin-top:16px;flex-wrap:wrap"><span class="price-live num" style="color:var(--tom-t)">${R(h.p)}</span><div style="display:flex;gap:8px"><button class="btn ghost" data-open="${h.id}">Ver prato</button><button class="btn" data-add="${h.id}">Adicionar</button></div></div></div></div>
  ${d.slice(1).map(card).join('')}`;
  $('#novos').innerHTML=D.filter(x=>x.novo).map(card).join('');
  $('#chips').innerHTML=F.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${filt===k}">${l} <small class="num">${k==='all'?D.length:D.filter(x=>x.t.includes(k)).length}</small></button>`).join('');
@@ -394,7 +406,7 @@ $('#bagTop').onclick=$('#mbarBtn').onclick=()=>location.hash='#/sacola';
 $('#back').onclick=()=>{location.hash=location.hash.startsWith('#/checkout')?'#/sacola':'#/'};
 function renderDet(id){const x=D.find(d=>d.id===id);if(!x){location.hash='#/';return}
  let q=1;
- $('#det').innerHTML=`<div class="ph ${x.out?'':'tom'}">${ic(x.i)}${x.novo?'<span class="tag ice">Novo</span>':''}</div><div><p class="eyebrow">${x.novo?'Novidade':'Receita da casa'}</p><h1 style="margin:8px 0 12px">${x.n}</h1><p class="muted">${x.d}</p>
+ $('#det').innerHTML=`<div class="ph">${x.img?`<img src="img/${x.img}" alt="${x.n}">`:ic(x.i)}${x.novo?'<span class="tag ice">Novo</span>':''}</div><div><p class="eyebrow">${x.novo?'Novidade':'Receita da casa'}</p><h1 style="margin:8px 0 12px">${x.n}</h1><p class="muted">${x.d}</p>
  <div class="facts"><div class="num">${x.g} g<span>porção</span></div><div class="num">1<span>pessoa</span></div><div class="num">15 min<span>preparo</span></div></div>
  ${x.out?`<p style="font-weight:600;margin-bottom:12px">Acabou por hoje. Volta amanhã.</p><button class="btn wide" data-notify="${x.id}" aria-pressed="${notif.includes(x.id)}">${notif.includes(x.id)?'✓ Vamos te avisar':'Me avise quando voltar'}</button>`:
  `<label class="field" style="margin-bottom:4px"><span>Observação para a cozinha</span><textarea id="obs" maxlength="140" placeholder="Ex.: sem cebola, molho à parte"></textarea></label><p class="hint">A cozinha lê antes de preparar. Opcional.</p>
@@ -432,7 +444,7 @@ function renderTrack(){
  const ent=o.mode!=='balcao';
  const ST=ent?[['Pedido recebido','A cozinha confirmou'],['No fogão','Sua massa está sendo preparada'],['Saiu para entrega','O Carlos está a caminho','moto'],['Entregue','Buon appetito!']]:[['Pedido recebido','A cozinha confirmou'],['No fogão','Sua massa está sendo preparada'],['Pronto no balcão','Pode vir buscar','sacola'],['Retirado','Buon appetito!']];
  let s=1;const paint=()=>{const eta=ent?[40,30,12,0][s]:[20,12,0,0][s];
-  $('#track').innerHTML=`<div class="track-hero"><p class="ord">PEDIDO #1042 · ${ent?'ENTREGA':'RETIRADA'}</p><div class="vis">${ic(ST[s][2]||'quentinho')}</div><div><div class="eta num">${eta?eta+' min':ST[s][0]}</div><p style="opacity:.8;margin-top:6px">${ST[s][1]}</p></div><div class="bar"><i style="transform:scaleX(${(s+1)/4})"></i></div>${o.wa?`<div class="wa">✓ Você recebe cada etapa no WhatsApp</div>`:''}</div>
+  $('#track').innerHTML=`<div class="track-hero"><div class="glass dk"><p class="ord">PEDIDO #1042 · ${ent?'ENTREGA':'RETIRADA'}</p><div class="vis">${ic(ST[s][2]||'quentinho')}</div><div><div class="eta num">${eta?eta+' min':ST[s][0]}</div><p style="opacity:.8;margin-top:6px">${ST[s][1]}</p></div><div class="bar"><i style="transform:scaleX(${(s+1)/4})"></i></div>${o.wa?`<div class="wa">✓ Você recebe cada etapa no WhatsApp</div>`:''}</div></div>
   <div><h1>${ST[s][0]}</h1><ol class="tl">${ST.map((x,i)=>`<li class="${i<s?'done':i===s?'now':''}"><span class="d"></span><span>${x[0]}<br><small class="muted" style="font-weight:400">${i<=s?x[1]:''}</small></span></li>`).join('')}</ol>
   <p class="muted" style="margin-top:20px;font-size:14px">${o.items.map(x=>x.q+'× '+x.n).join(' · ')}</p><div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap"><button class="btn ghost">Falar com o restaurante</button><a class="btn ghost" href="#/">Voltar ao início</a></div></div>`};
  paint();clearInterval(trk);trk=setInterval(()=>{if(s<3){s++;paint()}else clearInterval(trk)},RM?8000:5000);
