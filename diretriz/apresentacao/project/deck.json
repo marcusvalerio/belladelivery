@@ -1,0 +1,67 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-03T02:16:09Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Bella · Branding book",
+ "order": [
+  "cover",
+  "essencia",
+  "logo",
+  "logo-uso",
+  "ponto",
+  "cores",
+  "proporcao",
+  "gelo",
+  "tipo",
+  "medidas",
+  "icones",
+  "vidro",
+  "mov-sacola",
+  "mov-micro",
+  "padroes",
+  "telas",
+  "desktop",
+  "voz",
+  "fotos",
+  "grazie"
+ ],
+ "cover": "cover",
+ "sections": {
+  "s1": {
+   "description": "Essência e logo",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "Cores, tipo e medidas",
+   "start": "cores"
+  },
+  "s3": {
+   "description": "Ícones, vidro e movimento",
+   "start": "icones"
+  },
+  "s4": {
+   "description": "App, voz e próximos passos",
+   "start": "padroes"
+  }
+ },
+ "faces": {
+  "hanken-grotesk": {
+   "family": "Hanken Grotesk",
+   "href": "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&display=swap"
+  },
+  "inter": {
+   "family": "Inter",
+   "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+  }
+ },
+ "designSystems": []
+}

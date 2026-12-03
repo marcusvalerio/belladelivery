@@ -16,7 +16,7 @@
   /* Tipografia — escala 1,2 sobre 16px, arredondada */
   --font-title: "Hanken Grotesk", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
-  --title-weight: 400;
+  --title-weight: 600;
   --title-tracking: -0.02em;
   --text-caption: 13px;   /* legenda, etiqueta */
   --text-body: 16px;      /* texto */
